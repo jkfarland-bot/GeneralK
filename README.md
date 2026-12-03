@@ -1,5 +1,9 @@
 # GeneralK
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24777454.svg)](https://doi.org/10.5281/zenodo.24777454)
+
+Cite as: Joseph S. Farland, *GeneralK*, Zenodo, doi:10.5281/zenodo.24777454 (all versions); v1.0: doi:10.5281/zenodo.24777455.
+
 Theorem T*: the secondary (log H) term in the mean of the pair-correlation sum for prime pairs (p, p+k), for every even k.
 The proof adapts Merdy's method (Zenodo 24741964, k = 2) to general k. The written proof is in `docs/proof_outline.md`.
 
