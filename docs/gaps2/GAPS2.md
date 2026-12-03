@@ -70,3 +70,13 @@ Check against the VM (H up to 1e7, 3e7 where marked):
 | 12,30 | -1.76828 | -1.7621 |
 | 10,14 | -1.89491 | -1.8852 (1e7), -1.8886 (3e7): still moving toward the prediction |
 Agreement is within about 1e-2 everywhere, and within 3e-3 for 8 of the 12 pairs. Code: beta12.py.
+
+## Offset check (3 Dec ~22:00 UTC; J.S. chose "close the 5e-3 offset first")
+Sieve to H = 5e8 (cloud, g2c.cpp, 400 log-spaced H; output in GeneralK docs/gaps2/offset). Residual F + alpha log H - beta_pred, band means:
+| pair | [1e6,1e7) | [1e7,5e7) | [5e7,2e8) | [2e8,5e8] | at H = 4.9e8 |
+|---|---|---|---|---|---|
+| 2,8 | +0.0045 | +0.0067 | +0.0048 | +0.0032 | -0.0001 |
+| 12,30 | +0.0094 | +0.0055 | +0.0046 | +0.0032 | +0.0023 |
+| 2,4 | +0.0095 | +0.0025 | +0.0026 | +0.0007 | +0.0007 |
+| 10,14 | +0.0093 | +0.0068 | +0.0041 | +0.0013 | +0.0007 |
+The residuals keep falling, (12,30) monotonically. No common offset above 2.5e-3. The prediction is stable to 8 digits (prime sums to 1e6 vs 3e5).
