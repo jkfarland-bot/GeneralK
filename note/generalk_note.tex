@@ -7,7 +7,7 @@
 \newcommand{\Sg}{\mathfrak S}
 \title{The secondary term in sums of singular series over translates of a prime pair, for every even gap}
 \author{Joseph S. Farland\\ \small ORCID: \href{https://orcid.org/0009-0007-6809-804X}{0009-0007-6809-804X}}
-\date{December 2026 (v1.1: closed form for $\beta_k$)}
+\date{December 2026 (v1.2: uniformity in $k$)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -16,7 +16,7 @@ Merdy (Zenodo, December 2026) evaluated the Fej\'er-weighted sum $F_2(H)=\sum_{0
 including the coefficient of $\log H$. We extend his method to every even $k$. The $\log H$ coefficient becomes
 $2\gamma+\log 4\pi-1+A^*(k)$ with $A^*(k)=\sum_{p\mid k,\,p>2}\log p/(p-1)$, and when $3\mid k$ the degenerate translates
 $h=\pm k$ contribute an exact extra term $T_k\log H$ with $T_k=2\Sg(\{0,k,2k\})/\Sg(k)$. The naive guess that the
-coefficient is independent of $k$ is false. High-precision computations confirm the law to within $0.006$ for
+coefficient is independent of $k$ is false. In version 1.2 we make the error term explicit in $k$, uniformly for even $k\le H^{1/5-\varepsilon}$. High-precision computations confirm the law to within $0.006$ for
 $k=2,4,6,10,14,30,70$. The exact algebraic part of the argument is formalised in Lean~4 with Mathlib. We also note that the same
 sum governs correlations of Goldbach representations of $N$ (with $k=N$). Numerically the law persists for $N$ up to $7\cdot10^{12}$
 and $H\le10^5$, but the method does not reach the range $N\ge H$.
@@ -49,7 +49,7 @@ For every even $k\ge2$, as $H\to\infty$,
 \[
 \Sg(k)F_k(H)+T_k\log H=-\tfrac12\log^2H-\bigl(2\gamma+\log4\pi-1+A^*(k)\bigr)\log H+\beta_k+o(1)
 \]
-for a constant $\beta_k$. No hypothesis on primes is used. The error terms are not uniform in $k$.
+for a constant $\beta_k$. No hypothesis on primes is used. Section~\ref{sec:unif} makes the error term explicit in $k$.
 \end{theorem}
 For $k=2$ this is Merdy's theorem. The $k$-independent law (coefficient $2\gamma+\log4\pi-1$ for every $k$) fails as soon
 as $k$ has an odd prime factor.
@@ -156,6 +156,32 @@ $k$ & error of $T^*$ & error of $k$-independent law & predicted error of that la
 \end{center}
 At $k=2$ we reproduce $\beta_2\approx-0.1809$ (Merdy: $-0.18084$).
 
+\section{Uniformity in $k$}\label{sec:unif}
+\begin{theorem}\label{thm:unif}
+Let $\varepsilon>0$. There are $C,\eta>0$ such that for even $k\le H^{1/5-\varepsilon}$ the $o(1)$ in Theorem~\ref{thm} is
+\[
+\ll(\log\log3k)^{C}\,\frac{(\log\log H)^{10}}{\log H}+\frac{k(\log H)^{83}}{H}+k^{o(1)}H^{-\eta},
+\]
+with $\beta_k$ given by the closed form of Section~4.
+\end{theorem}
+This is a proof sketch: every step of~\cite{Merdy} was re-read with $k$ tracked, and a second reader (a different model)
+found fixable gaps only, all repaired. The $k$-dependence enters in four ways.
+\begin{enumerate}
+\item The small and outer moduli, the averaged tail and the divisor-sum bounds cost factors of size $\log\log 3k$ or $k^{o(1)}$.
+\item The reciprocity step discards $e(hk/(Lq))$, at cost $O(|h|kJ^3/Q)$ with $|h|\le(\log H)^{80}$. When $3\mid k$ the
+degenerate families cost $O(k\log H/H)$.
+\item The phase modulus is $n'=n/\gcd(k,n)$. It contains no prime of $k$, so the bad-prime modulus stays $\le 6|h|$ and the
+asymmetric sectors, defined on $n'$, need no change. The fixed factor $a_k\mid\operatorname{rad}k$ only lowers the box scale
+to $M\gg Q^{1/5}$, and every use of $M$ in the transition range is either scale-free or needs only $M\ge Q^c$.
+\item The summed variable must be coprime to $k$. When $k$ has many small primes, the truncations at $J^{40}$, $J=\log 2Q$,
+no longer control the tails. Rankin's trick with $\sigma=1/\log J$ shows that the threshold $\Lambda=\exp(40\log^2J)$ suffices.
+Replacing Merdy's thresholds $J^{2000},J^{4000},J^{20000}$ by powers of $\Lambda$ keeps every saving in his Lemmas,
+and recounting the exceptional boxes gives $(\log J)^{10}/J$ in place of his $(\log J)^6/J$.
+\end{enumerate}
+The sector limit (Step~4 of Merdy's Proposition~5.2) has rate $O(\log\log3k/\log^4H)$, using $\bar D_n(t)=-1/t$ exactly for $t>n$.
+The rate is far too weak to test numerically. The main terms, however, hold numerically well outside the theorem: at
+$H=2\cdot10^5$ the residual stays below $0.6$ for $k$ up to $2\cdot10^4$, and it shrinks as $k/H$ shrinks.
+
 \section{Formalisation}
 The exact algebra of the argument is formalised in Lean~4 with Mathlib, in the accompanying repository: 347 lines with
 no \texttt{sorry}, using only the standard axioms. It covers the local weights and $z(p)=2/(p-3)$; the weight $1/(p-2)$ and
@@ -173,8 +199,8 @@ The arithmetically relevant range is $H\le N$. Numerically the law persists ther
 $7.4\cdot10^{12}$ with $H\le10^5$, the fitted $\log H$ coefficient matches $T^*$ to about $\pm0.2$ per $N$, while the
 $k$-independent law is off by up to $2.5$ for highly composite $N$. The proof does not extend there. The phase term $N/(Lq)$
 becomes a genuine twist, and Merdy's exceptional boxes save only about $1/\log H$, against a frequency cutoff
-$(\log H)^{80}$. As written the method gives uniformity only for $k\le H^{1/20}$. Truncating large divisors of
-$\operatorname{rad}k$ should extend this to $k\le H/(\log H)^C$, which still stops short of $N\ge H$. Closing that gap appears
+$(\log H)^{80}$. Section~\ref{sec:unif} gives uniformity for $k\le H^{1/5-\varepsilon}$, and nothing in that argument binds before
+$k\le H^{1-\varepsilon}$, which still stops short of $N\ge H$. Closing that gap appears
 to need a power saving in the transition range.
 
 \section*{Acknowledgements and credit}
