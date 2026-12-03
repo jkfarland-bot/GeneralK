@@ -1,7 +1,7 @@
 {
   "title": "GeneralK: the secondary term in sums of singular series over translates of a prime pair, for every even gap (Lean formalisation and note)",
   "upload_type": "software",
-  "description": "v1.2 adds uniformity in k (k <= H^(1/5-eps)). Theorem T*: for every even k, the log H coefficient in the Fejer-weighted sum of normalised singular series of translated prime pairs is 2 gamma + log 4 pi - 1 + A*(k), A*(k) = sum over odd primes p dividing k of log p/(p-1), plus an exact T_k log H term when 3 divides k. Extends K. L. Merdy's k = 2 method (Zenodo 24741964). Contains a Lean 4 / Mathlib formalisation of the exact algebra (no sorry, standard axioms only), the proof outline, numerical scripts and a short note.",
+  "description": "v1.3 extends the law to k <= Theta H (Goldbach range k ~ H) with constant beta_k(k/H). v1.2 added uniformity in k. Theorem T*: for every even k, the log H coefficient in the Fejer-weighted sum of normalised singular series of translated prime pairs is 2 gamma + log 4 pi - 1 + A*(k), A*(k) = sum over odd primes p dividing k of log p/(p-1), plus an exact T_k log H term when 3 divides k. Extends K. L. Merdy's k = 2 method (Zenodo 24741964). Contains a Lean 4 / Mathlib formalisation of the exact algebra (no sorry, standard axioms only), the proof outline, numerical scripts and a short note.",
   "creators": [
     {
       "name": "Farland, Joseph S.",

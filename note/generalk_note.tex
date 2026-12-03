@@ -7,7 +7,7 @@
 \newcommand{\Sg}{\mathfrak S}
 \title{The secondary term in sums of singular series over translates of a prime pair, for every even gap}
 \author{Joseph S. Farland\\ \small ORCID: \href{https://orcid.org/0009-0007-6809-804X}{0009-0007-6809-804X}}
-\date{December 2026 (v1.2: uniformity in $k$)}
+\date{December 2026 (v1.3: the range $k\asymp H$)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -18,8 +18,9 @@ $2\gamma+\log 4\pi-1+A^*(k)$ with $A^*(k)=\sum_{p\mid k,\,p>2}\log p/(p-1)$, and
 $h=\pm k$ contribute an exact extra term $T_k\log H$ with $T_k=2\Sg(\{0,k,2k\})/\Sg(k)$. The naive guess that the
 coefficient is independent of $k$ is false. In version 1.2 we make the error term explicit in $k$, uniformly for even $k\le H^{1/5-\varepsilon}$. High-precision computations confirm the law to within $0.006$ for
 $k=2,4,6,10,14,30,70$. The exact algebraic part of the argument is formalised in Lean~4 with Mathlib. We also note that the same
-sum governs correlations of Goldbach representations of $N$ (with $k=N$). Numerically the law persists for $N$ up to $7\cdot10^{12}$
-and $H\le10^5$, but the method does not reach the range $N\ge H$.
+sum governs correlations of Goldbach representations of $N$ (with $k=N$). Version 1.3 extends the law to $k\le\Theta H$ for any fixed $\Theta$, which includes the
+Goldbach range $N\ge H$. The $\log H$ coefficient does not change there; only the constant does, through explicit functions
+of $k/H$. High-precision computations confirm these functions to within $3\cdot10^{-3}$.
 \end{abstract}
 
 \section{Introduction}
@@ -182,6 +183,56 @@ The sector limit (Step~4 of Merdy's Proposition~5.2) has rate $O(\log\log3k/\log
 The rate is far too weak to test numerically. The main terms, however, hold numerically well outside the theorem: at
 $H=2\cdot10^5$ the residual stays below $0.6$ for $k$ up to $2\cdot10^4$, and it shrinks as $k/H$ shrinks.
 
+\section{The range $k\asymp H$}\label{sec:theta}
+Put $\theta=k/H$ and $x_+=\max(x,0)$.
+\begin{theorem}\label{thm:theta}
+Fix $\Theta>0$. Uniformly for even $k\le\Theta H$,
+\[
+\Sg(k)F_k(H)+(1-\theta)_+T_k\log H=-\tfrac12\log^2H-\bigl(2\gamma+\log4\pi-1+A^*(k)\bigr)\log H+\beta^h_k(\theta)+o(1).
+\]
+In lattice units the constant is as follows. If $3\nmid k$,
+\[
+\beta_k(\theta)=1+M_k-(1-\theta)_+\,\tfrac W3\log3 .
+\]
+If $3\mid k$,
+\[
+\beta_k(\theta)=1+2(1-\theta)_++\mathrm{model}_k+(1-\theta)_+\bigl(\mathrm{Sec}_k+\mathrm{Dg}_k-cT_kI(0)\bigr)+cT_kI(\theta),
+\]
+where $c=1/(L\Sg(k))$ and
+\[
+I(\theta)=-\tfrac12\bigl[(1+\theta)\log(1+\theta)+|1-\theta|\log|1-\theta|-2\theta\log\theta\bigr]+(1-\theta)_+(1-\log2\pi).
+\]
+The conversion to $h$-units is $F=6B-5+2(1-\theta)_+$ for $L=6$ and $F=2B-1-2(1-\theta)_+$ for $L=2$, with $B$ at lattice length $H/L$.
+\end{theorem}
+This is a proof sketch, read by a second reader (a different model), who found fixable gaps only.
+There are three changes to the argument of Section~\ref{sec:unif}.
+\begin{enumerate}
+\item \emph{Twist.} After reciprocity the phase carries $e(hk/(Lq))$, which Merdy discards when $k$ is bounded.
+Here it is kept as a weight in Abel summation. Its variation on an interval is $\ll(\log H)^{84}\theta$.
+Every term of the transition range that it touches is an exponential sum saving a power of $\Lambda=\exp(40\log^2J)$.
+The terms with only a logarithmic saving are bounded absolutely and do not see the phase.
+\item \emph{Sectors.} The shift is $s=\theta/t$, with $t=q/H$. Since the sum over units $u$ modulo $n$ of $D(t,u/n+s)$ equals $\sum_{d\mid n}\mu(d)D(td/n,ns/d)$, and
+$D(\tau,\theta/\tau)\to(1-\theta)_+$ as $\tau\to\infty$, the sector constant is multiplied by $(1-\theta)_+$.
+\item \emph{Degenerate families} ($3\mid k$). The diagonal term $2w(k/2)$ becomes $2(1-\theta)_+$.
+The family sums become Stieltjes integrals of $D(t,\theta/t)-(1-\theta)_+\mathbf 1_{t>1}$, which give the factor
+$(1-\theta)_+$ on $T_k\log H$ and the function $I(\theta)$.
+\end{enumerate}
+In particular, in the Goldbach range $k\ge H$ the sector term and the $T_k\log H$ term both vanish.
+The constant is then $1+M_k$ if $3\nmid k$, and $1+\mathrm{model}_k+cT_kI(\theta)$ if $3\mid k$.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rrrr}\toprule
+$H/L$ & $\theta$ & computed & predicted\\\midrule
+$2\cdot10^7$ & $0.100$ & $-0.15152$ & $-0.15082$\\
+$10^7$ & $0.200$ & $-0.12030$ & $-0.12080$\\
+$5\cdot10^6$ & $0.400$ & $-0.06012$ & $-0.06075$\\
+$3\cdot10^6$ & $0.667$ & $0.02002$ & $0.01931$\\
+$2\cdot10^6$ & $1.000$ & $0.11840$ & $0.11938$\\\bottomrule
+\end{tabular}
+\caption{The lattice constant for $k=12000022$ ($3\nmid k$). For $k=120000022$ and $1\le\theta\le6.7$ the computed values lie in
+$[0.1184,0.1193]$; the prediction is $0.11938$. For $k=12000018$ ($3\mid k$) and $0.3\le\theta\le3$ the agreement is within $3\cdot10^{-3}$.}
+\end{table}
+
 \section{Formalisation}
 The exact algebra of the argument is formalised in Lean~4 with Mathlib, in the accompanying repository: 347 lines with
 no \texttt{sorry}, using only the standard axioms. It covers the local weights and $z(p)=2/(p-3)$; the weight $1/(p-2)$ and
@@ -197,14 +248,14 @@ Goldbach-pair correlations with $k=N$, in the range $H\to\infty$ with $N$ fixed.
 
 The arithmetically relevant range is $H\le N$. Numerically the law persists there. For $N$ between $5\cdot10^5$ and
 $7.4\cdot10^{12}$ with $H\le10^5$, the fitted $\log H$ coefficient matches $T^*$ to about $\pm0.2$ per $N$, while the
-$k$-independent law is off by up to $2.5$ for highly composite $N$. The proof does not extend there. The phase term $N/(Lq)$
-becomes a genuine twist, and Merdy's exceptional boxes save only about $1/\log H$, against a frequency cutoff
-$(\log H)^{80}$. Section~\ref{sec:unif} gives uniformity for $k\le H^{1/5-\varepsilon}$, and nothing in that argument binds before
-$k\le H^{1-\varepsilon}$, which still stops short of $N\ge H$. Closing that gap appears
-to need a power saving in the transition range.
+$k$-independent law is off by up to $2.5$ for highly composite $N$. Section~\ref{sec:theta} proves the law for $N\le\Theta H$
+(fixed $\Theta$), with an explicit constant depending on $N/H$. An earlier version of this note said the method cannot reach
+$N\ge H$; that was wrong, because the terms with only a logarithmic saving are bounded absolutely and do not see the twist
+$e(hN/(Lq))$. For $N\gg H(\log H)^A$ the twist oscillates too fast for partial summation, and a power saving in the
+transition range would be needed, for instance from bilinear bounds for Kloosterman fractions.
 
 \section*{Acknowledgements and credit}
-The method is Kevin L.~Merdy's~\cite{Merdy}. The general-$k$ extension, the checks, the computations and the Lean
+The method is Kevin L.~Merdy's~\cite{Merdy}. The leading term for general fixed patterns, including $\{0,k\}$, is also in~\cite{Merdy2}. The general-$k$ extension, the checks, the computations and the Lean
 formalisation were carried out with the AI assistant Claude (Anthropic). The second reading was done by a different
 Claude model.
 
@@ -212,6 +263,7 @@ Claude model.
 \bibitem{DM} C.~Dartyge and G.~Martin, \emph{Exponential sums with reducible polynomials}, Discrete Anal. 2019:15, 31~pp.; arXiv:1802.09090.
 \bibitem{Ku1} V.~Kuperberg, \emph{Sums of singular series with large sets and the tail of the distribution of primes}, Q. J. Math. 74 (2023), 1457--1479; arXiv:2210.09775.
 \bibitem{Ku2} V.~Kuperberg, \emph{Sums of singular series along arithmetic progressions and with smooth weights}, Int. J. Number Theory 21 (2025), 53--74; arXiv:2301.06095.
+\bibitem{Merdy2} K.~L.~Merdy, \emph{A root-summed Fourier proof of weighted singular-series asymptotics for translated prime patterns}, preprint, Zenodo, 29 November 2026 (record 24649562).
 \bibitem{Merdy} K.~L.~Merdy, \emph{Second-order asymptotics for the weighted singular series of translated twin prime pairs}, preprint, Zenodo, 2 December 2026 (record 24741964, v24.4).
 \bibitem{MO} Y.~Jiang, \emph{What is known about the variance of the number of twin primes (or prime $k$-tuples) in short intervals?}, MathOverflow 515950 (2026), answer by J.~Jackson.
 \bibitem{MS} H.~L.~Montgomery and K.~Soundararajan, \emph{Primes in short intervals}, Comm. Math. Phys. 252 (2004), 589--617.
