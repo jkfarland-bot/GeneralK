@@ -5,7 +5,7 @@ public import Mathlib
 @[expose] public section
 
 /-!
-# Gallagher's pair-sum asymptotic (Montgomery–Soundararajan, k = 2)
+# Second-order average of the pair singular series (Goldston; Montgomery–Soundararajan, k = 2)
 
 `𝔖(h)` is the Hardy–Littlewood singular series of the pair `{0, h}`:
 `𝔖(h) = 2 C₂ ∏_{p ∣ h, p > 2} (p - 1)/(p - 2)` for even `h ≠ 0`, and `0` otherwise, where
@@ -13,8 +13,10 @@ public import Mathlib
 
 The statement below is the Fejér-weighted second-order average
 `∑_{0 < |h| < H} (1 - |h|/H) (𝔖(h) - 1) = -log H + 2 - γ - log 2π + o(1)`,
-which is the case `k = 2` of Montgomery–Soundararajan (2004), formula (48), and
-equivalent to Goldston's (1992) asymptotic `∑_{h ≤ H} (H - h)(𝔖(h) - 1) = -½ H log H + ½(1 - γ - log 2π) H + o(H)`.
+which is the case `k = 2` of Montgomery–Soundararajan (2004): their
+`R₂(H) = ∑_{0<|h|<H} (H - |h|)(𝔖(h) - 1)` is exactly `H` times this sum. At the main-term level it is
+equivalent to Goldston's (1992) `∑_{h < H} (H - h)(𝔖(h) - 1) = -½ H log H + ½(2 - γ - log 2π) H + o(H)`
+(equivalently `∑_{h < H} (H - h) 𝔖(h) = ½H² - ½ H log H + ½(1 - γ - log 2π) H + o(H)`).
 -/
 
 open Filter Topology Real

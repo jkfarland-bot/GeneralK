@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Gallagher's pair-sum asymptotic for the Hardy–Littlewood singular series"
+  name: "Second-order average of the Hardy–Littlewood pair singular series"
   description: >-
     A complete Lean 4 / Mathlib proof of the second-order average of the
     Hardy–Littlewood singular series for prime pairs: with S(h) the singular
@@ -10,7 +10,8 @@ project:
     unconditional product over odd primes), the Fejér-weighted sum
     ∑_{0<|h|<H} (1 - |h|/H)(S(h) - 1) equals -log H + 2 - γ - log 2π + o(1).
     This is the k = 2 case of Montgomery and Soundararajan's formula for
-    R_k(h) and is equivalent to Goldston's 1992 asymptotic; it governs the
+    R_k(h) (R_2(H) is exactly H times this sum) and matches Goldston's 1992
+    asymptotic at the main-term level; it governs the
     variance of primes in short intervals. The proof is elementary: an exact
     finite reduction to a one-variable sum, Euler products for the constants,
     a Riemann-sum evaluation of ∫₀¹ ψ(1/u) du via Stirling's formula, and
@@ -92,9 +93,8 @@ automation:
 
 fidelity:
   divergences: >-
-    The source results are stated for unweighted sums with explicit error terms;
-    this formalization proves the Fejér-weighted average with an o(1) error, which is
-    equivalent to the main-term statement but not to the error terms.
+    The sources give an explicit error term (O(H^{1/2+ε}) in R_2); this
+    formalization proves the same main term with an unquantified o(1) error.
 
 review:
   status: "self-assessed"

@@ -25,13 +25,13 @@ The analytic estimates (model-sum asymptotics, the Weil bound, the Dartyge-Marti
 
 Build: `lake exe cache get && lake build`, then `lake env lean Axioms.lean`.
 
-## Lean: Gallagher's pair-sum asymptotic (Palomar entry)
+## Lean: second-order pair singular-series average (Palomar entry)
 
 `GS/` is a complete Lean 4 / Mathlib proof, with no `sorry` and only the standard axioms, of
 
 $$\sum_{0<|h|<H}\Bigl(1-\frac{|h|}{H}\Bigr)\bigl(\mathfrak S(h)-1\bigr) = -\log H + 2 - \gamma - \log 2\pi + o(1),$$
 
-where $\mathfrak S(h)$ is the Hardy–Littlewood singular series of $\{0,h\}$. This is the $k=2$ case of Montgomery–Soundararajan (2004) and is equivalent to Goldston (1992).
+where $\mathfrak S(h)$ is the Hardy–Littlewood singular series of $\{0,h\}$. This is the $k=2$ case of Montgomery–Soundararajan (2004) and matches Goldston (1992) at the main-term level.
 
 - `Challenge.lean`: the statement and its three definitions (twin prime constant, pair singular series, Fejér sum), Mathlib only.
 - `Solution.lean`: the same statement, proved by `GS.fejerSum_add_log_tendsto`.
