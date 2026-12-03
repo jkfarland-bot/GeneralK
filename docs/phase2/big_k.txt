@@ -1,0 +1,46 @@
+k=2018 L=6 S=1.321635 (check 1.321635) T=0.00000 beta_h_pred=1.03008
+12500 k/H=0.1614 resid=-0.46060
+25000 k/H=0.0807 resid=-0.15520
+50000 k/H=0.0404 resid=+0.02814
+100000 k/H=0.0202 resid=-0.11883
+199999 k/H=0.0101 resid=-0.04317
+k=20014 L=6 S=1.320456 (check 1.320456) T=0.00000 beta_h_pred=1.02522
+12500 k/H=1.6011 resid=-0.53757
+25000 k/H=0.8006 resid=-0.47211
+50000 k/H=0.4003 resid=-0.17546
+100000 k/H=0.2001 resid=-0.04379
+199999 k/H=0.1001 resid=-0.07071
+Traceback (most recent call last):
+  File "/mnt/attach/project-files/v9_run/side/phase2/unif_run.py", line 13, in <module>
+    hs=np.arange(1,Hmax); g=np.array([0.0 if h==k else B.rho(k,h,spf)+B.rho(k,-h,spf)-2 for h in hs])
+                                                       ~~~~~^^^^^^^^^
+  File "/mnt/project-files/v9_run/side/broad/fk_bigk.py", line 21, in rho
+    r=G*fac(S,S2,2)*fac(S,S2,3)
+        ~~~^^^^^^^^
+  File "/mnt/project-files/v9_run/side/broad/fk_bigk.py", line 18, in fac
+    def fac(S,S2,p): return (1-nu(S,p)/p)/(1-1/p)**len(S)/((1-nu(S2,p)/p)/(1-1/p)**2)**2
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+Traceback (most recent call last):
+  File "/mnt/attach/project-files/v9_run/side/phase2/unif_run.py", line 13, in <module>
+    hs=np.arange(1,Hmax); g=np.array([0.0 if h==k else B.rho(k,h,spf)+B.rho(k,-h,spf)-2 for h in hs])
+                                                       ~~~~~^^^^^^^^^
+  File "/mnt/project-files/v9_run/side/broad/fk_bigk.py", line 21, in rho
+    r=G*fac(S,S2,2)*fac(S,S2,3)
+        ~~~^^^^^^^^
+  File "/mnt/project-files/v9_run/side/broad/fk_bigk.py", line 18, in fac
+    def fac(S,S2,p): return (1-nu(S,p)/p)/(1-1/p)**len(S)/((1-nu(S2,p)/p)/(1-1/p)**2)**2
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+k=2002 L=6 S=1.920471 (check 1.920471) T=0.00000 beta_h_pred=-0.30369
+12500 k/H=0.1602 resid=+0.27891
+25000 k/H=0.0801 resid=+0.07932
+50000 k/H=0.0400 resid=+0.13792
+100000 k/H=0.0200 resid=+0.16207
+199999 k/H=0.0100 resid=+0.14455
+k=60060 L=2 S=5.121255 (check 5.121255) T=10.04607 beta_h_pred=-5.73596
+12500 k/H=4.8048 resid=+98.38255
+25000 k/H=2.4024 resid=+104.32606
+50000 k/H=1.2012 resid=+108.56452
+100000 k/H=0.6006 resid=+67.47072
+199999 k/H=0.3003 resid=+34.52528
