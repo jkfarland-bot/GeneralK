@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Sg}{\mathfrak S}
+\title{The secondary term in sums of singular series over translates of a prime pair, for every even gap}
+\author{[AUTHOR LINE: J.S. to fill]}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an even integer $k$ let $\rho_k(h)=\Sg(\{0,k,h,h+k\})/\Sg(k)^2$ be the normalised singular series of two translated prime pairs.
+Merdy (Zenodo, December 2026) evaluated the Fej\'er-weighted sum $F_2(H)=\sum_{0<|h|<H}(1-|h|/H)(\rho_2(h)-1)$ for twin primes,
+including the coefficient of $\log H$. We extend his method to every even $k$. The $\log H$ coefficient becomes
+$2\gamma+\log 4\pi-1+A^*(k)$ with $A^*(k)=\sum_{p\mid k,\,p>2}\log p/(p-1)$, and when $3\mid k$ the degenerate translates
+$h=\pm k$ contribute an exact extra term $T_k\log H$ with $T_k=2\Sg(\{0,k,2k\})/\Sg(k)$. The naive guess that the
+coefficient is independent of $k$ is false. High-precision computations confirm the law to within $0.006$ for
+$k=2,4,6,10,14,30,70$. The exact algebraic part of the argument is formalised in Lean~4 with Mathlib. We also note that the same
+sum governs correlations of Goldbach representations of $N$ (with $k=N$). Numerically the law persists for $N$ up to $7\cdot10^{12}$
+and $H\le10^5$, but the method does not reach the range $N\ge H$.
+\end{abstract}
+
+\section{Introduction}
+Sums of singular series over translates control the variance and higher moments of prime counts in short intervals
+(Gallagher; Montgomery--Soundararajan~\cite{MS}; Kuperberg~\cite{Ku1,Ku2}). For translates of a fixed prime pair
+$\{0,k\}$ the leading behaviour of $\sum_h(\rho_k(h)-1)$ was discussed by Jackson~\cite{MO} and by Rios~\cite{Rios}.
+Merdy~\cite{Merdy} gave a proof for $k=2$ of the full expansion
+\[
+\Sg(2)F_2(H)=-\tfrac12\log^2H-(2\gamma+\log4\pi-1)\log H+\beta_2+o(1),
+\]
+with an explicit constant $\beta_2$, using a factorisation of the local factors, a lattice discrepancy, reciprocity in
+two asymmetric sectors, and a transition-range estimate built on a lemma of Dartyge and Martin~\cite{DM} and the Weil bound.
+
+This note records what changes for a general even gap $k$. \emph{The method is entirely Merdy's.} Our contributions are
+the identification of the $k$-dependence, the treatment of the case $3\mid k$, a check of every step for general $k$,
+numerical confirmation, and a partial formalisation. Nothing here has been refereed.
+
+\section{Statement}
+For even $k\ge2$ put
+\[
+F_k(H)=\sum_{\substack{0<|h|<H\\ h\ne\pm k}}\Bigl(1-\frac{|h|}{H}\Bigr)\bigl(\rho_k(h)-1\bigr),\qquad
+T_k=\frac{2\,\Sg(\{0,k,2k\})}{\Sg(k)},\qquad A^*(k)=\sum_{\substack{p\mid k\\p>2}}\frac{\log p}{p-1}.
+\]
+$T_k=0$ unless $3\mid k$.
+\begin{theorem}[Theorem $T^*$]\label{thm}
+For every even $k\ge2$, as $H\to\infty$,
+\[
+\Sg(k)F_k(H)+T_k\log H=-\tfrac12\log^2H-\bigl(2\gamma+\log4\pi-1+A^*(k)\bigr)\log H+\beta_k+o(1)
+\]
+for a constant $\beta_k$. No hypothesis on primes is used. The error terms are not uniform in $k$.
+\end{theorem}
+For $k=2$ this is Merdy's theorem. The $k$-independent law (coefficient $2\gamma+\log4\pi-1$ for every $k$) fails as soon
+as $k$ has an odd prime factor.
+
+\section{Proof outline}
+We follow~\cite{Merdy} section by section and list only the changes.
+
+\paragraph{Factorisation and lattice.}
+$\rho_k$ vanishes off $L\mathbb Z$, where $L=6$ if $3\nmid k$ and $L=2$ if $3\mid k$. For $h=Li$,
+\[
+\rho_k(Li)=c_k\prod_{\substack{p\mid k\\ p\nmid L}}\bigl(1+u'(p)\mathbf 1_{p\mid i}\bigr)\sum_{a\mid i}u(a)\sum_{b\mid Li-k}v(b)\sum_{c\mid Li+k}v(c),
+\]
+with Merdy's weights $u(p)=2/(p-4)$, $v(p)=1/(p-4)$ at primes $p\ge5$, $p\nmid k$, and the new weight $u'(p)=1/(p-2)$ at
+primes $p\mid k$. These primes have no $b/c$ part, because $p\mid Li\pm k\iff p\mid i$. The divisor $a_k\mid\operatorname{rad}k$
+carried by them is a fixed fifth variable.
+
+\paragraph{Model sum and the source of $A^*(k)$.}
+In Merdy's master identity the averaged weight is $z(p)=2/(p-3)$ at generic primes and $z(p)=1/(p-2)$ at $p\mid k$.
+The Euler factor of $E_z$ at a generic prime has vanishing logarithmic derivative at $s=0$ (his Lemma~3.3). At $p\mid k$
+the factor is $(1+p^{-s}/(p-2))(1-p^{-1-s})^2$, whose logarithmic derivative at $0$ is $\log p/(p-1)$. His Proposition~3.4
+then gives the $\log H$ coefficient $2\gamma+\log4\pi-1+A^*(k)$ for both lattices.
+
+\paragraph{Degenerate translates ($3\mid k$).}
+For $L=2$ the excluded points $i=\pm k/2$ lie in the residue class exactly for two families of moduli
+($a=a_k$, $b$ arbitrary, $c=1$, and the mirror family). For these, the lattice discrepancy $D$ and the excluded weight
+diverge separately when summed over $b$. Only the combination is summable, and it obeys the exact identity
+\[
+D\bigl(q/H,\,k/(2q)\bigr)-w(k/2)=-H/q\qquad(q\ge H+k).
+\]
+We remove these families whole. Their actual sum yields $-T_k\log H$ via the prime-by-prime identity
+$4A_{\rm gen}\prod_{p\mid k,\,p>2}\frac{p}{p-1}\,E_v(0)=T_k/\Sg(k)$. The local factors are $(p-3)(p-1)/(p-2)^2$ at generic primes,
+$1$ at odd $p\mid k$, and $2$ at $p=2$.
+
+\paragraph{Sectors.}
+The general phase formula is $r/q\equiv k/(Lq)-k\kappa\bar b/(Lac)\pmod 1$. Because $k\kappa$ need not be a unit, the
+phase lives modulo $n'=n/\gcd(k,n)$. For $L=6$ the sector limit is
+$-\frac{\log3}{3}\prod_{p\ge5,\,p\nmid k}\bigl(1-(p-2)^{-2}\bigr)$, which reduces to Merdy's constant at $k=2$. For $L=2$ the
+residual modulus $n'=1$ occurs exactly for the degenerate families. Only $\beta_k$ is affected.
+
+\paragraph{Small and outer moduli, transition range.}
+Merdy's Propositions~4.2, 4.3 and~5.1 hold with constants depending on $k$. In the transition range (his Appendix~A),
+$a_k$ is a fixed fifth variable, and the bad primes are those dividing $6hk$, which occur only when summing over $b$ or $c$.
+Every application of~\cite[Lemma~8]{DM} and of the one-step two-factor lemma goes through, each loss changing by $O_k(1)$.
+For the $\log H$ coefficient alone, the weak bound $C_k(H)=o(\log H)$ for the non-degenerate discrepancy suffices
+(Merdy's remark).
+
+\paragraph{Checks.}
+The argument was checked line by line, and independently by a second reader (a different AI model). Neither found an error.
+The second reader's points (removal of the degenerate families, the reduced sector modulus, bookkeeping of $a_k$) are folded
+in above.
+
+\section{Numerical confirmation}
+We generalised Merdy's program to arbitrary $k$, using lattice $L$, the factors at $p\mid k$, and exclusion of the degenerate
+points, and summed to lattice height $2\cdot10^7$. The fitted error in the $\log H$ coefficient is:
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$k$ & error of $T^*$ & error of $k$-independent law & predicted error of that law\\\midrule
+2 & $-0.0012$ & $-0.0012$ & 0\\
+4 & $-0.0045$ & $-0.0045$ & 0\\
+6 & $-0.0049$ & $-0.188$ & $-0.183$\\
+10 & $+0.0057$ & $-0.075$ & $-0.080$\\
+14 & $+0.0005$ & $-0.046$ & $-0.046$\\
+30 & $-0.0058$ & $-0.269$ & $-0.264$\\
+70 & $-0.0024$ & $-0.129$ & $-0.127$\\\bottomrule
+\end{tabular}
+\end{center}
+At $k=2$ we reproduce $\beta_2\approx-0.1809$ (Merdy: $-0.18084$).
+
+\section{Formalisation}
+The exact algebra of the argument is formalised in Lean~4 with Mathlib, in the accompanying repository: 347 lines with
+no \texttt{sorry}, using only the standard axioms. It covers the local weights and $z(p)=2/(p-3)$; the weight $1/(p-2)$ and
+the coefficient $1/(p-1)$ at $p\mid k$; the mean-one and singular-series local identities; the local $T_k$ identity; the
+reciprocity law; the general-$k$ phase formula; the unit-average bijection; the shape of $J_0$; and the degenerate identity
+displayed above. The analytic estimates are not formalised.
+
+\section{Goldbach pairs}
+Correlating the Goldbach representations of an even $N$ at shift $h$ means counting $n$ with $n$, $N-n$, $n+h$ and $N-n-h$
+all prime. The roots of these linear forms modulo $p$ are $\{0,N,-h,N-h\}$, which is the root set of $\{0,k,h,h+k\}$ with
+$k=-N$. Hence the normalised singular series coincide exactly with $\rho_N(h)$, and Theorem~\ref{thm} is a statement about
+Goldbach-pair correlations with $k=N$, in the range $H\to\infty$ with $N$ fixed.
+
+The arithmetically relevant range is $H\le N$. Numerically the law persists there. For $N$ between $5\cdot10^5$ and
+$7.4\cdot10^{12}$ with $H\le10^5$, the fitted $\log H$ coefficient matches $T^*$ to about $\pm0.2$ per $N$, while the
+$k$-independent law is off by up to $2.5$ for highly composite $N$. The proof does not extend there. The phase term $N/(Lq)$
+becomes a genuine twist, and Merdy's exceptional boxes save only about $1/\log H$, against a frequency cutoff
+$(\log H)^{80}$. As written the method gives uniformity only for $k\le H^{1/20}$. Truncating large divisors of
+$\operatorname{rad}k$ should extend this to $k\le H/(\log H)^C$, which still stops short of $N\ge H$. Closing that gap appears
+to need a power saving in the transition range.
+
+\section*{Acknowledgements and credit}
+The method is Kevin L.~Merdy's~\cite{Merdy}. The general-$k$ extension, the checks, the computations and the Lean
+formalisation were carried out with the AI assistant Claude (Anthropic). The second reading was done by a different
+Claude model.
+
+\begin{thebibliography}{9}
+\bibitem{DM} C.~Dartyge and G.~Martin, \emph{Exponential sums with reducible polynomials}, Discrete Anal. 2019:15, 31~pp.; arXiv:1802.09090.
+\bibitem{Ku1} V.~Kuperberg, \emph{Sums of singular series with large sets and the tail of the distribution of primes}, Q. J. Math. 74 (2023), 1457--1479; arXiv:2210.09775.
+\bibitem{Ku2} V.~Kuperberg, \emph{Sums of singular series along arithmetic progressions and with smooth weights}, Int. J. Number Theory 21 (2025), 53--74; arXiv:2301.06095.
+\bibitem{Merdy} K.~L.~Merdy, \emph{Second-order asymptotics for the weighted singular series of translated twin prime pairs}, preprint, Zenodo, 2 December 2026 (record 24741964, v24.4).
+\bibitem{MO} Y.~Jiang, \emph{What is known about the variance of the number of twin primes (or prime $k$-tuples) in short intervals?}, MathOverflow 515950 (2026), answer by J.~Jackson.
+\bibitem{MS} H.~L.~Montgomery and K.~Soundararajan, \emph{Primes in short intervals}, Comm. Math. Phys. 252 (2004), 589--617.
+\bibitem{Rios} Z.~Rios, \emph{Variance of prime $k$-tuples in short intervals: a singular-series identity, the rule $1-\delta^k/k!$, and three applications}, preprint, Zenodo, 22 November 2026, doi:10.5281/zenodo.24445291.
+\end{thebibliography}
+\end{document}
