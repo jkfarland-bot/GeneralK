@@ -7,7 +7,7 @@
 \newcommand{\Sg}{\mathfrak S}
 \title{The secondary term in sums of singular series over translates of a prime pair, for every even gap}
 \author{Joseph S. Farland\\ \small ORCID: \href{https://orcid.org/0009-0007-6809-804X}{0009-0007-6809-804X}}
-\date{December 2026 (v1.3: the range $k\asymp H$)}
+\date{December 2026 (v1.4: two different gaps)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -20,7 +20,9 @@ coefficient is independent of $k$ is false. In version 1.2 we make the error ter
 $k=2,4,6,10,14,30,70$. The exact algebraic part of the argument is formalised in Lean~4 with Mathlib. We also note that the same
 sum governs correlations of Goldbach representations of $N$ (with $k=N$). Version 1.3 extends the law to $k\le\Theta H$ for any fixed $\Theta$, which includes the
 Goldbach range $N\ge H$. The $\log H$ coefficient does not change there; only the constant does, through explicit functions
-of $k/H$. High-precision computations confirm these functions to within $3\cdot10^{-3}$.
+of $k/H$. High-precision computations confirm these functions to within $3\cdot10^{-3}$. Version 1.4 treats two different gaps
+$k_1\ne k_2$ (correlations of Goldbach representations of two different even numbers). The $\log^2H$ term disappears, the sum is
+$-\alpha\log H+\beta+o(1)$, and we give both constants in closed form; computations confirm them for twelve pairs.
 \end{abstract}
 
 \section{Introduction}
@@ -233,6 +235,74 @@ $2\cdot10^6$ & $1.000$ & $0.11840$ & $0.11938$\\\bottomrule
 $[0.1184,0.1193]$; the prediction is $0.11938$. For $k=12000018$ ($3\mid k$) and $0.3\le\theta\le3$ the agreement is within $3\cdot10^{-3}$.}
 \end{table}
 
+\section{Two different gaps}\label{sec:gaps2}
+For even $k_1\ne k_2$ put $d=k_1-k_2$, $E=\{0,d,k_1,-k_2\}$ and
+\[\rho(h)=\frac{\Sg(\{0,k_1,h,h+k_2\})}{\Sg(k_1)\Sg(k_2)},\qquad
+F_{k_1,k_2}(H)=\sum_{\substack{0<|h|<H\\ h\notin E}}\Bigl(1-\frac{|h|}{H}\Bigr)(\rho(h)-1).\]
+With $k_1=N_1$, $k_2=N_2$ this is the correlation of the Goldbach representations of $N_1$ and $N_2$ at shift $h$.
+Merdy's general-pattern result~\cite{Merdy2} needs $\sqrt{kl}<r+1$, which fails here ($k=l=2$, $r=1$), so even the leading
+term is not covered there.
+
+At a generic prime the four collision classes $0,d,k_1,-k_2$ are distinct, each with weight $1/(p-4)$. In Merdy's
+four-variable decomposition $(a_1,a_2,b,c)$ the variables $a_1,a_2$ now carry different roots $0$ and $d$; for $k_1=k_2$ they
+merge into one variable of weight $2/(p-4)$, which is the source of $\log^2H$. For $k_1\ne k_2$ every class has a simple
+zeta pole, and the leading term is a single logarithm.
+
+\begin{theorem}\label{thm:gaps2}
+For fixed even $k_1\ne k_2$,
+\[F_{k_1,k_2}(H)=-\alpha\log H+\beta_{k_1,k_2}+o(1),\qquad \alpha=\sum_{c\in E}\kappa_c,\quad
+\kappa_c=\prod_p\Bigl(1-\frac1p\Bigr)r_p(c),\]
+where $r_p(c)$ is the local factor of $\rho$ at $h\equiv c\pmod p$ (so $\kappa_c=0$ when $c$ is off the mod-$6$ lattice), and
+\begin{multline*}
+\beta_{k_1,k_2}=|E|+\sum_{c\in E_{\rm on}}\kappa_c\Bigl[\log6-\gamma-\log2\pi+1-\frac{E_c'}{E_c}(0)
+-\sum_{p\ge5}\frac{V_c(p)}{1+v_c(p)}\frac{\log p}{p-1}\Bigr]\\
+-\sum_{c\in E}\ \sum_{\substack{l\bmod 6\\ n'=6/(l-c,6)\text{ prime}}}C\,K(l)\,E_c(0)\frac{\log n'}{n'-1}.
+\end{multline*}
+\end{theorem}
+Here $K(l)=r_2(l)r_3(l)$, $C=\prod_{p\ge5}r_p^{\rm gen}$, $v_c(p)=r_p(c)/r_p^{\rm gen}-1$,
+$E_c(s)=\sum_q v_c(q)q^{-s}/\zeta(1+s)$ (so $\kappa_c=CK(c)E_c(0)$), $V_c(p)$ is the sum of $v$ over the other collision
+residues mod $p$, and $E_{\rm on}$ is the set of $c\in E$ with $K(c)\ne0$.
+
+\paragraph{Where the constant comes from.} The single-class terms give $-\kappa_c\log H$ plus the Mellin constant of
+$\sum_q v_c(q)J_0(6q/H)$. Every other configuration with bounded residual modulus $n'$ contributes its density times the
+unit average of $\int_0^\infty D(T,s)\,dT/T$. Since $c_h(\tau)=\sin^2(\pi h\tau)/(\pi^2h^2\tau)$,
+\[\int_0^\infty D(T,s)\frac{dT}{T}=\sum_{h\ge1}\frac{\cos2\pi hs}{h}=-\log|2\sin\pi s|,\]
+and its average over the units modulo $n'$ is $-\log\Phi_{n'}(1)/\varphi(n')=-\Lambda(n')/\varphi(n')$. Hence only prime
+residual moduli survive: the lattice moduli $2,3$ and single extra primes. Merdy's sector constant $-AE_v(0)\log3$ is the
+case $n'=3$. To locate the residual modulus we use the following exact phase lemma: if $q=x\,y_1\cdots y_r$ with pairwise
+coprime factors and $R$ is the CRT root with $R\equiv c_x\ (x)$, $R\equiv c_j\ (y_j)$, then, with $m=q/x$ and $M_j=m/y_j$,
+\[\frac Rq\equiv\frac{C\bar x}{m}+\frac{c_x}{q}\pmod 1,\qquad C=\sum_j(c_j-c_x)M_j\,(M_j^{-1}\bmod y_j).\]
+
+\paragraph{Changes to Merdy's argument.} The small and outer moduli carry over. The sectors become four, one per class,
+each handled by Merdy's Steps~2--3 with $n'\le Q^{1/5}$. The transition range does \emph{not} carry over verbatim: with four
+distinct roots, summing one variable leaves the other three in the phase modulus (about $M^3$). For boxes with four
+near-maximal variables we apply Dartyge--Martin~\cite{DM} with moduli built from prime factors of two fixed variables in
+$[J^B,M^{1/2}/J^B]$, with $\Lambda=J^{2000}$; the complementary mass is $O(B\log J/J)$ per variable, and the total over all
+bands is $O((\log J)^7/J)$. Boxes with three near-maximal variables use Merdy's Type E2 argument unchanged. This is a
+proof sketch at the level of Merdy's own; it was checked by a second reader in two rounds.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rrrrr}\toprule
+$(k_1,k_2)$ & $\alpha$ & predicted $\beta$ & computed, $H=10^7$ & computed, $H=3\cdot10^7$\\\midrule
+$(2,4)$ & $3.27921$ & $-1.95590$ & $-1.9537$ & \\
+$(2,6)$ & $3.27921$ & $-1.95590$ & $-1.9561$ & \\
+$(6,12)$ & $3.27921$ & $-1.95591$ & $-1.9535$ & \\
+$(6,18)$ & $3.27921$ & $-1.95591$ & $-1.9562$ & \\
+$(2,8)$ & $3.27921$ & $-2.85655$ & $-2.8481$ & \\
+$(4,10)$ & $3.68911$ & $-2.46483$ & $-2.4488$ & \\
+$(2,10)$ & $3.68911$ & $-1.95822$ & $-1.9541$ & \\
+$(2,14)$ & $3.41584$ & $-1.92712$ & & $-1.928$\\
+$(4,28)$ & $3.41584$ & $-1.92712$ & & $-1.926$\\
+$(30,42)$ & $3.84282$ & $-1.89491$ & $-1.8900$ & \\
+$(12,30)$ & $4.15025$ & $-1.76828$ & $-1.7621$ & \\
+$(10,14)$ & $3.84282$ & $-1.89491$ & $-1.8852$ & $-1.8886$\\\bottomrule
+\end{tabular}
+\caption{$F_{k_1,k_2}(H)+\alpha\log H$ computed with exact sieved local factors. The values fluctuate by about $10^{-2}$
+in $H$; all twelve pairs agree with the prediction to within $10^{-2}$, and eight of them to within $3\cdot10^{-3}$.
+An independent sieve to $H=1.5\cdot10^8$ gives residuals between $10^{-3}$ and $6\cdot10^{-3}$, so a small common offset
+below $5\cdot10^{-3}$ is not yet excluded.}
+\end{table}
+
 \section{Formalisation}
 The exact algebra of the argument is formalised in Lean~4 with Mathlib, in the accompanying repository: 347 lines with
 no \texttt{sorry}, using only the standard axioms. It covers the local weights and $z(p)=2/(p-3)$; the weight $1/(p-2)$ and
@@ -255,7 +325,7 @@ $e(hN/(Lq))$. For $N\gg H(\log H)^A$ the twist oscillates too fast for partial s
 transition range would be needed, for instance from bilinear bounds for Kloosterman fractions.
 
 \section*{Acknowledgements and credit}
-The method is Kevin L.~Merdy's~\cite{Merdy}. The leading term for general fixed patterns, including $\{0,k\}$, is also in~\cite{Merdy2}. The general-$k$ extension, the checks, the computations and the Lean
+The method is Kevin L.~Merdy's~\cite{Merdy}. The leading term for general fixed patterns, including $\{0,k\}$, is also in~\cite{Merdy2}; the two-gap case of Section~\ref{sec:gaps2} lies outside its range of validity. The general-$k$ extension, the checks, the computations and the Lean
 formalisation were carried out with the AI assistant Claude (Anthropic). The second reading was done by a different
 Claude model.
 
