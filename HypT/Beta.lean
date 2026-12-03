@@ -1,5 +1,9 @@
-import Mathlib
-import HypT.Local
+module
+
+public import Mathlib
+public import HypT.Local
+
+@[expose] public section
 
 /-!
 # Phase 1: local identities behind the closed form of `β_k`

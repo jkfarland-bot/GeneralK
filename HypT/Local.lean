@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Tier 1, part 1: local (prime-by-prime) identities for Theorem T*

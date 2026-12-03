@@ -1,4 +1,9 @@
-import HypT.Local
-import HypT.Phase
-import HypT.Lattice
-import HypT.Beta
+module
+
+public import HypT.Local
+public import HypT.Phase
+public import HypT.Lattice
+public import HypT.Beta
+
+@[expose] public section
+

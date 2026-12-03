@@ -24,3 +24,19 @@ The proof adapts Merdy's method (Zenodo 24741964, k = 2) to general k. The writt
 The analytic estimates (model-sum asymptotics, the Weil bound, the Dartyge-Martin Lemma 8) are not formalized.
 
 Build: `lake exe cache get && lake build`, then `lake env lean Axioms.lean`.
+
+## Lean: Gallagher's pair-sum asymptotic (Palomar entry)
+
+`GS/` is a complete Lean 4 / Mathlib proof, with no `sorry` and only the standard axioms, of
+
+$$\sum_{0<|h|<H}\Bigl(1-\frac{|h|}{H}\Bigr)\bigl(\mathfrak S(h)-1\bigr) = -\log H + 2 - \gamma - \log 2\pi + o(1),$$
+
+where $\mathfrak S(h)$ is the Hardy–Littlewood singular series of $\{0,h\}$. This is the $k=2$ case of Montgomery–Soundararajan (2004) and is equivalent to Goldston (1992).
+
+- `Challenge.lean`: the statement and its three definitions (twin prime constant, pair singular series, Fejér sum), Mathlib only.
+- `Solution.lean`: the same statement, proved by `GS.fejerSum_add_log_tendsto`.
+- `comparator.json`, `formalization.yaml`, `scripts/`: Palomar packaging, adapted from the PalomarTemplate; `scripts/verify-comparator.sh` runs `lake comparator` (needs `bubblewrap`, so CI runs it).
+
+Proof route (files in `GS/`): exact reduction `F(H) = 2C₂ Σ_d h(d) U(H/2d) − (H−1)` (`Reduce`, `Phi`); `U(Y) = ζ(2)Y − log Y + 1 − γ − log 2π + o(1)` via a Riemann sum for `∫₀¹ ψ(1/u) du = 2 − log 2π` and Stirling (`Riemann`, `Psi`, `M1`, `Tail`, `U`); Euler products for `Σh`, `Σh/d`, `Σh·log d` (`H`, `Summ`, `Euler`, `Log`); Tannery's theorem (`Main`).
+
+Submission to Palomar is at https://submit.palomar-registry.org/ with the full commit SHA, after CI passes.
