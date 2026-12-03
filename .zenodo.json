@@ -2,8 +2,26 @@
   "title": "GeneralK: the secondary term in sums of singular series over translates of a prime pair, for every even gap (Lean formalisation and note)",
   "upload_type": "software",
   "description": "Theorem T*: for every even k, the log H coefficient in the Fejer-weighted sum of normalised singular series of translated prime pairs is 2 gamma + log 4 pi - 1 + A*(k), A*(k) = sum over odd primes p dividing k of log p/(p-1), plus an exact T_k log H term when 3 divides k. Extends K. L. Merdy's k = 2 method (Zenodo 24741964). Contains a Lean 4 / Mathlib formalisation of the exact algebra (no sorry, standard axioms only), the proof outline, numerical scripts and a short note.",
-  "creators": [{"name": "[AUTHOR: J.S. to fill, format Family, Given]"}],
+  "creators": [
+    {
+      "name": "Farland, Joseph S.",
+      "orcid": "0009-0007-6809-804X"
+    }
+  ],
   "license": "Apache-2.0",
-  "keywords": ["singular series", "twin primes", "prime pairs", "Goldbach", "Lean 4", "Mathlib"],
-  "related_identifiers": [{"identifier": "10.5281/zenodo.24741964", "relation": "isSupplementTo", "scheme": "doi"}]
+  "keywords": [
+    "singular series",
+    "twin primes",
+    "prime pairs",
+    "Goldbach",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24741964",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ]
 }
