@@ -1,0 +1,533 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}{hyperref}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sk}{\Sg(k)}
+\title{Second-order asymptotics for sums of singular series over translates of a prime pair:\\
+every even gap, uniformity in the gap, the range $k\asymp H$, and two different gaps}
+\author{Joseph S. Farland\\ \small ORCID: \href{https://orcid.org/0009-0007-6809-804X}{0009-0007-6809-804X}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an even integer $k$ let $\rho_k(h)=\Sg(\{0,k,h,h+k\})/\Sg(\{0,k\})^2$ be the normalised singular series of two translated
+prime pairs, and $F_k(H)=\sum_{0<|h|<H,\,h\ne\pm k}(1-|h|/H)(\rho_k(h)-1)$. Merdy proved for twin primes ($k=2$) that
+$\Sg(2)F_2(H)=-\frac12\log^2H-(2\gamma+\log4\pi-1)\log H+\beta_2+o(1)$. We extend his method in four directions.
+(i)~For every even $k$ the $\log H$ coefficient is $2\gamma+\log4\pi-1+A^*(k)$, $A^*(k)=\sum_{p\mid k,\,p>2}\log p/(p-1)$,
+and when $3\mid k$ the degenerate translates $h=\pm k$ contribute an exact extra term $T_k\log H$, $T_k=2\Sg(\{0,k,2k\})/\Sg(k)$;
+the constant $\beta_k$ is given in closed form. (ii)~The error term is explicit in $k$, uniformly for $k\le H^{1/5-\varepsilon}$.
+(iii)~For $k\le\Theta H$ the law persists with the same coefficient $b_k$, the degenerate term becoming $(1-k/H)_+T_k\log H$, and an explicit constant depending on $k/H$;
+this covers correlations of Goldbach representations of $N$ at shifts $|h|<H$ with $N\asymp H$.
+(iv)~For two different gaps $k_1\ne k_2$ the $\log^2H$ term disappears and the sum is $-\alpha\log H+\beta+o(1)$ with both
+constants in closed form; the constant rests on the identity $\int_0^\infty D(T,s)\,dT/T=-\log|2\sin\pi s|$ for Merdy's
+lattice discrepancy. High-precision computations confirm every main term, and the exact algebraic identities of the
+single-gap argument are formalised in Lean~4. The proofs are sketches at the level of Merdy's preprint and have been read by an independent
+second reader, but they have not been refereed, and some steps of (iv) are not yet written out. We also explain why the available bounds for Kloosterman fractions stop
+at $k\le H^{1+\delta}$ for a small $\delta$.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+\subsection{Background}
+Sums of singular series over translates govern the variance and the higher moments of prime counts in short intervals
+(Gallagher~\cite{Ga}; Montgomery--Soundararajan~\cite{MS}; Kuperberg~\cite{Ku1,Ku2}). For translates of a fixed prime pair $\{0,k\}$
+the leading behaviour of $\sum_h(\rho_k(h)-1)$ was discussed on MathOverflow~\cite{MO} and by Rios~\cite{Rios}; the
+leading term for general fixed patterns is in Merdy's root-summed Fourier paper~\cite{Merdy2}. For $k=2$ Merdy~\cite{Merdy}
+proved the full second-order expansion
+\begin{equation}\label{eq:merdy}
+\Sg(2)F_2(H)=-\tfrac12\log^2H-(2\gamma+\log4\pi-1)\log H+\beta_2^h+o(1),\qquad \beta_2^h=1.0233\ldots,
+\end{equation}
+(in his lattice normalisation the constant is $-0.18084\ldots$), using a factorisation of the local factors, a lattice
+discrepancy, reciprocity in two asymmetric sectors, and a transition-range estimate built on a lemma of Dartyge and Martin~\cite{DM} and the Weil bound.
+
+\emph{The method of this paper is Merdy's.} Our contributions are the identification of every place where the gap enters,
+the new terms that appear there (the weight at primes dividing $k$, the degenerate translates when $3\mid k$, the reduced
+phase modulus, the twist when $k\asymp H$, and four distinct roots for two gaps), closed forms for all constants,
+high-precision numerical confirmation, and a Lean formalisation of the exact algebra.
+
+\subsection{Results}
+Throughout $k$ is even, $\Sg(k)=\Sg(\{0,k\})=2C_2\prod_{p\mid k,\,p>2}\frac{p-1}{p-2}$ with $C_2$ the twin prime constant, and
+\[
+F_k(H)=\sum_{\substack{0<|h|<H\\ h\ne\pm k}}\Bigl(1-\frac{|h|}{H}\Bigr)\bigl(\rho_k(h)-1\bigr),\qquad
+A^*(k)=\sum_{\substack{p\mid k\\p>2}}\frac{\log p}{p-1},\qquad T_k=\frac{2\Sg(\{0,k,2k\})}{\Sg(k)}.
+\]
+$T_k=0$ unless $3\mid k$. Put $b_k=2\gamma+\log4\pi-1+A^*(k)$.
+
+\begin{theorem}[every even gap]\label{thm:A}
+For every even $k\ge2$, as $H\to\infty$,
+\[
+\Sg(k)F_k(H)+T_k\log H=-\tfrac12\log^2H-b_k\log H+\beta^h_k+o(1),
+\]
+with $\beta_k^h$ given in closed form in Theorem~\ref{thm:B}. No hypothesis on primes is used.
+\end{theorem}
+In particular the coefficient depends on $k$ through $A^*(k)$ as soon as $k$ has an odd prime factor. Table~\ref{tab:slope}
+also shows that an earlier conjectured form of the coefficient (``Hypothesis~T'', with the weights at $p\mid k$ taken
+absolutely) misses by exactly the amount it predicts, $-\sum_{p\mid k,\,p>2}\log p/(p(p-1))$.
+
+\begin{theorem}[uniformity]\label{thm:unif}
+Let $\varepsilon>0$. There are $C,\eta>0$ such that for even $k\le H^{1/5-\varepsilon}$ the $o(1)$ in Theorem~\ref{thm:A} is
+\[
+\ll(\log\log3k)^{C}\,\frac{(\log\log H)^{10}}{\log H}+\frac{k(\log H)^{87}}{H}+k^{o(1)}H^{-\eta}.
+\]
+\end{theorem}
+For $k\le H^{1/5-\varepsilon}$ the first term dominates; the other two record how the gap enters.
+
+\begin{theorem}[the range $k\asymp H$]\label{thm:theta}
+Fix $\Theta>0$ and put $\theta=k/H$. Uniformly for even $k\le\Theta H$,
+\[
+\Sg(k)F_k(H)+(1-\theta)_+T_k\log H=-\tfrac12\log^2H-b_k\log H+\beta^h_k(\theta)+o(1),
+\]
+with $\beta^h_k(\theta)$ explicit (Section~\ref{sec:theta}, equation~\eqref{eq:betah}) and $\beta^h_k(0)=\beta^h_k$.
+\end{theorem}
+For $k=N$ the quantity $\rho_N(h)$ is exactly the normalised singular series for the correlation of Goldbach
+representations of $N$ at shift $h$ (Section~\ref{sec:goldbach}), so Theorem~\ref{thm:theta} describes these correlations
+for $N\le\Theta H$. In the range $N\ge H$ the sector term and the $T_N\log H$ term both vanish. Theorem~\ref{thm:gaps2}, by contrast, is for fixed
+$k_1,k_2$ as $H\to\infty$, i.e.\ the range $H\gg N_1,N_2$.
+
+\begin{theorem}[two different gaps]\label{thm:gaps2}
+Let $k_1\ne k_2$ be fixed even integers, $d=k_1-k_2$, $E=\{0,d,k_1,-k_2\}$,
+\[
+\rho(h)=\frac{\Sg(\{0,k_1,h,h+k_2\})}{\Sg(k_1)\Sg(k_2)},\qquad F_{k_1,k_2}(H)=\sum_{\substack{0<|h|<H\\h\notin E}}\Bigl(1-\frac{|h|}{H}\Bigr)(\rho(h)-1).
+\]
+Then $F_{k_1,k_2}(H)=-\alpha\log H+\beta_{k_1,k_2}+o(1)$, with $\alpha=\sum_{c\in E}\kappa_c$,
+$\kappa_c=\prod_p(1-1/p)\,r_p(c)$, and $\beta_{k_1,k_2}$ given by~\eqref{eq:beta12}.
+\end{theorem}
+
+\subsection{Status of the proofs}
+Theorems~\ref{thm:A}--\ref{thm:gaps2} are proved here at the level of rigour of Merdy's preprint~\cite{Merdy}, on whose
+Propositions~3.4, 4.2, 4.3, 5.1--5.3 and Appendix~A we rely. That preprint is itself not yet refereed. Each of our
+extensions was read by a second reader (a different AI model). The readers found errors (two wrong unit conversions) and
+gaps (notably the transition range for two gaps); all are corrected below. For Theorem~\ref{thm:gaps2} three routine steps
+are not yet written out: a $v$-weighted version of Merdy's Proposition~4.1 uniform in the modulus $6m$, the small-moduli
+proposition for each of the four classes, and the disjointness of the four sectors.
+We write ``proof sketch'' where an argument is given by its changes to Merdy's. Every main term has been checked
+numerically to $10^{-3}$--$10^{-2}$. The exact identities listed in Section~\ref{sec:lean} are formalised in Lean~4 with
+Mathlib, with no \texttt{sorry} and standard axioms only; the analytic estimates are not formalised.
+
+\section{Merdy's framework}\label{sec:framework}
+\subsection{Lattice and local factors}
+Write $r_p(h)$ for the local factor of $\rho_k$ at $p$, so $\rho_k(h)=\prod_pr_p(h)$. At $p=2$ and, when $3\nmid k$, at
+$p=3$ the factor vanishes off a residue class, so $\rho_k$ vanishes off $L\mathbb Z$, where $L=6$ if $3\nmid k$ and
+$L=2$ if $3\mid k$. At a generic prime $p\ge5$, $p\nmid k$, the three collision classes are $h\equiv0,\pm k$.
+
+\begin{proposition}[factorisation]\label{prop:fact}
+For $h=Li\ne0,\pm k$,
+\[
+\rho_k(Li)=c_k\prod_{\substack{p\mid k\\p\nmid L}}\bigl(1+u'(p)\mathbf 1_{p\mid i}\bigr)\sum_{a\mid i}u(a)\sum_{b\mid Li-k}v(b)\sum_{c\mid Li+k}v(c),
+\]
+with multiplicative weights supported on squarefree integers coprime to $6k$: $u(p)=2/(p-4)$, $v(p)=1/(p-4)$ at generic
+primes, and the new weight $u'(p)=1/(p-2)$ at primes $p\mid k$, $p\nmid L$.
+\end{proposition}
+At $p\mid k$ the classes $0$ and $\pm k$ coincide, so there is no $b$ or $c$ part; the divisor $a_k\mid\operatorname{rad}k$
+that these primes carry is a fixed fifth variable with at most $2^{\omega(k)}$ values. The mean-one identity
+$\frac1p\sum_{x\bmod p}r_p(x)=1$ (Gallagher~\cite{Ga}) holds at every prime; it is formalised for generic primes and for
+odd $p\mid k$.
+
+\subsection{The lattice discrepancy}
+Let $w_H(h)=(1-|h|/H)_+$. For $t>0$ and $s\in\mathbb R$ Merdy's discrepancy is
+\[
+D(t,s)=\sum_{j\in\mathbb Z}\bigl(1-t|j+s|\bigr)_+-\frac1t,\qquad J_0(t)=D(t,0)-1,
+\]
+and the lattice identity reads $\sum_{h\equiv R\,(m)}w_H(h)-H/m=D(m/H,R/m)$. Its Fourier expansion is
+$D(t,s)=\sum_{h\ne0}c_h(1/t)\,\e(hs)$ with $c_h(\tau)=\sin^2(\pi h\tau)/(\pi^2h^2\tau)$. Summing the factorisation against
+$w_{H'}$ on the lattice gives Merdy's exact reduction: the lattice sum $B_k(H')$ (Section~\ref{sec:beta}) equals an
+explicit finite term plus $c_k$ times
+\[
+\sum_{a_k,a,b,c}u'(a_k)u(a)v(b)v(c)\Bigl[D\bigl(q/H',R/q\bigr)-\textstyle\sum_{e}\mathbf 1_{e\equiv R\,(q)}w(e)\Bigr],
+\]
+where $q=a_kabc$, $R$ is the CRT root, $H'=H/L$ is the lattice length, and $e$ runs over the excluded points. It suffices to
+take $H$ a multiple of $L$: between consecutive multiples the weighted sum is affine in $1/H$ up to $O(1/H)$ (Merdy's
+interpolation remark). Below, arguments such as $J_0(q/H)$ refer to the lattice length.
+
+\subsection{Model, sectors, transition range}
+Merdy splits the moduli into small moduli $q\le H^{1/4}$ (Proposition~4.2), the averaged model (unit averages of $D$,
+Proposition~4.3 and the master identity), outer moduli (Proposition~5.1), two asymmetric sectors handled by reciprocity
+(Proposition~5.2), and a transition range of boxes in which three or four variables are comparable (Proposition~5.3,
+Appendix~A). The model sum (his Proposition~3.4) evaluates $\sum_q f(q)J_0(q/X)$ for a weight $f$ with
+$\sum_qf(q)q^{-s}=\zeta(1+s)^jE_f(s)$:
+for $j=1$,
+\begin{equation}\label{eq:model1}
+\sum_qf(q)J_0(q/X)=-E_f(0)\Bigl[\log X+\gamma+\log2\pi-1+\frac{E_f'}{E_f}(0)\Bigr]+O(X^{-\delta}).
+\end{equation}
+
+\section{Every even gap: proof of Theorem~\ref{thm:A}}\label{sec:A}
+We list the changes to Merdy's argument.
+
+\paragraph{Model sum and the source of $A^*(k)$.}
+In Merdy's master identity the averaged weight is $z(p)=2/(p-3)$ at generic primes and $z(p)=1/(p-2)$ at $p\mid k$.
+At a generic prime the Euler factor of $E_z$ has vanishing logarithmic derivative at $s=0$ (his Lemma~3.3). At $p\mid k$
+the factor is $(1+p^{-s}/(p-2))(1-p^{-1-s})^2$, whose logarithmic derivative at $0$ is $\log p/(p-1)$. Hence
+$E_z'/E_z(0)=\log12+A^*(k)$ for $L=6$ and $2\log2+A^*(k)$ for $L=2$, and his Proposition~3.4 gives the $\log H$ coefficient
+$b_k$ for both lattices after $H=LH'$.
+
+\paragraph{Degenerate translates ($3\mid k$).}
+For $L=2$ the excluded points $i=\pm k/2$ lie in the residue class for every $b$ in two families of moduli:
+$\mathrm{Dg}_+=\{a=a_k,\ b\text{ arbitrary},\ c=1\}$ and its mirror. For these, $D$ and the excluded weight $w(k/2)$ diverge
+separately when summed over $b$. Only the combination is summable, and it satisfies the exact identity
+\begin{equation}\label{eq:deg}
+D\bigl(q/H,\,k/(2q)\bigr)-w(k/2)=-H/q\qquad(q\ge H+k),
+\end{equation}
+while it equals $J_0(q/H)+O(k/H)$ for $q\le2H$. We remove these families whole, for every $b$, before anything else.
+Their actual sum is $\sum_bv(b)J_0(a_kb/H)$ up to the tails above, and~\eqref{eq:model1} with $f=v$ (a single zeta pole)
+gives the $\log H$ coefficient $-E_v(0)$ per family. By the prime-by-prime identity
+\[
+4A_{\rm gen}\prod_{p\mid k,\,p>2}\frac p{p-1}\,E_v(0)=\frac{T_k}{\Sg(k)}
+\]
+(local factors $(p-3)(p-1)/(p-2)^2$ at generic primes, $1$ at odd $p\mid k$, $2$ at $p=2$), this is the term $-T_k\log H$.
+The unit-averaged version of the families stays in the model; its limit is exactly $0$, because
+$\prod_p(1+v/(p-1))(1-v/(p-1+v))=1$.
+
+\paragraph{Sectors and the reduced phase modulus.}
+The general phase formula is
+\begin{equation}\label{eq:phase}
+\frac Rq\equiv\frac k{Lq}-\frac{k\kappa\bar b}{Lac}\pmod1,\qquad \kappa=1+La\,\overline{(La)}_c,
+\end{equation}
+verified exactly on 3000 random configurations and formalised. Because $k\kappa$ need not be a unit, the phase lives
+modulo $n'=n/\gcd(k,n)$: $n'=3a'c$ for $L=6$ and $n'=a'c$ for $L=2$, with $a=a_ka'$. As $b$ runs over the units modulo
+$n'$ so does the phase, and Merdy's Steps~2--4 go through with $\bar D_{n'}$ in place of $\bar D_n$. Step~4 uses
+\[
+\int_0^\infty\bar D_{n'}(t)\frac{dt}t=-\frac{\Lambda(n')}{\varphi(n')},
+\]
+so only prime $n'$ survive. For $L=6$ the limit comes from $n'=3$ and every $a_k$; for $L=2$, $n'=1$ occurs exactly for
+the degenerate families, and $n'=p$ prime adds convergent terms.
+
+\paragraph{Small and outer moduli; transition range.}
+Merdy's Propositions~4.2, 4.3 and~5.1 hold with constants depending on $k$: they only use $u=(\tau(n)/n)*e$ with
+$\sum|e(d)|d^\delta<\infty$, and divisor-sum bounds on $i$, $Li\pm k$. In Appendix~A the factor $a_k$ is a fixed fifth
+variable; summing over an $a$-factor gives a phase $C\bar x/n$ with $(C,n)=(h,n)$ and no new bad primes; summing over
+$b$ or $c$ gives numerator $hk\kappa$; since the phase modulus $n'=n/\gcd(k,n)$ contains no prime of $k$, the
+bad-prime modulus is still at most $6|h|$. Every application of~\cite[Lemma~8]{DM} and of the
+one-step two-factor lemma goes through, and every exponent in Merdy's loss table is unchanged. The transition contribution
+is $O((\log J)^6/J)$, $J=\log2Q$. \qed
+
+\section{The constant $\beta_k$}\label{sec:beta}
+Work in lattice units: $B_k(H')=\sum_{0<|i|<H',\,i\ne\pm k/L}(1-|i|/H')(g(i)-1)$ with $g(i)=\rho_k(Li)/L$, so that
+$B_k(H')=-\frac c2\log^2H'-\alpha\log H'+\beta_k+o(1)$ with $c=1/(L\Sg(k))$. Let
+$W=\prod_{p\ge5,\,p\nmid k}(1-(p-2)^{-2})$, put $\ell_k=\log12+A^*(k)$ if $3\nmid k$ and $\ell_k=2\log2+A^*(k)$ if $3\mid k$, and
+\[
+L_{2,k}=-4\log^22-[3\nmid k]\tfrac32\log^23-6\sum_{p\ge5,\,p\nmid k}\frac{\log^2p}{(p-1)^2}-\sum_{\substack{p\mid k\\p>2}}\frac{(p+2)\log^2p}{(p-1)^2}.
+\]
+The last sum is new: $-(p+2)\log^2p/(p-1)^2$ is the second logarithmic derivative at $0$ of the local factor at $p\mid k$.
+With $I_0=1-\log2\pi$, $I_1=\zeta''(0)+\log2\pi-1$, $\gamma_1$ the first Stieltjes constant,
+$\widehat b_k=\gamma^2-2\gamma_1+2\gamma\ell_k+\frac12(\ell_k^2+L_{2,k})$ and $M_k=c\,[I_1+(2\gamma+\ell_k)I_0-\widehat b_k]$:
+
+\begin{theorem}[closed form]\label{thm:B}
+If $3\nmid k$, $\beta_k=1+M_k-\frac W3\log3$. If $3\mid k$, $\beta_k=3+M_k+\mathrm{Dg}_k+\mathrm{Sec}_k$ with
+\begin{align*}
+\mathrm{Dg}_k&=-W\Bigl[\gamma+\log2\pi-1+\log2-\sum_{p\ge5,\,p\nmid k}\frac{2\log p}{(p-1)(p-3)}\Bigr],\\
+\mathrm{Sec}_k&=-3W\sum_{p\ge5,\,p\nmid k}\frac{\log p}{(p-1)(p-3)}.
+\end{align*}
+In the units of Theorem~\ref{thm:A}, $\beta^h_k=\Sg(k)(L\beta_k-3)+(b_k+T_k)\log L+\frac12\log^2L$.
+\end{theorem}
+For $k=2$ this is Merdy's constant.
+\begin{proof}[Proof sketch]
+The model piece $M_k$ is Merdy's Proposition~3.4 with the $k$-modified Euler factors. For $3\nmid k$ the sector constant
+comes from $n'=3$: $-\frac{\log3}3\prod_{p\ge5,p\nmid k}(1-(p-2)^{-2})$. For $3\mid k$:
+the baseline is $3=1+2w(k/2)$ plus the $b=1$ correction; $\mathrm{Dg}_k$ is the Mellin evaluation~\eqref{eq:model1} of the
+degenerate families, with $E_v'/E_v(0)=\log2+A^*(k)-\sum_{p}2\log p/((p-1)(p-3))$ and the $u'$-average of $\log a_k$;
+$\mathrm{Sec}_k$ collects the residual moduli $n'=p$ in both sectors, with sector weight $(u(p)+v(p))/(1+v(p))=3/(p-3)$ and
+Step~4 integral $-\log p/(p-1)$.
+
+\emph{Domination for $\mathrm{Sec}_k$.} Following Merdy's Proposition~5.2, Steps~1--4, with $a=a_ka'$, $n=2ac$, $k'=k/2$:
+reciprocity gives $r/q=k/(2q)-k'\kappa\bar b/(ac)$, and since $a_k\mid k'$ the second term is
+$(k'/a_k)\kappa\bar b/(a'c)$, a unit numerator modulo $n'=a'c$. The shift $k/(2q)$ moves $D$ by at most $k/H$.
+Equidistribution of $b$ modulo $n'$ (Step~2) is verbatim. For Step~3, Merdy's three-range split is scale-invariant in
+the factor $a_k$, so $\sum_bv(b)|D_0(a_kbd/H)-D_0(a_kb/H)|\ll1+\log d$ uniformly, and the $(a_k,a',c)$ term is
+$\ll u'(a_k)u(a')v(c)\tau(n')(1+\log n')/\varphi(n')$, which is summable. Dominated convergence then justifies the
+interchange of limit and sum.
+\end{proof}
+The h-unit conversion uses $F_k(H)=LB_k(H/L)-3+O(k/H)$, which holds for both lattices (checked directly at $k=6$:
+$F=-82.27438$ against $2B-3=-82.27439$).
+
+\section{Uniformity in $k$: Theorem~\ref{thm:unif}}\label{sec:unif}
+\begin{proof}[Proof sketch]
+Every step of~\cite{Merdy} was re-read with $k$ tracked. The gap enters in four ways.
+\begin{enumerate}[leftmargin=*]
+\item The small and outer moduli, the averaged tail and the divisor-sum bounds cost factors $(\log\log3k)^C$ or $k^{o(1)}$.
+\item The reciprocity step discards $\e(hk/(Lq))$, at cost $O(|h|kJ^3/Q)$ with $|h|\le(\log H)^{80}$, i.e.\
+$O(k(\log H)^{87}/H)$ since $Q\ge H/\log^4H$. When $3\mid k$ the degenerate families cost $O(k\log H/H)$.
+\item The phase modulus $n'=n/\gcd(k,n)$ contains no prime of $k$, so the bad-prime modulus stays $\le6|h|$ and the
+asymmetric sectors, defined on $n'$, need no change. The fixed factor $a_k$ lowers the box scale to $M\gg Q^{1/5}$ for
+$k\le H^{1/5}$; every use of $M$ in Appendix~A is scale-free or needs only $M\ge Q^c$.
+\item The summed variable must be coprime to $k$. When $k$ has many small primes, Merdy's truncations at $J^{40}$ no longer
+control the tails of the expansions $xv(x)=\sum f_1(d)$ (with $f_1(p)=-1$ at $p\mid k$). Rankin's trick with
+$\sigma=1/\log J$ (using $\omega(k)\ll J$ and a primorial bound) shows that the tail beyond $\mathcal L=\exp(40\log^2J)$ is
+$\ll J^{-20}(\log J)^4$ after convolution with the generic part. Replacing Merdy's thresholds $J^{2000},J^{4000},J^{20000}$ by $\mathcal L^{10},\mathcal L^{20},\mathcal L^{100}$
+keeps every saving in his Lemmas. Recounting: bad-factor mass $O(\log^2J/J)$, exceptional boxes $O(J\log^4J)$, total
+$O((\log J)^{10}/J)$ in place of his $(\log J)^6/J$.
+\end{enumerate}
+The sector limit (Step~4) has rate $O((\log\log3k)^C/\log^4H+k(\log H)^3/H+k^{o(1)}H^{-\eta})$, using $\bar D_n(t)=-1/t$ exactly for
+$t>n$ and a power-saving density for $\sum_{b\le x,(b,n'k)=1}v(b)$.
+\end{proof}
+\begin{remark}
+The exponent $1/5$ enters only through the box scale $M\gg(Q/a_k)^{1/4}$. Section~\ref{sec:theta} removes it by truncating
+$a_k$ instead (change~4 there). The error bound is below $1$ only for astronomically large $H$,
+so numerics test the main terms, not the rate.
+\end{remark}
+
+\section{The range $k\asymp H$: Theorem~\ref{thm:theta}}\label{sec:theta}
+\subsection{Statement of the constant}
+In lattice units, with $c=1/(L\Sg(k))$ and $\mathrm{model}_k=M_k$,
+\[
+\beta_k(\theta)=\begin{cases}1+M_k-(1-\theta)_+\frac W3\log3,&3\nmid k,\\[2pt]
+1+2(1-\theta)_++M_k+(1-\theta)_+\bigl(\mathrm{Sec}_k+\mathrm{Dg}_k-cT_kI(0)\bigr)+cT_kI(\theta),&3\mid k,\end{cases}
+\]
+where
+\[
+I(\theta)=-\tfrac12\bigl[(1+\theta)\log(1+\theta)+|1-\theta|\log|1-\theta|-2\theta\log\theta\bigr]+(1-\theta)_+(1-\log2\pi).
+\]
+The conversion to $h$-units is $F=6B-5+2(1-\theta)_+$ for $L=6$ and $F=2B-1-2(1-\theta)_+$ for $L=2$, with $B$ at lattice
+length $H/L$. Hence
+\begin{equation}\label{eq:betah}
+\beta^h_k(\theta)=\begin{cases}\Sg(k)\bigl(6\beta_k(\theta)-5+2(1-\theta)_+\bigr)+b_k\log6+\frac12\log^26,&3\nmid k,\\[2pt]
+\Sg(k)\bigl(2\beta_k(\theta)-1-2(1-\theta)_+\bigr)+\bigl(b_k+(1-\theta)_+T_k\bigr)\log2+\frac12\log^22,&3\mid k.\end{cases}
+\end{equation}
+In the Goldbach range $\theta\ge1$ the sector term and the $T_k\log H$ term vanish, $I(\theta)\to0$ as $\theta\to\infty$
+($I(1)=-\log2$), and
+$\beta_k(\theta)=1+M_k$ $(3\nmid k)$ or $1+M_k+cT_kI(\theta)$ $(3\mid k)$.
+
+\subsection{Proof sketch}
+There are four changes to the argument of Section~\ref{sec:unif}.
+\begin{enumerate}[leftmargin=*]
+\item \emph{Twist.} After reciprocity the phase carries $\e(hk/(Lq))$, which is no longer negligible. Keep it as a weight
+$g(b)$ in Abel summation: with $K=(\log H)^{80}$ the frequency cutoff, its total variation over an interval of $b$ is
+$\ll Kk/Q\ll(\log H)^{84}\theta$. Every term of the transition range that it touches is an exponential sum saving a power of
+$\mathcal L$, which absorbs this factor. The
+terms with only a logarithmic saving (the products of two bad factors $B_bB_c$, $B_bB_{a_1}$) are bounded absolutely and
+never see the phase; nor do the Fourier truncation and the M\"obius tails. Sums over an $a$-factor carry no twist at all.
+\item \emph{Sectors.} The shift is $s=\theta/t$ with $t=q/H$. Since
+\[
+\sum_{u\in(\mathbb Z/n)^\times}D\Bigl(t,\frac un+s\Bigr)=\sum_{d\mid n}\mu(d)\,D\Bigl(\frac{td}n,\frac{ns}d\Bigr)
+\]
+and $D(\tau,\theta/\tau)\to(1-\theta)_+$ as $\tau\to\infty$, the sector constant is multiplied by $(1-\theta)_+$.
+Uniformity in $\theta\le\Theta$ comes from the quantitative Step~4 of Section~\ref{sec:unif} (not from dominated
+convergence); the domination bound loses a factor $\log(1+\theta)$.
+\item \emph{Degenerate families} ($3\mid k$). The diagonal term $2w(k/2)$ becomes $2(1-\theta)_+$. The family sums are
+Stieltjes integrals of $g(t)=D(t,\theta/t)-(1-\theta)_+\mathbf 1_{t>1}$ against the $v$-measure, which give the factor
+$(1-\theta)_+$ on $T_k\log H$ and the function $I(\theta)=\int_0^\infty g(t)\,dt/t$. For $\theta\ge1$,
+$D(t,\theta/t)=\sum_{m\ge1}(1-|\theta-mt|)_+-1/t$, each $m$ gives the same integral after $x=mt$, and Euler--Maclaurin in
+$m$ leaves minus half the second difference of $x\log x$, which is the closed form above.
+\item \emph{Large $a_k$.} For $k$ up to $\Theta H$ the fixed factor $a_k\mid\operatorname{rad}k$ is truncated at $\mathcal L$:
+by Rankin's trick with $\sigma=1/\log J$ (using $\omega(k)\ll J$) the $u'$-mass of $a_k>\mathcal L$ is $\ll J^{-20}$, and those
+families are bounded trivially. With $a_k\le\mathcal L=H^{o(1)}$ the box scale is $M\gg Q^{1/4-o(1)}$, so every $Q^c$
+condition of Section~\ref{sec:unif} holds again; we rechecked the prime-extraction ranges, the $q_1^{-1/8}$ saving and the
+regular-box sector bound with this scale. The density conditions $a_k\le H^{1-\varepsilon}$ and $k^{o(1)}H^{-\eta}$ of the
+sector rate then hold with room.
+\end{enumerate}
+This part is a sketch: it was read by the second reader, but the margins were rechecked by us only.
+The divisor sums over $Li\pm k$ in the outer moduli are short-interval sums, which is why the range is $k\le\Theta H$ with
+$\Theta$ fixed; Shiu's theorem and the quantitative Step~4 would extend it to $k\le H(\log H)^A$.
+
+\section{Two different gaps: Theorem~\ref{thm:gaps2}}\label{sec:gaps2}
+\subsection{Structure}
+At a generic prime ($p\ge5$, $p\nmid k_1k_2d(k_1+k_2)$) the four collision classes $0,d,k_1,-k_2$ are distinct, each with
+weight $v(p)=1/(p-4)$. In Merdy's four-variable decomposition $(a_1,a_2,b,c)$ the variables $a_1,a_2$ now carry different
+roots $0$ and $d$. For $k_1=k_2$ they merge into one variable of weight $2/(p-4)$, the source of $\log^2H$; for $k_1\ne k_2$
+every class has a simple zeta pole, so the leading term is a single logarithm. At the finitely many special primes two or
+more classes coincide; those primes are kept as explicit finite factors in the bounded part of the modulus.
+Merdy's general-pattern theorem~\cite{Merdy2} needs $\sqrt{kl}<r+1$, which fails here ($k=l=2$, $r=1$), so even the leading
+term is new.
+
+Write $r_p(x)=1+e_p(x)$, $C=\prod_{p\ge5}r_p^{\rm gen}$, $K(l)=r_2(l)r_3(l)$ for the mod-$6$ lattice weight,
+$v_c(p)=r_p(c)/r_p^{\rm gen}-1$, $E_c(s)=\sum_qv_c(q)q^{-s}/\zeta(1+s)$, so that $\kappa_c=CK(c)E_c(0)$, and
+$V_c(p)=\sum_{x\ne c}v_p(x)$ over the other collision residues modulo $p$. Let $E_{\rm on}=\{c\in E:K(c)\ne0\}$. Then
+\begin{multline}\label{eq:beta12}
+\beta_{k_1,k_2}=|E|+\sum_{c\in E_{\rm on}}\kappa_c\Bigl[\log6-\gamma-\log2\pi+1-\frac{E_c'}{E_c}(0)
+-\sum_{p\ge5}\frac{V_c(p)}{1+v_c(p)}\frac{\log p}{p-1}\Bigr]\\
+-\sum_{c\in E}\ \sum_{\substack{l\bmod 6\\ n'=6/(l-c,6)\text{ prime}}}C\,K(l)\,E_c(0)\frac{\log n'}{n'-1}.
+\end{multline}
+
+\subsection{Two identities}
+\begin{lemma}\label{lem:int}
+For $s\in\mathbb R\setminus\mathbb Z$, $\displaystyle\int_0^\infty D(T,s)\frac{dT}T=-\log|2\sin\pi s|$. Hence for $n\ge2$,
+\[
+\frac1{\varphi(n)}\sum_{u\in(\mathbb Z/n)^\times}\int_0^\infty D\Bigl(T,\frac un\Bigr)\frac{dT}T=-\frac{\Lambda(n)}{\varphi(n)}.
+\]
+\end{lemma}
+\begin{proof}
+From $D=\sum_{h\ne0}c_h(1/T)\e(hs)$ and $\int_0^\infty c_h(1/T)\,dT/T=1/(2|h|)$ we get
+$\sum_{h\ge1}\cos(2\pi hs)/h=-\log|2\sin\pi s|$. Since $\sum_h1/(2|h|)$
+diverges, the interchange needs a word: integrate over $T\in[T_0^{-1},T_0]$ first, where the Fourier series converges
+uniformly, and let $T_0\to\infty$ using Abel summation in $h$ (the partial sums of $\e(hs)/h$ are bounded for $s\notin\mathbb Z$)
+together with $D(T,s)=O(T)$ as $T\to0$ and $D(T,s)=-1/T$ for large $T$ when $s\notin\mathbb Z$ is fixed. For the average, $\prod_u|1-\e(u/n)|=\Phi_n(1)$ and
+$\log\Phi_n(1)=\Lambda(n)$ for every $n\ge2$.
+\end{proof}
+
+\begin{lemma}[phase lemma]\label{lem:phase}
+Let $q=x\,y_1\cdots y_r$ with pairwise coprime squarefree factors, and let $R$ be the CRT root with $R\equiv c_x\ (x)$ and
+$R\equiv c_j\ (y_j)$. Put $m=q/x$, $\bar x=x^{-1}\bmod m$, $M_j=m/y_j$. Then
+\[
+\frac Rq\equiv\frac{C\bar x}m+\frac{c_x}q\pmod1,\qquad C=\sum_j(c_j-c_x)M_j\,(M_j^{-1}\bmod y_j).
+\]
+\end{lemma}
+\begin{proof}
+$R-c_x$ vanishes modulo $x$, so $R-c_x=xT$ with $T\equiv(c_j-c_x)\bar x\pmod{y_j}$ for each $j$; by CRT $T\equiv C\bar x\pmod m$,
+and $R/q=c_x/q+T/m$. (Checked in exact rational arithmetic on 3000 random four-factor configurations: no mismatch.)
+\end{proof}
+
+\subsection{Proof sketch}
+\emph{Single-class terms give the logarithm.} If only one variable is nontrivial (class $c$), the root is $c$ exactly and
+the term is $CK(c)\sum_qv_c(q)J_0(6q/H)+O(|c|\log H/H)$; by~\eqref{eq:model1} its $\log H$ coefficient is
+$-CK(c)E_c(0)=-\kappa_c$.
+
+\emph{The constant.} As $H\to\infty$ the mass sits where one class variable $q_c$ is large and the rest (the residue $l$
+modulo $6$, a bounded $m$ and residues $x_p\ne c$ for $p\mid m$) is bounded. By Lemma~\ref{lem:phase},
+$R/(6q)=t/(6m)+c/(6q)$ with $t=(R_m-c)\bar q_c\bmod6m$, and $\bar q_c$ equidistributes over the units modulo $6m$. Pure
+on-lattice classes ($m=1$, $l\equiv c$) give the Mellin constant of~\eqref{eq:model1} at scale $H/6$. Every other
+configuration contributes its density $CK(l)E_c(0)\prod_{p\mid m}v_p(x_p)/(1+v_c(p))$ times the unit average of
+Lemma~\ref{lem:int}, so, since the residual moduli are squarefree, only prime $n'$ survive: the lattice moduli $n'\in\{2,3\}$ and single extra primes.
+Merdy's sector constant $-AE_v(0)\log3$ is the case $n'=3$. This yields~\eqref{eq:beta12}.
+
+\emph{Changes to Merdy's argument.} Small and outer moduli carry over. The sectors become four, one per class, each handled
+by Merdy's Steps~2--3 with $n'\le Q^{1/5}$; the majorant is $\prod_{p\mid m}3v(p)\tau(p)(1+\log p)/\varphi(p)$, summable.
+The transition range does not carry over verbatim: with four distinct roots, summing one variable leaves the other three
+in the phase modulus, of size about $M^3$. For boxes with four near-maximal variables, call a fixed variable
+\emph{strongly good} if it has a prime factor in $[J^B,M^{1/2}/J^B]$. If two fixed variables $y_2,y_3$ are strongly good,
+apply~\cite[Lemma~8]{DM} with $q_3=y_3/p_{y_3}$, $q_2=y_2/p_{y_2}$, $q_1=y_1p_{y_2}p_{y_3}$; then $q_1\ge J^{2B}$ gives
+$q_1^{-1/8}\le J^{-B/4}$, the factor $3^{\omega(q_1)}$ is averaged over $y_1$, and with threshold $J^{2000}$, $B=20000$ every term
+saves $J^{-100}$. The complementary mass is $O(B\log J/J)$ per variable (three classes of the excluded part: $1$, one prime,
+two primes), and a partition of unity over the three fixed variables leaves either two strongly good variables or two bad
+ones, the latter bounded absolutely by $O((B\log J/J)^2)$. Over all boxes and bands the total is $O((\log J)^7/J)$.
+Boxes with three near-maximal variables use Merdy's Type~E2 argument unchanged; boxes with at most two are regular. \qed
+
+\section{Numerical evidence}\label{sec:num}
+All computations use exact sieved local factors: Merdy's program generalised to arbitrary $k$ (lattice $L$, the factors at
+$p\mid k$, exclusion of the degenerate points), run on an Ubuntu virtual machine, and independent sieves in C++. Code and
+data are in the accompanying repository.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rrrr}\toprule
+$k$ & error of Theorem~\ref{thm:A} & error of Hypothesis~T & predicted error of Hypothesis~T\\\midrule
+2 & $-0.0012$ & $-0.0012$ & $0$\\
+4 & $-0.0045$ & $-0.0045$ & $0$\\
+6 & $-0.0049$ & $-0.188$ & $-0.183$\\
+10 & $+0.0057$ & $-0.075$ & $-0.080$\\
+14 & $+0.0005$ & $-0.046$ & $-0.046$\\
+30 & $-0.0058$ & $-0.269$ & $-0.264$\\
+70 & $-0.0024$ & $-0.129$ & $-0.127$\\\bottomrule
+\end{tabular}
+\caption{Fitted error of the $\log H$ coefficient (lattice height $10^6$ to $2\cdot10^7$).}\label{tab:slope}
+\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rrrr}\toprule
+$k$ & predicted $\beta_k$ (lattice) & computed at lattice height $2\cdot10^7$ & $\beta^h_k$\\\midrule
+2 & $-0.1808425$ & $-0.18093$ & $1.0233$\\
+4 & $-0.1808425$ & $-0.18149$ & \\
+6 & $+0.0303784$ & $+0.03201$ & $-2.2781$\\
+10 & $-0.1687626$ & $-0.16852$ & $0.0740$\\
+14 & $-0.1882606$ & $-0.18820$ & \\
+30 & $-0.0375686$ & $-0.03794$ & $-3.5643$\\
+70 & $-0.1608872$ & $-0.16059$ & \\\bottomrule
+\end{tabular}
+\caption{The constant $\beta_k$ (Theorem~\ref{thm:B}). Merdy's value for $k=2$ is $-0.1808425337$. Without the new pieces
+$\mathrm{Dg}_6=-1.07$ and $\mathrm{Sec}_6=-0.99$, $\beta_6$ would be off by about $1.2$; at lattice height $3\cdot10^7$ the
+computed $\beta_6$ is $1.4\cdot10^{-3}$ above the prediction and still falling.}
+\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rrrr}\toprule
+$H/L$ & $\theta$ & computed & predicted\\\midrule
+$2\cdot10^7$ & $0.100$ & $-0.15152$ & $-0.15082$\\
+$10^7$ & $0.200$ & $-0.12030$ & $-0.12080$\\
+$5\cdot10^6$ & $0.400$ & $-0.06012$ & $-0.06075$\\
+$3\cdot10^6$ & $0.667$ & $0.02002$ & $0.01931$\\
+$2\cdot10^6$ & $1.000$ & $0.11840$ & $0.11938$\\\bottomrule
+\end{tabular}
+\caption{The lattice constant $\beta_k(\theta)$ for $k=12000022$ ($3\nmid k$). For $k=120000022$ and $1\le\theta\le6.7$ the
+computed values lie in $[0.1184,0.1193]$ against the prediction $0.11938$. For $k=12000018$ ($3\mid k$) the degenerate term agrees with the prediction to within
+$3\cdot10^{-3}$ for $0.3\le\theta\le3$; at $\theta=6$ and $20$ (lattice heights only $10^5$--$3\cdot10^5$) the misses are
+$6.6\cdot10^{-3}$ and $8.5\cdot10^{-3}$, which do not discriminate.}
+\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rrrrr}\toprule
+$(k_1,k_2)$ & $\alpha$ & predicted $\beta$ & computed, $H=10^7$ & computed, $H=3\cdot10^7$\\\midrule
+$(2,4)$ & $3.27921$ & $-1.95590$ & $-1.9537$ & \\
+$(2,6)$ & $3.27921$ & $-1.95590$ & $-1.9561$ & \\
+$(6,12)$ & $3.27921$ & $-1.95591$ & $-1.9535$ & \\
+$(6,18)$ & $3.27921$ & $-1.95591$ & $-1.9562$ & \\
+$(2,8)$ & $3.27921$ & $-2.85655$ & $-2.8481$ & \\
+$(4,10)$ & $3.68911$ & $-2.46483$ & $-2.4488$ & \\
+$(2,10)$ & $3.68911$ & $-1.95822$ & $-1.9541$ & \\
+$(2,14)$ & $3.41584$ & $-1.92712$ & & $-1.928$ to $-1.940$\\
+$(4,28)$ & $3.41584$ & $-1.92712$ & & $-1.926$\\
+$(30,42)$ & $3.84282$ & $-1.89491$ & $-1.8900$ & \\
+$(12,30)$ & $4.15025$ & $-1.76828$ & $-1.7621$ & \\
+$(10,14)$ & $3.84282$ & $-1.89491$ & $-1.8852$ & $-1.8886$\\\bottomrule
+\end{tabular}
+\caption{$F_{k_1,k_2}(H)+\alpha\log H$ for two gaps. Values fluctuate by about $10^{-2}$ in $H$; the largest miss is
+$(4,10)$ at $H=10^7$ ($1.6\cdot10^{-2}$; $-2.462$ at $H=3\cdot10^6$). A longer sieve to $H=5\cdot10^8$ (400 values of $H$) for $(2,8)$,
+$(12,30)$, $(2,4)$, $(10,14)$ gives residuals with means $3.2$, $3.2$, $0.7$, $1.3\cdot10^{-3}$ over $[2\cdot10^8,5\cdot10^8]$,
+and $-0.1$, $2.3$, $0.7$, $0.7\cdot10^{-3}$ at $H=4.9\cdot10^8$, still falling: there is no common offset above
+$2.5\cdot10^{-3}$. The predicted $\beta$ is stable to eight digits when the prime sums are extended from $3\cdot10^5$ to $10^6$.}
+\end{table}
+
+\section{Formalisation}\label{sec:lean}
+The exact algebra of the argument is formalised in Lean~4 with Mathlib in the accompanying repository, with no
+\texttt{sorry} and using only the standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+It covers: the local weights and $z(p)=2/(p-3)$; the identity $(1+w)(1+z)=1+u$; the mean-one and singular-series local
+identities at generic primes and at $p\mid k$; the coefficient $\log p/(p-1)$ at $p\mid k$ and the vanishing generic
+coefficient; the local $T_k$ identities; the second logarithmic derivatives used in $\beta_k$; the averaged degenerate
+local identity; the sector weight $(u+v)/(1+v)=3/(p-3)$; the reciprocity law and the general-$k$ phase
+formula~\eqref{eq:phase}; the unit-average bijection; the shape of $J_0$; and the degenerate identity~\eqref{eq:deg}
+(under the hypothesis $k\le2H$). Lemmas~\ref{lem:int} and~\ref{lem:phase} and the two-gap identities are not formalised.
+The analytic estimates (model sums, Weil and Dartyge--Martin bounds, the transition range) are not formalised.
+
+\section{Goldbach pairs}\label{sec:goldbach}
+Correlating the Goldbach representations of an even $N$ at shift $h$ means counting $n$ with $n$, $N-n$, $n+h$ and $N-n-h$
+all prime. The roots of these linear forms modulo $p$ are $\{0,N,-h,N-h\}$, which is the root set of $\{0,k,h,h+k\}$ with
+$k=-N$. Hence the normalised singular series is exactly $\rho_N(h)$, and Theorems~\ref{thm:A}--\ref{thm:theta} are statements
+about Goldbach-pair correlations; Theorem~\ref{thm:gaps2} describes the correlation of the representations of two different
+even numbers $N_1,N_2$. All of this concerns the singular-series model only: it is parity-blind and says nothing about the
+Goldbach conjecture itself.
+
+\section{Limits of the method and outlook}\label{sec:outlook}
+\paragraph{$k$ far beyond $H$.} In the transition range the phase after summing a variable $x$ with the others fixed is
+$hC\bar x/m+hc_x/q$ (Lemma~\ref{lem:phase}). For an $a$-variable ($c_x=0$) there is no twist, and the Weil and
+Dartyge--Martin bounds are uniform in the numerator, hence in $k$. For a $b$- or $c$-variable ($c_x=\pm k$) the whole phase is
+the Kloosterman fraction $hk\bar m/x$ with the summed variable as modulus and numerator $hk$, against moduli of size about
+$H$; the numerator is $k/H$ times the modulus. Abel summation (Section~\ref{sec:theta}) handles the twist up to $k\le H^{1+o(1)}$, but the theorem we prove is
+$k\le\Theta H$. Among the
+bilinear bounds for Kloosterman fractions, those of Pascadi~\cite{Pa} and Dong--Robles--Zeindler~\cite{DRZ} require the
+numerator to be well below the product of the moduli, and only Bettin--Chandee~\cite[Theorem~1]{BC} allows a larger numerator, at a cost
+$\sqrt{1+a/(MN)}$. This suggests $k\le H^{1+\delta}$ with $\delta$ about $1/20$ at best, in balanced boxes. Beyond that one
+would need bilinear bounds with numerator much larger than the product of the moduli; we found no such result.
+Averaging over $k$ (trilinear forms) would give the law for almost all $k$ in any range.
+
+\paragraph{Further directions.} The method should extend to $r$ translated pairs with distinct gaps (each class with a
+simple pole), to $k\le H^{1-\varepsilon}$ in Theorem~\ref{thm:unif}, and to smooth weights.
+
+\section*{Acknowledgements and credit}
+The method is Kevin L.~Merdy's~\cite{Merdy}; the leading term for general fixed patterns is also in~\cite{Merdy2}, whose
+range of validity excludes the two-gap case of Section~\ref{sec:gaps2}. The extensions, checks, computations and the Lean
+formalisation were carried out with the AI assistant Claude (Anthropic); the second readings were done by a different
+Claude model. The author takes responsibility for the content. Earlier versions of these results appeared as the
+GeneralK notes v1.0--v1.4 (Zenodo).
+
+\begin{thebibliography}{99}
+\bibitem{BC} S.~Bettin and V.~Chandee, \emph{Trilinear forms with Kloosterman fractions}, Adv. Math. (2018); arXiv:1502.00769.
+\bibitem{DM} C.~Dartyge and G.~Martin, \emph{Exponential sums with reducible polynomials}, Discrete Anal. 2019:15, 31~pp.; arXiv:1802.09090.
+\bibitem{DRZ} A.~Dong, N.~Robles and D.~Zeindler, \emph{Bilinear forms with Kloosterman fractions and applications}, preprint (2026), arXiv:2601.00292.
+\bibitem{Ga} P.~X.~Gallagher, \emph{On the distribution of primes in short intervals}, Mathematika 23 (1976), 4--9.
+\bibitem{Ku1} V.~Kuperberg, \emph{Sums of singular series with large sets and the tail of the distribution of primes}, Q. J. Math. 74 (2023), 1457--1479; arXiv:2210.09775.
+\bibitem{Ku2} V.~Kuperberg, \emph{Sums of singular series along arithmetic progressions and with smooth weights}, Int. J. Number Theory 21 (2025), 53--74; arXiv:2301.06095.
+\bibitem{Merdy2} K.~L.~Merdy, \emph{A root-summed Fourier proof of weighted singular-series asymptotics for translated prime patterns}, preprint, Zenodo, 29 November 2026 (record 24649562).
+\bibitem{Merdy} K.~L.~Merdy, \emph{Second-order asymptotics for the weighted singular series of translated twin prime pairs}, preprint, Zenodo, 2 December 2026 (record 24741964, v24.4).
+\bibitem{MO} Y.~Jiang, \emph{What is known about the variance of the number of twin primes (or prime $k$-tuples) in short intervals?}, MathOverflow 515950 (2026), answer by J.~Jackson.
+\bibitem{MS} H.~L.~Montgomery and K.~Soundararajan, \emph{Primes in short intervals}, Comm. Math. Phys. 252 (2004), 589--617.
+\bibitem{Pa} A.~Pascadi, \emph{Sums of Kloosterman fractions and applications}, preprint (2026), arXiv:2611.34917.
+\bibitem{Rios} Z.~Rios, \emph{Variance of prime $k$-tuples in short intervals: a singular-series identity, the rule $1-\delta^k/k!$, and three applications}, preprint, Zenodo, 22 November 2026, doi:10.5281/zenodo.24445291.
+\end{thebibliography}
+\end{document}
