@@ -71,3 +71,33 @@ Values: beta^h_2 = 1.0232965, beta^h_10 = 0.0739587, beta^h_6 = -2.27805, beta^h
   Family-by-family exact sums match each piece to about 1e-3 or better. k = 6 at lattice H = 3e7 is +1.4e-3 above the
   prediction and still falling.
 Code: phase1/beta2.py, output in pred.txt.
+
+## Gap closed: the domination step for Sec_k when 3 | k (3 Dec, ~19:20 UTC; J.S. chose "close the gap first")
+This follows Merdy's Prop. 5.2, Steps 1-4. Notation: L = 2, a = a_k a' with a_k | rad k and a' generic, n = 2ac,
+k' = k/2.
+- **Step 1 (reciprocity).** r/q = k/(2q) - k' kappa bbar/(ac) (mod 1). Since a_k | k', the second term is
+  (k'/a_k) kappa bbar/(a'c), whose numerator is a unit modulo n' = a'c.
+  - The shift k/(2q) moves D by at most 2t k/(2q) = k/H (Lemma D(v)), a total of O(k J^3/H) over the band.
+  - As b runs over the units mod n', the phase runs over the units/n'.
+- **Step 2 (equidistribution of b mod n').** This is verbatim, with n' in place of n. The sector condition is put on
+  n' <= Q^(1/5); for fixed k, n <= 2 rad(k) n'. Cost O(n' Q^(-4 delta/5)), giving o(1).
+- **Step 3 (domination).** The averaged term is
+    A_k u'(a_k) u(a') v(c) sum_{(b, n') = 1} v(b) 1_band 1_sector Dbar_{n'}(q/H),
+  with Dbar_{n'}(t) = phi(n')^-1 sum_{d | n'} mu(d)[D0(td/n') - D0(t/n')] and t d/n' = a_k b d/H.
+  - Merdy's three-range split is scale-invariant in the factor a_k, so
+    sum_b v(b)|D0(a_k b d/H) - D0(a_k b/H)| << 1 + log d, uniformly in a_k.
+  - The (a_k, a', c) term is therefore << u'(a_k) u(a') v(c) tau(n')(1 + log n')/phi(n').
+  - This is summable: u(p) tau(p)/phi(p) = 4/((p-4)(p-1)) and v(p) tau(p)/phi(p) = 2/((p-4)(p-1)), and a_k runs over a
+    finite set. There is no loss across the O(log log H) bands.
+  - n' = 1 is exactly the degenerate families. They are removed whole, and Dbar_1 = 0 in any case.
+- **Step 4 (limit for fixed tuple).** The density of v(b) on (b, n') = 1 is E_v(0) prod_{p | n'} (1 + v(p))^-1, and
+  the integral of Dbar_{n'}(t) dt/t = -Lambda(n')/phi(n'). So only n' = p prime survives: (a' = p, c = 1) or (a' = 1, c = p).
+  - Each gives A_k u'(a_k) E_v(0) (u(p) or v(p))/(1 + v(p)) * (-log p/(p-1)).
+  - The c-sector is the mirror image.
+  - Sum: -2 W0 sum_p 3/(p-3) * log p/(p-1) = Sec_k.
+- **Interchange.** Dominated convergence over (a_k, a', c), using the summable majorant of Step 3, justifies exchanging
+  the limit H -> infinity with the sum. This is exactly Merdy's argument.
+
+**Status:** proved, at the same level of rigour as Merdy's Prop. 5.2. It rests on his Steps 2-3, which the second reader
+checked earlier for general k. The referee's family-by-family sums (n' = 5, 7, 11 match; composite n' = 35, 77 give ~0)
+confirm Step 4 numerically.

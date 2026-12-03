@@ -132,10 +132,12 @@ $k$ & predicted $\beta_k$ & computed, lattice $H=2\cdot10^7$ & $\beta^h_k$\\\mid
 70 & $-0.1608872$ & $-0.16059$ & \\\bottomrule
 \end{tabular}
 \end{center}
-A second reader (a different AI model) checked each piece, including exact family-by-family sums. One gap remains: for
-$3\mid k$, the exchange of the limit $H\to\infty$ with the sum over $p$ in $\mathrm{Sec}_k$ (Merdy's domination step for
-$n'=a'c$) has not been written out. At $k=6$ the computed value is still falling toward the prediction: $+1.4\cdot10^{-3}$
-above it at lattice height $3\cdot10^7$.
+A second reader (a different AI model) checked each piece, including exact family-by-family sums.
+For $3\mid k$ the sector sum is justified exactly as in Merdy's Proposition~5.2. Reciprocity reduces the phase to
+modulus $n'=a'c$, since $a_k$ divides $k/2$. Equidistribution of $b$ modulo $n'$ follows. The domination bound is
+$u'(a_k)u(a')v(c)\tau(n')(1+\log n')/\varphi(n')$, which is summable. Finally $\int_0^\infty\bar D_{n'}(t)\,dt/t=-\Lambda(n')/\varphi(n')$,
+so only prime $n'$ survive. At $k=6$ the computed value is still falling toward the prediction, $1.4\cdot10^{-3}$ above it at
+lattice height $3\cdot10^7$.
 
 \section{Numerical confirmation}
 We generalised Merdy's program to arbitrary $k$, using lattice $L$, the factors at $p\mid k$, and exclusion of the degenerate
