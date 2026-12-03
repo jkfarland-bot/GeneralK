@@ -7,7 +7,7 @@
 \newcommand{\Sg}{\mathfrak S}
 \title{The secondary term in sums of singular series over translates of a prime pair, for every even gap}
 \author{Joseph S. Farland\\ \small ORCID: \href{https://orcid.org/0009-0007-6809-804X}{0009-0007-6809-804X}}
-\date{December 2026}
+\date{December 2026 (v1.1: closed form for $\beta_k$)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -100,6 +100,44 @@ For the $\log H$ coefficient alone, the weak bound $C_k(H)=o(\log H)$ for the no
 The argument was checked line by line, and independently by a second reader (a different AI model). Neither found an error.
 The second reader's points (removal of the degenerate families, the reduced sector modulus, bookkeeping of $a_k$) are folded
 in above.
+
+
+\section{The constant $\beta_k$}
+Work in lattice units, $B_k(H)=\sum_{0<|i|<H,\ i\ne\pm k/L}(1-|i|/H)\bigl(g(i)-1\bigr)$ with $g(i)=\rho_k(Li)/L$, so that
+$B_k(H)=-\tfrac c2\log^2H-\alpha\log H+\beta_k+o(1)$, $c=1/(L\Sg(k))$. Let $W=\prod_{p\ge5,\,p\nmid k}\bigl(1-(p-2)^{-2}\bigr)$, put
+$\ell_k=\log12+A^*(k)$ if $3\nmid k$ and $\ell_k=2\log2+A^*(k)$ if $3\mid k$, and let
+\[
+L_{2,k}=-4\log^22-[3\nmid k]\tfrac32\log^23-6\!\!\sum_{p\ge5,\,p\nmid k}\!\frac{\log^2p}{(p-1)^2}-\sum_{\substack{p\mid k\\p>2}}\frac{(p+2)\log^2p}{(p-1)^2}.
+\]
+The term $-(p+2)\log^2p/(p-1)^2$ is the second logarithmic derivative at $0$ of the local factor at $p\mid k$. With
+$\widehat b_k=\gamma^2-2\gamma_1+2\gamma\ell_k+\tfrac12(\ell_k^2+L_{2,k})$ and $M_k=c\,[I_1+(2\gamma+\ell_k)I_0-\widehat b_k]$:
+\begin{itemize}
+\item if $3\nmid k$: $\beta_k=1+M_k-\tfrac W3\log3$, which is Merdy's formula at $k=2$;
+\item if $3\mid k$: $\beta_k=3+M_k+\mathrm{Dg}_k+\mathrm{Sec}_k$, with
+$\mathrm{Dg}_k=-W\bigl[\gamma+\log2\pi-1+\log2-\sum_{p\ge5,\,p\nmid k}\frac{2\log p}{(p-1)(p-3)}\bigr]$ (the degenerate families,
+by a Mellin evaluation; the unit-averaged degenerate families contribute exactly $0$), and
+$\mathrm{Sec}_k=-3W\sum_{p\ge5,\,p\nmid k}\frac{\log p}{(p-1)(p-3)}$ (residual moduli $n'=p$ in the two sectors).
+\end{itemize}
+In the units of Theorem~\ref{thm}, $\beta^{h}_k=\Sg(k)(L\beta_k-3)+(b_k+T_k)\log L+\tfrac12\log^2L$ with
+$b_k=2\gamma+\log4\pi-1+A^*(k)$, using $F_k(H)=LB_k(H/L)-3+O(k/H)$.
+
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$k$ & predicted $\beta_k$ & computed, lattice $H=2\cdot10^7$ & $\beta^h_k$\\\midrule
+2 & $-0.1808425$ & $-0.18093$ & $1.0233$\\
+6 & $+0.0303784$ & $+0.03201$ & $-2.2781$\\
+10 & $-0.1687626$ & $-0.16852$ & $0.0740$\\
+14 & $-0.1882606$ & $-0.18820$ & \\
+30 & $-0.0375686$ & $-0.03794$ & $-3.5643$\\
+70 & $-0.1608872$ & $-0.16059$ & \\\bottomrule
+\end{tabular}
+\end{center}
+A second reader (a different AI model) checked each piece, including exact family-by-family sums.
+For $3\mid k$ the sector sum is justified exactly as in Merdy's Proposition~5.2. Reciprocity reduces the phase to
+modulus $n'=a'c$, since $a_k$ divides $k/2$. Equidistribution of $b$ modulo $n'$ follows. The domination bound is
+$u'(a_k)u(a')v(c)\tau(n')(1+\log n')/\varphi(n')$, which is summable. Finally $\int_0^\infty\bar D_{n'}(t)\,dt/t=-\Lambda(n')/\varphi(n')$,
+so only prime $n'$ survive. At $k=6$ the computed value is still falling toward the prediction, $1.4\cdot10^{-3}$ above it at
+lattice height $3\cdot10^7$.
 
 \section{Numerical confirmation}
 We generalised Merdy's program to arbitrary $k$, using lattice $L$, the factors at $p\mid k$, and exclusion of the degenerate

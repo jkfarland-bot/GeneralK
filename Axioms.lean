@@ -10,3 +10,6 @@ open HypT
 #print axioms phase_formula
 #print axioms J0_shape
 #print axioms degenerate_D_family
+#print axioms dividing_second_logderiv
+#print axioms averaged_degenerate_local
+#print axioms sector_weight
