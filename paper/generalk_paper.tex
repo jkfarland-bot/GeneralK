@@ -1069,17 +1069,23 @@ $0<|d|\le H^A$. With $W=1+w(d/H)$ it is
 -W\kappa_d\log H+W+\kappa_d\bigl(I(0)+I(d/H)-\gamma W\bigr)
 +W\mathcal L_d+O_A(H^{-\eta_A})
 \]
-for some $\eta_A>0$. The sampled average adds an error of $O_A(HJ^5(\log(2J))^C/K)$.
+for some $\eta_A>0$. The sampled average differs from the complete model by
+$O_A(HJ_K^4(\log J_K)^C/K)$, where $J_K=\log(2K)$.
+Henriot's divisor bound~\cite{Henriot} gives the two-logarithm estimate for the
+fixed factors $\tau(|h|)\tau(|h-d|)$, whose linear arguments have distinct roots.
+The two variable divisor factors supply the other two logarithms.
 The two generic variables allow ordinary completion at the zero anchor and joint completion of the
 inverse phase and smooth weight at the moving anchor when the displacement is small. At large
 displacement, the moving anchor is outside the window. Fixing a residue class modulo the complementary
 coordinate fixes the inverse phase, and derivative estimates bound the remaining reciprocal phase~\cite{RS,AdR}.
 With derivative order growing, the complete-model expansion also holds for
 $|d|\le H^{(\log\log(2H))/20}$ with error $O(\exp(-b(\log(2H))^{3/4}))$ for an absolute $b>0$.
-The accompanying proof gives the cutoffs and sampling error for this range. A primorial
-construction in the notes gives differences with $|d|\le\exp(cH^\eta)$ for any fixed $c,\eta>0$
-on which the complete-model formula misses a term of order $(\log H)^2$. The obstruction comes
-from the hybrid product with shared-gap factors at the small primes and ordinary pair factors above them.
+The accompanying proof gives the cutoffs and sampling error for this range.
+For every fixed $c,\eta>0$ and all sufficiently large $H$, the primorial construction in the notes
+gives a positive even $d\le\exp(cH^\eta)$ for which the two-anchor expression exceeds the
+complete-model tent sum by at least $b_\eta(\log H)^2$, where $b_\eta>0$ depends only on $\eta$.
+The obstruction comes from the hybrid product with shared-gap factors at the small primes
+and ordinary pair factors above them.
 The obstruction also occurs on a sequence with $\log|d|=H^{o(1)}$.
 
 Writing $xF(x)$ as the integral of the rectangular sum up to width $x$ gives a rectangular-width
