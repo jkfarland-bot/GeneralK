@@ -54,3 +54,6 @@ open HypT
 #print axioms MS.Fdiv_cube_le
 #print axioms MS.triple_moment
 #print axioms MS.weighted_tail
+#print axioms MS.crtPhase_exact
+#print axioms MS.crtPhase_mod_one
+#print axioms MS.crtPhase_exists

@@ -68,6 +68,13 @@ Hypotheses: `Σ|g(d)|(1 + log d)^j/d < ∞`. Both statements are part of the Pal
 
 The method is K. L. Merdy's (Zenodo 24741964). These theorems are not part of the Palomar entry.
 
+## Lean: the unequal-gap CRT phase
+
+`Model/UnequalGapPhase.lean` proves the phase decomposition in Section 7 of the manuscript.
+`MS.crtPhase_exact` gives the integer factorization, `MS.crtPhase_mod_one` gives the real phase
+identity with an explicit integer summand, and `MS.crtPhase_exists` supplies the inverse for positive
+coprime moduli. These declarations are included in `Axioms.lean`.
+
 ## Lean: Merdy's small moduli and averaged model for general k (B3)
 
 `Model/Shape`, `Mult`, `Weights`, `Masses`, `Equi`, `Small`, `Outer` prove, with no `sorry` and only the standard axioms, the analytic inputs of Merdy's Sections 2–4 for every `k ≠ 0`. Constants are explicit.
