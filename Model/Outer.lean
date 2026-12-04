@@ -171,4 +171,128 @@ theorem averaged_model {m : ℕ} (hm : 0 < m) {H : ℝ} (hH : 0 < H) (u : ℕ �
   congr 2
   field_simp
 
+/-- **Merdy, Prop. 4.3, one modulus.** For `m > 1` the unit-averaged model is bounded by
+`2 τ(m) Σ_{a ≤ X} |u(a)|`: since `Σ_{d∣m} μ(d) = 0`, each model sum enters only through the
+difference `D(ad/H, 0) - D(a/H, 0)`, and `|D| ≤ 1`. -/
+theorem avg_term {m : ℕ} (hm : 1 < m) {H : ℝ} (hH : 0 < H) (u : ℕ → ℝ) (X : ℕ) :
+    |∑ a ∈ Ioc 0 X, u a * ∑ c ∈ unitsMod m, HypT.Dlat (a * m / H) (c / m)|
+      ≤ 2 * #m.divisors * ∑ a ∈ Ioc 0 X, |u a| := by
+  have hm0 : 0 < m := by omega
+  rw [averaged_model hm0 hH]
+  set S : ℕ → ℝ := fun d => ∑ a ∈ Ioc 0 X, u a * HypT.Dlat (a * d / H) 0
+  have h0 : ∑ d ∈ m.divisors, (μ d : ℝ) * S 1 = 0 := by
+    rw [← sum_mul, sum_divisors_moebius hm0, if_neg hm.ne', zero_mul]
+  rw [show (∑ d ∈ m.divisors, (μ d : ℝ) * S d)
+      = ∑ d ∈ m.divisors, (μ d : ℝ) * (S d - S 1) by
+    rw [← sub_zero (∑ d ∈ m.divisors, (μ d : ℝ) * S d), ← h0, ← sum_sub_distrib]
+    exact sum_congr rfl fun _ _ => by ring]
+  have hdiff : ∀ d ∈ m.divisors, |S d - S 1| ≤ 2 * ∑ a ∈ Ioc 0 X, |u a| := by
+    intro d hd
+    have hd0 : (0 : ℝ) < d := by exact_mod_cast Nat.pos_of_mem_divisors hd
+    simp only [S, ← sum_sub_distrib, mul_sum]
+    refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun a ha => ?_)
+    have har : (0 : ℝ) < a := by exact_mod_cast (mem_Ioc.1 ha).1
+    rw [← mul_sub, abs_mul, mul_comm 2]
+    gcongr
+    have h1 := Dlat_abs_le_one (show (0 : ℝ) < a * d / H by positivity) 0
+    have h2 := Dlat_abs_le_one (show (0 : ℝ) < a * ((1 : ℕ) : ℝ) / H by positivity) 0
+    calc _ ≤ |HypT.Dlat (a * d / H) 0| + |HypT.Dlat (a * ((1 : ℕ) : ℝ) / H) 0| := abs_sub _ _
+      _ ≤ 2 := by linarith
+  calc _ ≤ ∑ d ∈ m.divisors, |(μ d : ℝ) * (S d - S 1)| := abs_sum_le_sum_abs _ _
+    _ ≤ ∑ d ∈ m.divisors, 2 * ∑ a ∈ Ioc 0 X, |u a| := by
+        refine sum_le_sum fun d hd => ?_
+        rw [abs_mul]
+        have : |(μ d : ℝ)| ≤ 1 := by exact_mod_cast abs_moebius_le_one
+        calc _ ≤ 1 * |S d - S 1| := by gcongr
+          _ ≤ _ := by rw [one_mul]; exact hdiff d hd
+    _ = _ := by rw [sum_const, nsmul_eq_mul]; ring
+
+lemma ga_nonneg (k : ℤ) (n : ℕ) : 0 ≤ ga k n := by
+  unfold ga gfun
+  split_ifs with h
+  · refine prod_nonneg fun p hp => ?_
+    have hpp := Nat.prime_of_mem_primeFactors hp
+    have hpn := Nat.dvd_of_mem_primeFactors hp
+    have h5 : 5 ≤ p := by
+      by_contra hlt
+      have h2 := hpp.two_le
+      have h6 : p ∣ 6 * k.natAbs := by
+        interval_cases p
+        · exact Dvd.dvd.mul_right (by norm_num) _
+        · exact Dvd.dvd.mul_right (by norm_num) _
+        · exact absurd hpp (by norm_num)
+      exact hpp.one_lt.ne' (Nat.eq_one_of_dvd_coprimes h.2 hpn h6)
+    unfold HypT.u
+    have : (5 : ℝ) ≤ p := by exact_mod_cast h5
+    apply div_nonneg <;> linarith
+  · exact le_rfl
+
+/-- **Merdy, Prop. 4.3 (tail over large moduli).** For nonnegative modulus weights `w` with
+`Σ_m w(m) τ(m) m^δ / φ(m) < ∞`, the averaged model over moduli `m > M` is at most
+`2 (Σ_{a ≤ X} |u(a)|) M^{-δ} Σ_m w(m) τ(m) m^δ / φ(m)`. -/
+theorem avg_tail {H : ℝ} (hH : 0 < H) (u : ℕ → ℝ) (X : ℕ) (w : ℕ → ℝ) (hw : ∀ m, 0 ≤ w m)
+    {δ : ℝ} (hδ : 0 ≤ δ)
+    (hs : Summable fun m : ℕ => w m * #m.divisors / Nat.totient m * (m : ℝ) ^ δ)
+    {M : ℕ} (hM : 1 ≤ M) (S : Finset ℕ) (hS : ∀ m ∈ S, M < m) :
+    |∑ m ∈ S, w m / Nat.totient m *
+        ∑ a ∈ Ioc 0 X, u a * ∑ c ∈ unitsMod m, HypT.Dlat (a * m / H) (c / m)|
+      ≤ 2 * (∑ a ∈ Ioc 0 X, |u a|) * (M : ℝ) ^ (-δ)
+        * ∑' m, w m * #m.divisors / Nat.totient m * (m : ℝ) ^ δ := by
+  have hMr : (0 : ℝ) < M := by exact_mod_cast hM
+  have hU : 0 ≤ ∑ a ∈ Ioc 0 X, |u a| := sum_nonneg fun _ _ => abs_nonneg _
+  have hterm : ∀ m ∈ S, |w m / Nat.totient m *
+      ∑ a ∈ Ioc 0 X, u a * ∑ c ∈ unitsMod m, HypT.Dlat (a * m / H) (c / m)|
+      ≤ 2 * (∑ a ∈ Ioc 0 X, |u a|) * (M : ℝ) ^ (-δ)
+        * (w m * #m.divisors / Nat.totient m * (m : ℝ) ^ δ) := by
+    intro m hm
+    have hmM := hS m hm
+    have hmr : (0 : ℝ) < m := by exact_mod_cast (show 0 < m by omega)
+    have hφ : (0 : ℝ) ≤ Nat.totient m := by positivity
+    have hA : 0 ≤ w m / Nat.totient m := div_nonneg (hw m) hφ
+    rw [abs_mul, abs_of_nonneg hA]
+    have h1 := avg_term (show 1 < m by omega) hH u X
+    have h2 : (1 : ℝ) ≤ (M : ℝ) ^ (-δ) * (m : ℝ) ^ δ := by
+      rw [Real.rpow_neg hMr.le, ← div_eq_inv_mul, one_le_div (by positivity)]
+      exact Real.rpow_le_rpow hMr.le (by exact_mod_cast hmM.le) hδ
+    calc w m / Nat.totient m * |∑ a ∈ Ioc 0 X, u a * ∑ c ∈ unitsMod m, HypT.Dlat (a * m / H) (c / m)|
+        ≤ w m / Nat.totient m * (2 * #m.divisors * ∑ a ∈ Ioc 0 X, |u a|) := by gcongr
+      _ = 2 * (∑ a ∈ Ioc 0 X, |u a|) * (w m * #m.divisors / Nat.totient m) * 1 := by ring
+      _ ≤ 2 * (∑ a ∈ Ioc 0 X, |u a|) * (w m * #m.divisors / Nat.totient m)
+            * ((M : ℝ) ^ (-δ) * (m : ℝ) ^ δ) := by
+          gcongr
+          have := hw m
+          positivity
+      _ = _ := by ring
+  have hnn : ∀ m, 0 ≤ w m * #m.divisors / Nat.totient m * (m : ℝ) ^ δ := fun m => by
+    have := hw m; positivity
+  calc _ ≤ ∑ m ∈ S, |w m / Nat.totient m *
+        ∑ a ∈ Ioc 0 X, u a * ∑ c ∈ unitsMod m, HypT.Dlat (a * m / H) (c / m)| := abs_sum_le_sum_abs _ _
+    _ ≤ ∑ m ∈ S, 2 * (∑ a ∈ Ioc 0 X, |u a|) * (M : ℝ) ^ (-δ)
+          * (w m * #m.divisors / Nat.totient m * (m : ℝ) ^ δ) := sum_le_sum hterm
+    _ = 2 * (∑ a ∈ Ioc 0 X, |u a|) * (M : ℝ) ^ (-δ)
+          * ∑ m ∈ S, w m * #m.divisors / Nat.totient m * (m : ℝ) ^ δ := (mul_sum _ _ _).symm
+    _ ≤ _ := by
+        gcongr
+        exact hs.sum_le_tsum _ (fun m _ => hnn m)
+
+/-- Prop. 4.3 for the weight `u` of general `k`: `Σ_{a ≤ X} u(a) = O(log² X)` inserted into
+`avg_tail`. -/
+theorem prop43 {k : ℤ} (hk : k ≠ 0) {H : ℝ} (hH : 0 < H) (X : ℕ) (w : ℕ → ℝ) (hw : ∀ m, 0 ≤ w m)
+    {δ : ℝ} (hδ : 0 ≤ δ)
+    (hs : Summable fun m : ℕ => w m * #m.divisors / Nat.totient m * (m : ℝ) ^ δ)
+    {M : ℕ} (hM : 1 ≤ M) (S : Finset ℕ) (hS : ∀ m ∈ S, M < m) :
+    |∑ m ∈ S, w m / Nat.totient m *
+        ∑ a ∈ Ioc 0 X, ga k a * ∑ c ∈ unitsMod m, HypT.Dlat (a * m / H) (c / m)|
+      ≤ 2 * ((∑' d, |e2 (fun p => HypT.u p) (6 * k.natAbs) d|) * (1 + Real.log X) ^ 2)
+        * (M : ℝ) ^ (-δ) * ∑' m, w m * #m.divisors / Nat.totient m * (m : ℝ) ^ δ := by
+  refine (avg_tail hH _ X w hw hδ hs hM S hS).trans ?_
+  have hmass : ∑ a ∈ Ioc 0 X, |ga k a| ≤
+      (∑' d, |e2 (fun p => HypT.u p) (6 * k.natAbs) d|) * (1 + Real.log X) ^ 2 := by
+    rw [sum_congr rfl fun a _ => abs_of_nonneg (ga_nonneg k a),
+      ← abs_of_nonneg (sum_nonneg fun a _ => ga_nonneg k a)]
+    exact mass_u_partial hk X
+  have hT : 0 ≤ ∑' m, w m * #m.divisors / Nat.totient m * (m : ℝ) ^ δ :=
+    tsum_nonneg fun m => by have := hw m; positivity
+  gcongr
+
 end MS

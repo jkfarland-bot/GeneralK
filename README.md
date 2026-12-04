@@ -76,5 +76,6 @@ The method is K. L. Merdy's (Zenodo 24741964). These theorems are not part of th
 - Prop. 4.1, uniform residue distribution: for `c` coprime to `m` and `B ≤ 2A+1`, `|Σ_{A<n≤B} ([n ≡ c] − [(n,m)=1]/φ(m)) u(n)| ≤ 48 A^{−δ} Σ |e₂(d)| d^δ`, uniformly in `m` and `c` (`MS.prop41`). The proof uses the hyperbola method for `τ(n)/n` in a class (`MS.tau_class_bound`).
 - Prop. 4.2, small moduli, for one modulus `m` and any split point `Y` (`MS.small_modulus`): the class model minus its unit average is at most `φ(m) · 144 E_δ Y^{−δ}/(1−2^{−δ}) + (Yτ/2) Σ_{a≤Y} |u(a)|`, where `τ = m/H`. Merdy's choice of `Y` gives his `H^{−δ/(1+δ)}` saving.
 - Prop. 4.3 reduction: `Σ_{c mod n} D(t, c/n) = D(t/n, 0)` and `Σ_{(c,m)=1} D(t, c/m) = Σ_{d∣m} μ(d) D(td/m, 0)` (`MS.Dlat_dist`, `MS.Dlat_units`). So the averaged model at modulus `m` is a Möbius combination of model sums (`MS.averaged_model`).
+- Prop. 4.3, averaged model over large moduli: for `m > 1` the unit-averaged model is at most `2τ(m) Σ_{a≤X} |u(a)|` (`MS.avg_term`), and the moduli `m > M` together give `O(M^{−δ} log² X)` for weights with `Σ w(m)τ(m)m^δ/φ(m) < ∞` (`MS.avg_tail`, `MS.prop43`). This is Merdy's bound with `log² X` in place of `log H`; it is still `o(1)`.
 
 The method is K. L. Merdy's (Zenodo 24741964). These theorems are not part of the Palomar entry.

@@ -45,3 +45,6 @@ open HypT
 #print axioms MS.Dlat_dist
 #print axioms MS.Dlat_units
 #print axioms MS.averaged_model
+#print axioms MS.avg_term
+#print axioms MS.avg_tail
+#print axioms MS.prop43
