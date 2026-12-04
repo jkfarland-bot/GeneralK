@@ -47,11 +47,12 @@ theorem fejerSum_asymptotic :
 end GS
 
 /-!
-# Merdy's model sums for one and two zeta poles
+# Model sums for one and two zeta poles
 
 K. L. Merdy's lattice discrepancy at `s = 0` is `D(t, 0) = ∑_{j ∈ ℤ} (1 - t|j|)₊ - 1/t`, and
-`J₀(t) = D(t, 0) - 1` (Merdy, Zenodo 24741964, Section 2). His Proposition 3.4 evaluates the
-model sums `∑_q f(q) J₀(q/X)` for weights with `∑_q f(q) q^{-s} = ζ(1+s)^j E(s)`.
+`J₀(t) = D(t, 0) - 1` (Merdy, Zenodo 24741964, Section 2). Proposition 3.4 treats the two-pole
+weights `u,z`. The two-pole result below adapts it to a general convolution weight and retains
+the quadratic and linear logarithmic terms. The one-pole result is the corresponding analogue.
 
 We write `E(s) = ∑_d g(d) d^{-1-s}`, so `E(0) = ∑ g(d)/d` and `-E'(0) = ∑ g(d) log d / d`.
 
