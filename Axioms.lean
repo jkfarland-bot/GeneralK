@@ -48,3 +48,5 @@ open HypT
 #print axioms MS.avg_term
 #print axioms MS.avg_tail
 #print axioms MS.prop43
+#print axioms MS.weighted_mass
+#print axioms MS.outer_small
