@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Tier 1, part 2: the reciprocity law, the general-k phase formula,

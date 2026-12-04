@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Second-order average of the Hardy–Littlewood pair singular series"
+  description: >-
+    A complete Lean 4 / Mathlib proof of the second-order average of the
+    Hardy–Littlewood singular series for prime pairs: with S(h) the singular
+    series of {0, h} and C₂ the twin prime constant (defined as an
+    unconditional product over odd primes), the Fejér-weighted sum
+    ∑_{0<|h|<H} (1 - |h|/H)(S(h) - 1) equals -log H + 2 - γ - log 2π + o(1).
+    This is the k = 2 case of Montgomery and Soundararajan's formula for
+    R_k(h) (R_2(H) is exactly H times this sum) and matches Goldston's 1992
+    asymptotic at the main-term level; it governs the
+    variance of primes in short intervals. The proof is elementary: an exact
+    finite reduction to a one-variable sum, Euler products for the constants,
+    a Riemann-sum evaluation of ∫₀¹ ψ(1/u) du via Stirling's formula, and
+    Tannery's theorem. The repository also contains exact local identities
+    from the GeneralK project (Hypothesis T*).
+  authors:
+    - "Farland, Joseph S."
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Farland, Joseph S."
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N05", "11P32", "68V20"]
+
+sources:
+  - title: "Primes in short intervals"
+    authors:
+      - "Montgomery, Hugh L."
+      - "Soundararajan, Kannan"
+    id: "doi:10.1007/s00220-004-1222-4"
+    type: "article"
+    location: "Comm. Math. Phys. 252 (2004), 589–617; arXiv:math/0409258"
+    relationship: "independently-proves"
+    note: >-
+      The k = 2 case of their asymptotic for R_k(h) (R_2(h) = -h log h + A h + o(h),
+      A = 2 - γ - log 2π). We prove the Fejér-weighted form by a different,
+      elementary route; the o(1) is not made quantitative.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On Hardy and Littlewood's contribution to the Goldbach conjecture"
+    authors:
+      - "Goldston, Daniel A."
+    type: "article"
+    location: "Proceedings of the Amalfi Conference on Analytic Number Theory (Maiori, 1989), Univ. Salerno, 1992"
+    relationship: "independently-proves"
+    note: "First proof of the second-order asymptotic of the pair singular-series average."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On the distribution of primes in short intervals"
+    authors:
+      - "Gallagher, Patrick X."
+    type: "article"
+    location: "Mathematika 23 (1976), 4–9"
+    relationship: "background"
+    note: "First-order average of singular series."
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Fully formalized: the limit statement GS.fejerSum_asymptotic for the
+    Fejér-weighted sum over 0 < |h| < H, H → ∞ through the natural numbers.
+    Not formalized: an explicit error term, the unweighted sum, and the
+    k ≥ 3 cases of Montgomery–Soundararajan. The HypT library contains only
+    exact local identities from the GeneralK note, not its asymptotic theorems.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: "AI agent writing Lean in a cloud container, checking each file with lake env lean against pinned Mathlib; human direction of target and review."
+      cost:
+        wall_time: "about 5 hours of agent time for the GS proof"
+        spend_usd: "subscription-based"
+        hardware: "API-only"
+      prompting_notes: "The human chose the target theorem; the agent planned the proof route, checked the reduction numerically, then formalized it module by module."
+  spend_usd: "subscription-based"
+  notes: >-
+    J. S. Farland selected the target and directs the project; the proof route,
+    numerical checks and Lean code were produced by Claude Code and checked by
+    Lean's kernel.
+
+fidelity:
+  divergences: >-
+    The sources give an explicit error term (O(H^{1/2+ε}) in R_2); this
+    formalization proves the same main term with an unquantified o(1) error.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statement checked against Montgomery–Soundararajan (2004) and against exact
+    numerics (sum + log H = -0.41505 at H = 10^5 vs 2 - γ - log 2π = -0.41509).
+    C₂ is proved to be a genuine convergent product (positive, HasProd), not a
+    junk tprod value.
+
+alignment:
+  namespace: "GS"
+  statements:
+    - source: "Montgomery–Soundararajan 2004, R_2 asymptotic (k = 2); Goldston 1992"
+      lean: "GS.fejerSum_asymptotic"
+      module: "Challenge"
+      status: "proved"
+      note: "Proof in GS.Main as GS.fejerSum_add_log_tendsto; Solution.lean restates it."
+
+acknowledgements: >-
+  Mathlib (Euler products, Stirling's formula, harmonic numbers, Tannery's
+  theorem), the Palomar template, and K. L. Merdy, whose singular-series
+  framework (Zenodo 24741964) the GeneralK project extends.

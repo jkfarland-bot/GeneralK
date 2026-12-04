@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Tier 1, part 3: the degenerate-family lattice identity (3 ∣ k)
