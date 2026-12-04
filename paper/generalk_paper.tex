@@ -30,8 +30,8 @@ the constant $\beta_k$ is given in closed form. (ii)~The error term is explicit 
 this covers the singular-series model for correlations of Goldbach representations of $N$ at shifts $|h|<H$ with $N\asymp H$.
 (iv)~For two different gaps $k_1\ne k_2$ the $\log^2H$ term disappears and the sum is $-\alpha\log H+\beta+o(1)$ with both
 constants in closed form. The expansion is uniform for different gaps up to $H\exp(J^{1/4}/(\log J)^B)$ for fixed $B>5/4$, with a tent factor on each collision. The lattice constant uses the identity $\int_0^\infty D(T,s)\,dT/T=-\log|2\sin\pi s|$ for Merdy's
-lattice discrepancy. Numerical calculations test the displayed terms, and the exact algebraic identities of the
-single-gap argument are formalised in Lean~4. The unequal-gap proof includes the four sectors and the transition estimate. We also obtain gap-averaged expansions when the gaps grow beyond the pointwise range.
+lattice discrepancy. Numerical calculations test the displayed terms, and the exact algebraic identities and several finite estimates are
+formalised in Lean~4; the global analytic estimates are not formalised. The unequal-gap proof is written out, including the four sectors and the transition estimate; the extended range in~(iii) is a proof sketch. We also state gap-averaged expansions when the gaps grow beyond the pointwise range, whose proofs are in the accompanying notes. All proofs are at the level of rigour of Merdy's preprint, which is itself not yet refereed, and none of them has been refereed.
 \end{abstract}
 
 \tableofcontents
@@ -81,7 +81,7 @@ Let $\varepsilon>0$. There are $C,\eta>0$ such that for even $k\le H^{1/5-\varep
 \end{theorem}
 For $k\le H^{1/5-\varepsilon}$ the first term dominates; the other two record how the gap enters.
 
-\begin{theorem}[moving single gaps]\label{thm:theta}
+\begin{theorem}[moving single gaps; proof sketched]\label{thm:theta}
 Fix $B>3/4$ and put $J=\log(2H)$ and $\theta=k/H$.
 Uniformly for positive even $k\le H\exp(J^{1/4}/(\log J)^B)$,
 \[
@@ -90,8 +90,7 @@ Uniformly for positive even $k\le H\exp(J^{1/4}/(\log J)^B)$,
 with $\beta^h_k(\theta)$ explicit (Section~\ref{sec:theta}, equation~\eqref{eq:betah}) and $\beta^h_k(0)=\beta^h_k$.
 \end{theorem}
 For $k=N$ the quantity $\rho_N(h)$ is exactly the normalised singular series for the correlation of Goldbach
-representations of $N$ at shift $h$ (Section~\ref{sec:goldbach}), so Theorem~\ref{thm:theta} describes these correlations
-through the moving range of Theorem~\ref{thm:theta}. In the range $N\ge H$ the sector term and the $T_N\log H$ term both vanish. For two different targets, Theorem~\ref{thm:gaps2} treats fixed gaps and Corollary~\ref{cor:subexp-gaps} gives the moving range.
+representations of $N$ at shift $h$ (Section~\ref{sec:goldbach}), so Theorem~\ref{thm:theta} describes the singular-series model of these correlations for $N\le H\exp(J^{1/4}/(\log J)^B)$. In the range $N\ge H$ the sector term and the $T_N\log H$ term both vanish. For two different targets, Theorem~\ref{thm:gaps2} treats fixed gaps and Corollary~\ref{cor:subexp-gaps} gives the moving range.
 
 \begin{theorem}[two different gaps]\label{thm:gaps2}
 Let $k_1\ne k_2$ be fixed positive even integers, $d=k_1-k_2$, $E=\{0,d,k_1,-k_2\}$,
@@ -103,10 +102,21 @@ $\kappa_c=\prod_p(1-1/p)\,r_p(c)$, and $\beta_{k_1,k_2}$ given by~\eqref{eq:beta
 \end{theorem}
 
 \subsection{Status of the proofs}
-The single-gap arguments use Merdy's preprint~\cite{Merdy} and are given by their changes to his proof.
-Section~\ref{sec:gaps2} gives the unequal-gap argument in full, using Merdy's one-pole model sum and
-the inverse-sum estimate of Dartyge and Martin~\cite[Lemma~8]{DM}. Section~\ref{sec:gaps2-moving} gives the uniform refinement. The fixed-gap terms have been checked
-numerically to $10^{-3}$--$10^{-2}$. Section~\ref{sec:lean} describes the scope of the Lean formalisation.
+All results are proved at the level of rigour of Merdy's preprint~\cite{Merdy}, on which we rely and which is itself not yet
+refereed; none of our proofs has been refereed. The single-gap arguments are given by their changes to Merdy's proof
+(``proof sketch''). Section~\ref{sec:gaps2} writes out the unequal-gap argument, using Merdy's one-pole model sum and
+the inverse-sum estimate of Dartyge and Martin~\cite[Lemma~8]{DM}, and Section~\ref{sec:gaps2-moving} gives the uniform refinement.
+Theorem~\ref{thm:theta} beyond $k\le\Theta H$ (the logarithmic and subexponential ranges) is a proof sketch resting on
+Merdy's transition-range appendix; its details are in the note \texttt{docs/phase3/logarithmic-range.md}.
+The results of Section~\ref{sec:far-averages} are stated here and proved only in the accompanying notes
+(\texttt{docs/gaps2}), at the level of a sketch.
+
+Version~1.0 of this paper (fixed gaps and $k\le\Theta H$) was read by an independent second reader (a different AI model),
+whose corrections are included. The later additions (the moving ranges, Sections~\ref{sec:gaps2-moving}
+and~\ref{sec:far-averages}, and the written-out transition estimate of Section~\ref{sec:gaps2}) have had one further,
+limited second reading, which found no mathematical error but did not check the accompanying notes line by line.
+The fixed-gap terms have been checked numerically to $10^{-3}$--$10^{-2}$. Section~\ref{sec:lean} describes the scope of the
+Lean formalisation; the global analytic estimates are not formalised.
 
 \section{Merdy's framework}\label{sec:framework}
 \subsection{Lattice and local factors}
@@ -320,14 +330,16 @@ condition of Section~\ref{sec:unif} holds again; we rechecked the prime-extracti
 regular-box sector bound with this scale. The density conditions $a_k\le H^{1-\varepsilon}$ and $k^{o(1)}H^{-\eta}$ of the
 sector rate then hold with room.
 \end{enumerate}
-This part is a sketch: it was read by the second reader, but the margins were rechecked by us only.
+This part is a sketch. The range $k\le\Theta H$ was read by the second reader of version~1.0, and the margins were
+rechecked by us only. The logarithmic and subexponential ranges below were added later and have had only a limited second
+reading; they are also sketches.
 The same expansion holds uniformly for $k\le H(\log(2H))^A$ with any fixed $A\ge0$. Increase the upper
 modulus cutoff to $(H/L)(\log(2H))^{70+A}$ and the Fourier cutoff to $(\log(2H))^{80+A}$.
 H\"older's inequality with the full-range $\tau_{64}$ sums over $i,Li-k,Li+k$ loses at most
 $(\log(2H))^{2A/3}$, which the enlarged cutoff absorbs. Restrict the actual sector denominator to
 $n'\le(\log(2H))^{20}$ by the absolute outer moment. The moving unit integral above the top band
 then has an exact $-1/t$ tail, and the quantitative partial-summation error still saves a fixed
-power of $H$. The separate logarithmic-range proof in the accompanying notes records the
+power of $H$. The logarithmic-range note \texttt{docs/phase3/logarithmic-range.md} records the
 uniform model and truncation estimates.
 
 For the subexponential range, the divisor short-interval estimate of Shiu~\cite{Shiu} restores the original
@@ -523,8 +535,9 @@ $N=\lceil 2M/(db_0)\rceil\gg_L M/J^{121}$. Partial summation removes $1/x$ at co
 $\epsilon N$ for every such interval gives $O_L(\epsilon)$ in the weighted sum over $x$, because
 $b_0N\ll M/d$ and $\sum_d|\xi(d)|/d<\infty$.
 
-For a squarefree factorisation $n_g=q_1q_2q_3$ and a unit numerator, Dartyge--Martin~\cite[Lemma~8]{DM}
-bounds the inverse sum divided by $N$ by a constant times
+We use Dartyge--Martin~\cite[Lemma~8]{DM} in the following form: for a squarefree modulus with a factorisation
+$n_g=q_1q_2q_3$ into coprime factors, any numerator coprime to $n_g$, any translate of the inverse, and any interval of
+$N$ consecutive integers, the inverse sum divided by $N$ is bounded by a constant times
 \begin{equation}\label{eq:mixed-dm}
  (q_3/N)^{1/2}+(q_2/N)^{1/4}
  +3^{\omega(q_1)}\left(q_1^{-1/8}+
@@ -773,7 +786,7 @@ The Fourier coefficients of $D(T,s)$ are $c_\nu(\tau)=\sin^2(\pi\nu\tau)/(\pi^2\
 
 In each four-variable dyadic box sum over a variable $x=x_c$ of largest scale $M\gg Q^{1/4-o(1)}$, choosing a fixed tie rule. Group the boxes by that choice of $c$. Use the inverse phase above with the twist $e(\nu\theta_c\tau)$ retained in the common coefficient of each group. The sum over $\nu$ of the supremum and variation of $c_\nu(\tau)e(\nu\theta_c\tau)$ on an octave is $O_\Theta(\log(2J))$. The additional variation from the twist is $O_\Theta(|\nu|\tau_0^2)$ when $|\nu|\tau_0\le1$ and $O_\Theta(1/|\nu|)$ otherwise, where $\tau_0$ is the octave's lower endpoint. This retains the macroscopic phase with the same order of Fourier variation used for fixed gaps.
 
-For fixed other variables, the band, a partial upper endpoint, and all sector exclusions restrict $x$ to an interval. Expand $xv(x)=\sum_{d\mid x}g(d)$ and omit $d>Z$ by the bound above. Put $x=dt$. Terms with $(d,La m)>1$ are absent by coprimality. The convolution runs over all remaining $x$, since the weight itself vanishes at a forbidden prime. Separate the residue classes of $t$ modulo $\delta=La\prod_{p\mid m,\,p\mid\nu}p$, where $\delta\le Z^2$ for sufficiently large $H$. At generic primes dividing $m$ and avoiding $\nu$, the coefficient of the inverse phase is a unit, since the fixed root there differs from $c$. In each class of $t$, translate the class parameter modulo the remaining good modulus to obtain an ordinary inverse phase with unit numerator. A length bound $N\asymp X/(d\delta)+1\gg X/Z^3$ is available on a dyadic interval of scale $X$, where $X=M$. The unnormalized terms in the inverse-sum bound are nondecreasing in length, so the same $N$ can bound all subintervals for partial summation. The factor $1/x$ contributes $O(1/X)$, and summing the classes multiplies by at most $\delta$. Thus $\delta N/X\ll 1/d$, since $d\delta\ll X$. Summing over the retained $d$'s costs $O((\log J)^A)$ times the normalized bound, because $\sum |g(d)|/d\ll(\log J)^A$. \cite[Lemma~8]{DM}
+For fixed other variables, the band, a partial upper endpoint, and all sector exclusions restrict $x$ to an interval. Expand $xv(x)=\sum_{d\mid x}g(d)$ and omit $d>Z$ by the bound above. Put $x=dt$. Terms with $(d,La m)>1$ are absent by coprimality. The convolution runs over all remaining $x$, since the weight itself vanishes at a forbidden prime. Separate the residue classes of $t$ modulo $\delta=La\prod_{p\mid m,\,p\mid\nu}p$, where $\delta\le Z^2$ for sufficiently large $H$. At generic primes dividing $m$ and avoiding $\nu$, the coefficient of the inverse phase is a unit, since the fixed root there differs from $c$. In each class of $t$, translate the class parameter modulo the remaining good modulus to obtain an ordinary inverse phase with unit numerator. A length bound $N\asymp X/(d\delta)+1\gg X/Z^3$ is available on a dyadic interval of scale $X$, where $X=M$. The unnormalized terms in the inverse-sum bound~\cite[Lemma~8]{DM} are nondecreasing in length, so the same $N$ can bound all subintervals for partial summation. The factor $1/x$ contributes $O(1/X)$, and summing the classes multiplies by at most $\delta$. Thus $\delta N/X\ll 1/d$, since $d\delta\ll X$. Summing over the retained $d$'s costs $O((\log J)^A)$ times the normalized bound, because $\sum |g(d)|/d\ll(\log J)^A$.
 
 Call a coordinate near-maximal if its dyadic scale is at least $M/Z^{20}$. Use the following cases for the three fixed factors, whose good parts omit primes dividing $\nu$.
 
@@ -959,8 +972,9 @@ $(-0.12,2.34,0.74,0.82)\cdot10^{-3}$ in the same order.}
 \end{table}
 
 \section{Formalisation}\label{sec:lean}
-The exact algebra of the argument is formalised in Lean~4 with Mathlib in the accompanying repository, with no
-\texttt{sorry} and using only the standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+The exact algebra of the argument is formalised in Lean~4 with Mathlib in the accompanying repository. The library
+files (\texttt{HypT}, \texttt{GS}, \texttt{Model}) have no
+\texttt{sorry} and use only the standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 It covers: the local weights and $z(p)=2/(p-3)$; the identity $(1+w)(1+z)=1+u$; the mean-one and singular-series local
 identities at generic primes and at $p\mid k$; the coefficient $\log p/(p-1)$ at $p\mid k$ and the vanishing generic
 coefficient; the local $T_k$ identities; the second logarithmic derivatives used in $\beta_k$; the averaged degenerate
@@ -971,8 +985,9 @@ expansion, CRT parametrisation of the selected residue classes, disjoint sectors
 the one-pole weight, and the lattice integrals with moving phases. The scalar one- and two-pole model
 asymptotics, the complete local means for the gap averages, and the finite-difference identity for rectangular
 widths are also formalised. The repository includes the complete shifted-tent decomposition and
-the local residue count for the averaged Goldbach representation correlation. The transition estimates used in the global asymptotics are proved here
-and in the accompanying notes.
+the local residue count for the averaged Goldbach representation correlation. The transition estimates used in the global asymptotics are not formalised; they are proved or sketched here
+and in the accompanying notes. (The file \texttt{Challenge.lean} states the comparator target with \texttt{sorry} by design;
+its proof is in \texttt{GS}.)
 
 \paragraph{Code and proof notes.} The Lean sources, proof notes, and numerical scripts are available in the
 \href{https://github.com/jkfarland-bot/GeneralK/releases/tag/v1.6}{GeneralK v1.6 release}.
@@ -1011,7 +1026,10 @@ $X^3/(\log X)^4$, by removing proper prime powers and the short initial coordina
 $hC\bar x/m+hc_x/q$ (cf.~\eqref{eq:mixed-sector-phase}). For an $a$-variable ($c_x=0$) there is no twist, and the Weil and
 Dartyge--Martin bounds are uniform in the numerator, hence in $k$. For a $b$- or $c$-variable ($c_x=\pm k$) the whole phase is
 the Kloosterman fraction $hk\bar m/x$ with the summed variable as modulus and numerator $hk$, against moduli of size about
-$H$; the numerator is $k/H$ times the modulus. Abel summation (Section~\ref{sec:theta}) gives the subexponential range in Theorem~\ref{thm:theta}. Among the
+$H$; the numerator is $k/H$ times the modulus. Abel summation (Section~\ref{sec:theta}) gives the subexponential range in Theorem~\ref{thm:theta}. There the cancellation
+branches save powers of the extraction threshold $\exp(CS)$, so the range $H\exp(J^{1/4}/(\log J)^B)$ is limited by the
+mass of the bad boxes, not by the Kloosterman bounds; with polylogarithmic thresholds the same tools reach only
+$k\le H(\log H)^{O(1)}$. Among the
 bilinear bounds for Kloosterman fractions, those of Pascadi~\cite{Pa} and Dong--Robles--Zeindler~\cite{DRZ} require the
 numerator to be well below the product of the moduli, and only Bettin--Chandee~\cite[Theorem~1]{BC} allows a larger numerator, at a cost
 $\sqrt{1+a/(MN)}$. This suggests $k\le H^{1+\delta}$ with $\delta$ about $1/20$ at best, in balanced boxes. Beyond that one
@@ -1023,6 +1041,10 @@ supported weights whose weak derivative has bounded variation, including asymmet
 Higher patterns introduce more collision classes and a transition range in more variables.
 
 \section{Averages over distant gaps}\label{sec:far-averages}
+The results of this section are proved in the accompanying notes (\texttt{docs/gaps2}) at the level of a sketch, and the
+notes have not been independently verified line by line. The stretched-exponential range below needs derivative-test
+constants uniform in the derivative order, which the notes take from Arias de Reyna~\cite{AdR}.
+
 Let $\mathcal K$ be the positive even integers in $[K,2K]$, with $2\le H\le K/2$.
 For two independently sampled, distinct gaps, the averaged local factor is the
 ordinary pair factor. Indeed, the mean of
@@ -1090,7 +1112,8 @@ For every fixed $c,\eta>0$ and all sufficiently large $H$, the primorial constru
 gives a positive even $d\le\exp(cH^\eta)$ for which the two-anchor expression exceeds the
 complete-model tent sum by at least $b_\eta(\log H)^2$, where $b_\eta>0$ depends only on $\eta$.
 The obstruction comes from the hybrid product with shared-gap factors at the small primes
-and ordinary pair factors above them.
+and ordinary pair factors above them. It concerns the complete model, and the $d$ is found by an averaging argument over
+the cofactor of the primorial.
 The obstruction also occurs on a sequence with $\log|d|=H^{o(1)}$.
 
 Writing $xF(x)$ as the integral of the rectangular sum up to width $x$ gives a rectangular-width
@@ -1130,8 +1153,9 @@ is approximately $0.305597334$.
 \section*{Acknowledgements and credit}
 The method is Kevin L.~Merdy's~\cite{Merdy}; the leading term for general fixed patterns is also in~\cite{Merdy2}, whose
 range of validity excludes the two-gap case of Section~\ref{sec:gaps2}. The extensions, checks, computations and the Lean
-formalisation were carried out with the AI assistant Claude (Anthropic); the second readings were done by a different
-Claude model. The additions on growing gaps, weights, and the associated Lean results were developed with Codex (OpenAI). The author takes responsibility for the content. Earlier versions of these results appeared as the
+formalisation of versions~1.0--1.5 were carried out with the AI assistant Claude (Anthropic); the second reading of
+version~1.0 was done by a different Claude model. The additions on growing gaps, weights, and the associated Lean results
+were developed with Codex (OpenAI); they had one limited second reading by a Claude model. The author takes responsibility for the content. Earlier versions of these results appeared as the
 GeneralK notes v1.0--v1.4 (Zenodo).
 
 \clearpage
