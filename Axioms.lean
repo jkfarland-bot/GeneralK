@@ -35,3 +35,6 @@ open HypT
 #print axioms MS.summable_e2_u
 #print axioms MS.mass_u_dyadic
 #print axioms MS.mass_v_dyadic
+#print axioms MS.tau_class_bound
+#print axioms MS.class_conv_bound
+#print axioms MS.prop41

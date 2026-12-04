@@ -16,3 +16,4 @@ public import Model.Shape
 public import Model.Mult
 public import Model.Weights
 public import Model.Masses
+public import Model.Equi

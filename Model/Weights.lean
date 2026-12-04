@@ -7,8 +7,8 @@ public import Model.Mult
 /-!
 # Euler decomposition of Merdy's weights, general `k`
 
-With `W = gfun φ M` (squarefree, coprime to `M`, `∏_{p∣n} φ(p)`), write `s f (n) = f(n)/n`.
-Then `W = s ζ * e₁` with `e₁ = W * s μ`, and `W = s ζ * s ζ * e₂` with `e₂ = W * s μ * s μ`
+With `Wg = gfun φ M` (squarefree, coprime to `M`, `∏_{p∣n} φ(p)`), write `s f (n) = f(n)/n`.
+Then `Wg = s ζ * e₁` with `e₁ = Wg * s μ`, and `Wg = s ζ * s ζ * e₂` with `e₂ = Wg * s μ * s μ`
 (one and two zeta poles). The local values of `e₁, e₂` are explicit, and for the weights
 `v = 1/(p-4)`, `u = 2/(p-4)` with `M = 6|k|` one has `Σ |e(n)| n^δ < ∞` for `0 ≤ δ < 1/2`
 (Merdy, Lemma 3.2: `u = (τ(n)/n) * e`).
@@ -88,11 +88,11 @@ lemma mul_sμ_one (f : ArithmeticFunction ℝ) (hf : f 1 = 1) : (f * sμ) 1 = 1 
 lemma gfun_zero (φ : ℕ → ℝ) (M : ℕ) : gfun φ M 0 = 0 := by simp [gfun]
 
 /-- The weight `n ↦ [n squarefree, (n, M) = 1] ∏_{p∣n} φ(p)`. -/
-noncomputable def W (φ : ℕ → ℝ) (M : ℕ) : ArithmeticFunction ℝ := ⟨gfun φ M, gfun_zero φ M⟩
+noncomputable def Wg (φ : ℕ → ℝ) (M : ℕ) : ArithmeticFunction ℝ := ⟨gfun φ M, gfun_zero φ M⟩
 
-lemma W_apply (φ : ℕ → ℝ) (M n : ℕ) : W φ M n = gfun φ M n := rfl
+lemma W_apply (φ : ℕ → ℝ) (M n : ℕ) : Wg φ M n = gfun φ M n := rfl
 
-lemma W_mult (φ : ℕ → ℝ) (M : ℕ) : (W φ M).IsMultiplicative := by
+lemma W_mult (φ : ℕ → ℝ) (M : ℕ) : (Wg φ M).IsMultiplicative := by
   refine ⟨by simp [W_apply, gfun], fun {m n} hmn => ?_⟩
   simp only [W_apply, gfun]
   rcases Nat.eq_zero_or_pos m with rfl | hm
@@ -103,10 +103,10 @@ lemma W_mult (φ : ℕ → ℝ) (M : ℕ) : (W φ M).IsMultiplicative := by
   rw [hmn.primeFactors_mul, prod_union ((Nat.disjoint_primeFactors hm.ne' hn.ne').2 hmn)]
   split_ifs <;> first | rfl | (exfalso; tauto) | simp
 
-lemma W_one (φ : ℕ → ℝ) (M : ℕ) : W φ M 1 = 1 := (W_mult φ M).map_one
+lemma W_one (φ : ℕ → ℝ) (M : ℕ) : Wg φ M 1 = 1 := (W_mult φ M).map_one
 
 lemma W_prime (φ : ℕ → ℝ) (M : ℕ) {p : ℕ} (hp : p.Prime) :
-    W φ M p = if p ∣ M then 0 else φ p := by
+    Wg φ M p = if p ∣ M then 0 else φ p := by
   rw [W_apply, gfun, hp.primeFactors, prod_singleton]
   simp only [Nat.Prime.coprime_iff_not_dvd hp]
   by_cases h : p ∣ M
@@ -114,22 +114,22 @@ lemma W_prime (φ : ℕ → ℝ) (M : ℕ) {p : ℕ} (hp : p.Prime) :
   · simp [h, hp.squarefree]
 
 lemma W_prime_pow (φ : ℕ → ℝ) (M : ℕ) {p : ℕ} (hp : p.Prime) {j : ℕ} (hj : 2 ≤ j) :
-    W φ M (p ^ j) = 0 := by
+    Wg φ M (p ^ j) = 0 := by
   rw [W_apply, gfun, if_neg]
   rintro ⟨hs, -⟩
   have := hs p (by rw [← pow_two]; exact pow_dvd_pow p hj)
   exact hp.one_lt.ne' (Nat.isUnit_iff.1 this)
 
-/-- `e₁ = W * (μ/n)`: one zeta pole removed. -/
-noncomputable def e1 (φ : ℕ → ℝ) (M : ℕ) : ArithmeticFunction ℝ := W φ M * sμ
-/-- `e₂ = W * (μ/n) * (μ/n)`: two zeta poles removed. -/
-noncomputable def e2 (φ : ℕ → ℝ) (M : ℕ) : ArithmeticFunction ℝ := W φ M * sμ * sμ
+/-- `e₁ = Wg * (μ/n)`: one zeta pole removed. -/
+noncomputable def e1 (φ : ℕ → ℝ) (M : ℕ) : ArithmeticFunction ℝ := Wg φ M * sμ
+/-- `e₂ = Wg * (μ/n) * (μ/n)`: two zeta poles removed. -/
+noncomputable def e2 (φ : ℕ → ℝ) (M : ℕ) : ArithmeticFunction ℝ := Wg φ M * sμ * sμ
 
-theorem W_eq_one_pole (φ : ℕ → ℝ) (M : ℕ) : sζ * e1 φ M = W φ M := by
-  rw [e1, show sζ * (W φ M * sμ) = W φ M * (sζ * sμ) by ring, sζ_mul_sμ, mul_one]
+theorem W_eq_one_pole (φ : ℕ → ℝ) (M : ℕ) : sζ * e1 φ M = Wg φ M := by
+  rw [e1, show sζ * (Wg φ M * sμ) = Wg φ M * (sζ * sμ) by ring, sζ_mul_sμ, mul_one]
 
-theorem W_eq_two_poles (φ : ℕ → ℝ) (M : ℕ) : sζ * sζ * e2 φ M = W φ M := by
-  rw [e2, show sζ * sζ * (W φ M * sμ * sμ) = W φ M * (sζ * sμ) * (sζ * sμ) by ring, sζ_mul_sμ,
+theorem W_eq_two_poles (φ : ℕ → ℝ) (M : ℕ) : sζ * sζ * e2 φ M = Wg φ M := by
+  rw [e2, show sζ * sζ * (Wg φ M * sμ * sμ) = Wg φ M * (sζ * sμ) * (sζ * sμ) by ring, sζ_mul_sμ,
     mul_one, mul_one]
 
 lemma e1_mult (φ : ℕ → ℝ) (M : ℕ) : (e1 φ M).IsMultiplicative := (W_mult φ M).mul sμ_mult
@@ -139,29 +139,29 @@ section local_values
 variable (φ : ℕ → ℝ) (M : ℕ) {p : ℕ} (hp : p.Prime)
 include hp
 
-lemma e1_p : e1 φ M p = W φ M p - 1 / p := by
-  have := mul_sμ_succ (W φ M) hp 0
+lemma e1_p : e1 φ M p = Wg φ M p - 1 / p := by
+  have := mul_sμ_succ (Wg φ M) hp 0
   simp only [zero_add, pow_one, pow_zero, W_one] at this
   rw [e1, this]
 
-lemma e1_p2 : e1 φ M (p ^ 2) = -(W φ M p / p) := by
+lemma e1_p2 : e1 φ M (p ^ 2) = -(Wg φ M p / p) := by
   rw [e1, mul_sμ_succ _ hp 1, W_prime_pow φ M hp le_rfl, pow_one]; ring
 
 lemma e1_high (i : ℕ) : e1 φ M (p ^ (i + 3)) = 0 := by
   rw [e1, show i + 3 = (i + 2) + 1 by ring, mul_sμ_succ _ hp, W_prime_pow φ M hp (by omega),
     W_prime_pow φ M hp (by omega)]; ring
 
-lemma e2_p : e2 φ M p = W φ M p - 2 / p := by
+lemma e2_p : e2 φ M p = Wg φ M p - 2 / p := by
   have := mul_sμ_succ (e1 φ M) hp 0
   simp only [zero_add, pow_one, pow_zero, (e1_mult φ M).map_one] at this
   rw [e2, ← e1, this, e1_p φ M hp]; ring
 
-lemma e2_p2 : e2 φ M (p ^ 2) = -(2 * W φ M p / p) + 1 / p ^ 2 := by
+lemma e2_p2 : e2 φ M (p ^ 2) = -(2 * Wg φ M p / p) + 1 / p ^ 2 := by
   rw [e2, ← e1, mul_sμ_succ _ hp 1, pow_one, e1_p2 φ M hp, e1_p φ M hp]
   have : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne_zero
   field_simp; ring
 
-lemma e2_p3 : e2 φ M (p ^ 3) = W φ M p / p ^ 2 := by
+lemma e2_p3 : e2 φ M (p ^ 3) = Wg φ M p / p ^ 2 := by
   rw [e2, ← e1, mul_sμ_succ _ hp 2, e1_p2 φ M hp,
     show (p ^ 3 : ℕ) = p ^ (0 + 3) by ring, e1_high φ M hp 0]
   have : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne_zero
