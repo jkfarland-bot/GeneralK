@@ -47,7 +47,7 @@ lemma le_a_sq (g : ℕ → ℝ) (d : ℕ) : |g d| / (d:ℝ) ^ 2 ≤ |g d| * (1 +
     nlinarith
   linarith
 
-/-- Convolution form of `f = g ⋆ (1/n)`. -/
+/-- Convolution form of `f = (g/n) ⋆ (1/n)`. -/
 lemma f_conv (g f : ℕ → ℝ) (hf : ∀ q, f q = ∑ d ∈ q.divisors, g d / q) (q : ℕ) :
     f q = ∑ x ∈ q.divisorsAntidiagonal, g x.1 / x.1 * (1 / (x.2 : ℝ)) := by
   rw [hf, Nat.sum_divisorsAntidiagonal (fun a b => g a / a * (1 / (b : ℝ)))]
@@ -114,7 +114,7 @@ lemma modelSum_eq_V (g : ℕ → ℝ) (hg : Summable fun d : ℕ => |g d| * (1 +
   refine tsum_congr (fun e => ?_)
   congr 2; push_cast; field_simp
 
-/-- **Merdy's model sum, one pole** (Prop. 3.4, `j = 1`): if `f = g ⋆ (1/n)` with
+/-- **Merdy's model sum, one pole** (Prop. 3.4, `j = 1`): if `f = (g/n) ⋆ (1/n)` with
 `∑ |g(d)| (1 + log d)/d < ∞`, `E = ∑ g(d)/d` and `L = ∑ g(d) log d / d = -E'(0)`, then
 `∑_q f(q) J₀(q/X) = -E (log X + γ + log 2π - 1) + L + o(1)`. -/
 theorem modelSum_one (g : ℕ → ℝ) (hg : Summable fun d : ℕ => |g d| * (1 + Real.log d) / d)

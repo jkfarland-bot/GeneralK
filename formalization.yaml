@@ -18,8 +18,8 @@ project:
     Tannery's theorem. The entry also proves K. L. Merdy's model sums for one
     and two zeta poles: with J₀(t) = ∑_j (1 - t|j|)₊ - 1/t - 1 and
     E(s) = ∑ g(d) d^{-1-s}, ∑_q f(q) J₀(q/X) = -E(0)(log X + γ + log 2π - 1)
-    - E'(0) + o(1) for f = g ⋆ (1/n), and = -½E(0) log² X
-    - (E(0)(2γ + log 2π - 1) + E'(0)) log X + o(log X) for f = g ⋆ (τ(n)/n).
+    - E'(0) + o(1) for f = (g/n) ⋆ (1/n), i.e. f(q) = q⁻¹ ∑_{d∣q} g(d), and = -½E(0) log² X
+    - (E(0)(2γ + log 2π - 1) + E'(0)) log X + o(log X) for f = (g/n) ⋆ (τ(n)/n), i.e. f(q) = q⁻¹ ∑_{d∣q} g(d) τ(q/d).
     The two-pole sum carries the leading -½ log² H term of the GeneralK
     Theorem A (T*). The library also proves the finite two-pole remainder
     after subtracting the quadratic and linear logarithmic terms. It
@@ -129,7 +129,7 @@ fidelity:
   divergences: >-
     The sources give an explicit error term (O(H^{1/2+ε}) in R_2); this
     formalization proves the same main term with an unquantified o(1) error.
-    For Merdy's Prop. 3.4 we write the weight as f = g ⋆ (1/n) or g ⋆ (τ(n)/n)
+    For Merdy's Prop. 3.4 we write the weight as f = (g/n) ⋆ (1/n) or (g/n) ⋆ (τ(n)/n)
     with an explicit summability hypothesis on g instead of analytic
     conditions on E(s). The two-pole comparator statement gives the log² and
     log terms. MS.modelSum_two_finite gives the finite remainder limit using

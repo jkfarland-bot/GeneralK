@@ -47,8 +47,8 @@ Submission to Palomar is at https://submit.palomar-registry.org/ with the full c
 
 `Model/` proves, with no `sorry` and only the standard axioms, the engine behind every main term in Merdy's method and in Theorem A (T*). With `J₀(t) = Σ_{j∈ℤ}(1 − t|j|)₊ − 1/t − 1` (Merdy's lattice discrepancy at `s = 0`, minus 1) and `E(s) = Σ_d g(d) d^{−1−s}`:
 
-- one pole, `f = g ⋆ (1/n)`: `Σ_q f(q) J₀(q/X) = −E(0)(log X + γ + log 2π − 1) − E′(0) + o(1)` (`MS.modelSum_one`, Merdy's Prop. 3.4 with `j = 1`);
-- two poles, `f = g ⋆ (τ(n)/n)`: `Σ_q f(q) J₀(q/X) = −½E(0) log²X − (E(0)(2γ + log 2π − 1) + E′(0)) log X + o(log X)` (`MS.modelSum_two`; leading term `MS.modelSum_two_leading`).
+- one pole, `f = (g/n) ⋆ (1/n)`, i.e. `f(q) = q⁻¹ Σ_{d∣q} g(d)`: `Σ_q f(q) J₀(q/X) = −E(0)(log X + γ + log 2π − 1) − E′(0) + o(1)` (`MS.modelSum_one`, Merdy's Prop. 3.4 with `j = 1`);
+- two poles, `f = (g/n) ⋆ (τ(n)/n)`, i.e. `f(q) = q⁻¹ Σ_{d∣q} g(d) τ(q/d)`: `Σ_q f(q) J₀(q/X) = −½E(0) log²X − (E(0)(2γ + log 2π − 1) + E′(0)) log X + o(log X)` (`MS.modelSum_two`; leading term `MS.modelSum_two_leading`).
 
 Hypotheses: `Σ|g(d)|(1 + log d)^j/d < ∞`. Both statements are part of the Palomar entry: `Challenge.lean` states them (as `MS.model_sum_one_pole`, `MS.model_sum_two_poles`) next to the pair-sum theorem, and `comparator.json` checks all three. Route: `J₀(t) = tψ(1/t) − 1` (`J0`), Dirichlet-convolution interchange (`Conv`), `V(Y) = Σ_m J₀(m/Y)/m = U(Y) − ζ(2)Y` reusing the GS asymptotic (`V`, `One`), `W(Y) = Σ_n V(Y/n)/n = −½log²Y + (1 − 2γ − log 2π) log Y + o(log Y)` via `Σ_{n<N} log n/n = ½log²N + O(1)` and a Cesàro step (`LogSum`, `W`), Tannery (`Two`). The large-moduli estimates that turn these model sums into T* itself (Merdy's sectors and transition range, which use the Weil bound) are not formalised.
 
