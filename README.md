@@ -4,6 +4,8 @@
 
 Cite as: Joseph S. Farland, *GeneralK*, Zenodo, doi:10.5281/zenodo.24777454 (all versions); v1.0: doi:10.5281/zenodo.24777455.
 
+Preprint: Joseph S. Farland, *Second-order asymptotics for sums of singular series over translates of a prime pair*, Zenodo, doi:10.5281/zenodo.24810502 (v1.0; all versions doi:10.5281/zenodo.24810501). Source in `paper/`.
+
 Theorem T*: the secondary (log H) term in the mean of the pair-correlation sum for prime pairs (p, p+k), for every even k.
 The proof adapts Merdy's method (Zenodo 24741964, k = 2) to general k. The written proof is in `docs/proof_outline.md`.
 
@@ -63,5 +65,21 @@ Hypotheses: `Σ|g(d)|(1 + log d)^j/d < ∞`. Both statements are part of the Pal
   - `F₂₃` is the local factor at 2, and at 3 when `3 ∤ k`.
 - Exact reduction (Merdy's Lemma 2.4, general `k`; `MS.exact_reduction`): `Σ_{0<|h|<H, h≠±k} (1−|h|/H) ρ_k(h)` equals `G_k Σ_{d,a,b,c,r mod 6} u′(d)u(a)v(b)v(c) F₂₃(r)` times a tent sum over one class of `h`.
 - Each class is a single residue class modulo `M = lcm(d,a,b,c,6)`, or it is empty (`MS.cond_iff`). Its tent sum is `H/M + D(M/H, h₀/M)` minus the excluded points `0, ±k` (`MS.class_sum`, `MS.sum_Sset_filter`).
+
+The method is K. L. Merdy's (Zenodo 24741964). These theorems are not part of the Palomar entry.
+
+## Lean: Merdy's small moduli and averaged model for general k (B3)
+
+`Model/Shape`, `Mult`, `Weights`, `Masses`, `Equi`, `Small`, `Outer` prove, with no `sorry` and only the standard axioms, the analytic inputs of Merdy's Sections 2–4 for every `k ≠ 0`. Constants are explicit.
+
+- Shape of `D` (Merdy's Lemma 2.3): the closed form `D(t,s) = t(ψ(s−1/t)/2 + ψ(s+1/t)/2 − ψ(s))` with `ψ(x) = {x}(1−{x})` (`MS.Dlat_formula`). Also `|D| ≤ t/4`, `|D| ≤ 1`, Lipschitz in `s` and in `t` (`MS.Dlat_abs_le`, `MS.Dlat_abs_le_one`, `MS.Dlat_lip_s`, `MS.Dlat_lip_t`).
+- Euler normalisations (Lemma 3.2): `v = (1/n) * e₁` and `u = (1/n) * (1/n) * e₂` with `Σ |e(d)| d^δ < ∞` for `0 ≤ δ < 1/2` (`MS.summable_e1_v`, `MS.summable_e2_u`).
+- Weight masses (Lemma 2.5): `Σ_{A<n≤B} v(n) = O(1)` and `Σ_{A<n≤B} u(n) = O(log B)` on dyadic blocks (`MS.mass_v_dyadic`, `MS.mass_u_dyadic`).
+- Prop. 4.1, uniform residue distribution: for `c` coprime to `m` and `B ≤ 2A+1`, `|Σ_{A<n≤B} ([n ≡ c] − [(n,m)=1]/φ(m)) u(n)| ≤ 48 A^{−δ} Σ |e₂(d)| d^δ`, uniformly in `m` and `c` (`MS.prop41`). The proof uses the hyperbola method for `τ(n)/n` in a class (`MS.tau_class_bound`).
+- Prop. 4.2, small moduli, for one modulus `m` and any split point `Y` (`MS.small_modulus`): the class model minus its unit average is at most `φ(m) · 144 E_δ Y^{−δ}/(1−2^{−δ}) + (Yτ/2) Σ_{a≤Y} |u(a)|`, where `τ = m/H`. Merdy's choice of `Y` gives his `H^{−δ/(1+δ)}` saving.
+- Prop. 4.3 reduction: `Σ_{c mod n} D(t, c/n) = D(t/n, 0)` and `Σ_{(c,m)=1} D(t, c/m) = Σ_{d∣m} μ(d) D(td/m, 0)` (`MS.Dlat_dist`, `MS.Dlat_units`). So the averaged model at modulus `m` is a Möbius combination of model sums (`MS.averaged_model`).
+- Prop. 4.3, averaged model over large moduli: for `m > 1` the unit-averaged model is at most `2τ(m) Σ_{a≤X} |u(a)|` (`MS.avg_term`), and the moduli `m > M` together give `O(M^{−δ} log² X)` for weights with `Σ w(m)τ(m)m^δ/φ(m) < ∞` (`MS.avg_tail`, `MS.prop43`). This is Merdy's bound with `log² X` in place of `log H`; it is still `o(1)`.
+- Prop. 5.1, small `q`: for a nonnegative four-pole weight `(1/n)^{*4} * e` (such as `u * v * v`), the moduli `q ≤ Q₀` contribute at most `(Σ|e|)(1+log 2) Q₀ (1+log Q₀)³/(2H)` (`MS.outer_small`, via `MS.weighted_mass`). For `Q₀ = H/log⁴ H` this is `O(1/log H)`.
+- Prop. 5.1, large `q`: the inputs of Merdy's majorant argument. The divisor moment `Σ_{n≤Y} τ_j(n) ≤ Y(1+log Y)^j` (`MS.tauj_moment`). The pointwise bound `F(n)³ ≤ τ_1331(n)` for the divisor sums `F(n) = Σ_{a∣n} w(a)a` of the weights (`MS.Fdiv_cube_le`). The triple moment `Σ_{0<|h|<H, h≠±k} F_u(|h|)F_v(|h−k|)F_v(|h+k|) ≤ 2(H+|k|)(1+log(H+|k|))^1331`, using AM–GM where Merdy uses Hölder (`MS.triple_moment`). The mean-part tail `Σ_{Q<q≤X} g(q)/q ≤ 2K(1+log X)^j/Q` (`MS.weighted_tail`). With `q/Q₀` as the majorant, the moduli `q > Q₀` contribute `O_k(H(log H)^1331/Q₀)`. This is Merdy's argument with a larger, fixed power of `log H`: the cut-off becomes `Q₀ = H(log H)^1338` in place of `H(log 2H)^70`.
 
 The method is K. L. Merdy's (Zenodo 24741964). These theorems are not part of the Palomar entry.
