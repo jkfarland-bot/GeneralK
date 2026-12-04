@@ -55,9 +55,9 @@ model sums `∑_q f(q) J₀(q/X)` for weights with `∑_q f(q) q^{-s} = ζ(1+s)^
 
 We write `E(s) = ∑_d g(d) d^{-1-s}`, so `E(0) = ∑ g(d)/d` and `-E'(0) = ∑ g(d) log d / d`.
 
-* `j = 1`: `f = g ⋆ (1/n)`, i.e. `f(q) = ∑_{d ∣ q} g(d)/q`, and
+* `j = 1`: `f = (g/n) ⋆ (1/n)`, i.e. `f(q) = ∑_{d ∣ q} g(d)/q`, and
   `∑_q f(q) J₀(q/X) = -E(0) (log X + γ + log 2π - 1) - E'(0) + o(1)`.
-* `j = 2`: `f = g ⋆ (τ(n)/n)`, i.e. `f(q) = ∑_{d ∣ q} g(d) τ(q/d)/q`, and
+* `j = 2`: `f = (g/n) ⋆ (τ(n)/n)`, i.e. `f(q) = ∑_{d ∣ q} g(d) τ(q/d)/q`, and
   `∑_q f(q) J₀(q/X) = -½ E(0) log² X - (E(0)(2γ + log 2π - 1) + E'(0)) log X + o(log X)`.
 
 The `j = 2` sum carries the leading `-½ log² H` term of the GeneralK paper's Theorem A (T*).
