@@ -655,11 +655,12 @@ after enlarging the constant for bounded $H$.
 For every fixed $A>1$, the expansion is uniform for $0<|d|\le H^A$.
 Its remainder in the complete model is $O_A(H^{-\eta_A})$ for some
 $\eta_A>0$, and the sampled average adds $O_A(HJ_K^5(\log J_K)^C/K)$
-under $K\ge2(H+|d|)$. In fact, with $J=\log(2H)$ one may take the
-superpolynomial range $|d|\le H^{10^{-4}\log J}$. In this latter
-range the complete-model remainder is $O(\exp(-bJ^{3/4}))$ for an
-absolute $b>0$. For $|d|\ge H^{5/4}$ in that range the sampling
-error is at most $O(H^{1+1/100}J_K^3(\log J_K)^C/K)$, which
+under $K\ge2(H+|d|)$. In fact, with $J=\log(2H)$ and
+$A_H=(\log J)/20$ one may take the superpolynomial range
+$|d|\le H^{A_H}$. In this latter range the complete-model remainder is
+$O(\exp(-bJ^{3/4}))$ for an absolute $b>0$. For $|d|\ge H^{5/4}$
+in that range the sampling error is at most
+$O(H^{1+1/10}J_K^3(\log J_K)^C/K)$, which
 saves a fixed power of $H$ under the same condition on $K$.
 The result already proved covers $|d|\le H^{5/4}$.
 
@@ -719,13 +720,14 @@ Choose $m=\max(3,\lceil6(A+1)\rceil)$. The upper and lower
 derivative bounds give
 $\Lambda^2/\lambda\ll H^{-1+o(1)}$ and
 $\lambda L_*^m\gg H^{1/4-\varepsilon}$, with the same
-bounds for $A=10^{-4}\log J$ and this varying $m$. Indeed
+bounds for $A=A_H$ and this varying $m$. Indeed
 $m(1/5-3\varepsilon)>A+1$,
 $\log(m!)=o(J)$ in the varying case, and
 $2^{-m-1}m!$ is bounded below for $m\ge3$.
 Dividing by $L_*$ thus gives $O(\exp(-b_0J/2^m))$ for
 some absolute $b_0>0$, including the trivial short-interval
-case. In particular $2^m\ll J^{1/4}$ when $A=10^{-4}\log J$.
+case. In particular $2^m\ll J^{1/4}$ when $A=A_H$, since
+$6\log 2/20<1/4$.
 Here the frequency sum costs only $O(J)$. In partial summation
 the sup norm and octave variation of the tent coefficient are
 $O(1/|\nu|)$ by the formula for $\tau c_\nu'(\tau)$, and
@@ -737,19 +739,37 @@ and the stated stretched-exponential saving for varying $A$.
 
 The lower and mean tails, convolution truncation and sector
 integral edges still save fixed powers. For a fixed $A$, the
-observed upper tail and the sampling error use Shiu as before,
-with a short-interval exponent smaller than $1/A$. In the
-varying range use the elementary inequality
-$n\ge\omega(n)!$ for $n\ge1$. It gives
-$\omega(|h|)=o(J)$ and
-$\omega(|h-d|)\le2\cdot10^{-4}J$ uniformly for the observed
-nonzero arguments. The observed first-moment product is
-therefore at most $H^{2\cdot10^{-4}\log4+o(1)}$ per shift,
-which is absorbed by the factor $H^{-\varepsilon}$
-in the observed upper tail. For sampling, $2h=d$ is outside
-the window. The first moments in the sampled comparison are
-$O(J_K^2(\log J_K)^C f(h)f(h-d))$ per shift. Since
-$f(h-d)\le H^{2\cdot10^{-4}\log2+o(1)}$ and
+observed upper tail and the sampling error can use Shiu as before,
+with a short-interval exponent smaller than $1/A$. For the observed
+upper tail in the varying range, take Rankin exponent
+$\vartheta=1-\varepsilon/2$. Fix an observed shift $h\ne0,d$.
+An odd prime selected by $a,x_0,x_d$ divides $h(h-d)$ and has
+coefficient $O(1/p)$. It can occur at most once, since the
+exceptional primes are disjoint from the generic primes and a
+generic prime dividing both shifts would divide $d$. Thus the
+weight of observed moduli $q>H^{1+\varepsilon}$ at this shift is
+
+$$
+\ll H^{-(1+\varepsilon)\vartheta}
+\prod_{p\mid h(h-d)}(1+C p^{\vartheta-1}).
+$$
+
+Put $U=J\log J$. The logarithm of the product is $O(U^\vartheta)$.
+Primes up to $U$ contribute at most $O(\sum_{n\le U}n^{\vartheta-1})$,
+and there are $O(U/\log U)$ prime divisors above $U$, since
+$\log|h(h-d)|=O(U)$. Each contributes $O(U^{\vartheta-1})$.
+Consequently the product is $H^{o(1)}$, and summing over the
+$O(H)$ observed shifts costs
+$H^{-\varepsilon(1-\varepsilon)/2+o(1)}$.
+
+For sampling, $2h=d$ is outside the window. The first moments in
+the sampled comparison are
+$O(J_K^2(\log J_K)^C f(h)f(h-d))$ per shift. The elementary bound
+$n\ge\omega(n)!$ and $|h-d|\le H^{A_H+o(1)}$ imply
+$\omega(|h-d|)\le J/10$ for large $H$. Therefore
+$f(h-d)\le H^{(\log 2)/10+o(1)}$, using
+$1+p/(p-4)=2(1+O(1/p))$ in its Euler factors.
+Since $(\log 2)/10<1/10$ and
 $\sum_{0<|h|<H}f(h)\ll HJ(\log J)^C$, division by $K$
 gives the stated sampling error.
 

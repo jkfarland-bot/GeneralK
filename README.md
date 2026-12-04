@@ -128,7 +128,7 @@ the full Euler correlation on each exceptional residue class.
 - [Distant gaps in a fixed ratio](docs/gaps2/averaged-scaled-gaps.md) gives the one-pole expansion for gaps $ak,bk$ sampled through a common even $k$.
 - [Distant gaps with a common affine parameter](docs/gaps2/averaged-affine-gaps.md) extends the one-pole expansion to $ak+u,bk+v$, including vanishing logarithmic coefficients.
 - [A limit law at proportional gaps](docs/gaps2/proportional-gap-limit-law.md) gives the distribution and moments of the logarithmic coefficient for two independently sampled proportional gaps.
-- [Distant gaps with a prescribed difference](docs/gaps2/averaged-fixed-difference.md) gives a power-saving expansion in every fixed polynomial range and a stretched-exponential error bound in a superpolynomial range for the complete model.
+- [Distant gaps with a prescribed difference](docs/gaps2/averaged-fixed-difference.md) gives a power-saving expansion in every fixed polynomial range and a stretched-exponential error bound for the complete model up to $|d|\le H^{(\log\log(2H))/20}$.
 - [Primorial differences](docs/gaps2/primorial-difference-obstruction.md) give a limit on uniformity through a hybrid Euler product and the Dickman distribution.
 - [Rectangular-window averages](docs/gaps2/rectangular-average.md) gives shrinking-width formulas and the endpoint profile, including power-shrinking widths for distant gaps with a prescribed difference.
 - [Larger fixed patterns](docs/gaps2/higher-patterns.md) evaluates the extracted coefficients and identifies several unconditional cases beyond prime pairs.

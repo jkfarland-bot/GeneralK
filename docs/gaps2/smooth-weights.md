@@ -449,48 +449,58 @@ separately at every tent radius.
 
 ### Superpolynomial displacements
 
-The same formula is uniform for $|d|\le H^{10^{-4}\log J}$,
-where $J=\log(2H)$, with complete-model error
+The same formula is uniform for $|d|\le H^{A_H}$, where
+$J=\log(2H)$ and $A_H=(\log J)/20$, with complete-model error
 $O_{M,V}(\exp(-bJ^{3/4}))$ for an absolute $b>0$.
 Use the preceding small-displacement proof through $H^{5/4}$.
 Above $H^{5/4}$ use the retained translated radii with the
-same fixed small $\upsilon,\lambda,\varepsilon$. The support
-$|h-B|<X$ gives $|h|=O_M(H)$ and
-$|h-d|\le H^{10^{-4}\log J+o(1)}$. For nonzero arguments,
-$n\ge\omega(n)!$ gives $\omega(|h|)=o(J)$ and
-$\omega(|h-d|)\le2\cdot10^{-4}J$ for large $H$.
-Thus the observed first-moment product in the upper tail is
-at most $H^{2\cdot10^{-4}\log4+o(1)}$ per shift.
-The factor $X^{-\varepsilon}$ from the outer cutoff absorbs
-this, since $X\ge H^{1-\upsilon}$ and $\varepsilon=10^{-3}$.
-This uses the uncut shifted interval, with $O(X)$ possible
-observed shifts. The exceptional-prime logarithmic budget is
-$O(J\log J)$, so the zero-moment masses are still bounded by
-powers of $\log J$ and the fixed positive moment masses
-are $\exp(o(J))$.
+same fixed small $\upsilon,\lambda,\varepsilon$, taking also
+$\upsilon\le1/100$. On the support $|h-B|<X$ there are $O(X)$
+observed shifts, with $|h|=O_M(H)$ and
+$\log |h(h-d)|=O_M(J\log J)$ for $h\ne0,d$.
+Use the Rankin bound from the
+[centered large-displacement proof](averaged-fixed-difference.md#large-displacements)
+at $\vartheta=1-\varepsilon/2$. At each shift, the weight of
+the moduli above $X^{1+\varepsilon}$ is at most
+
+$$
+O\!\left(X^{-(1+\varepsilon)\vartheta}
+\prod_{p\mid h(h-d)}(1+C p^{\vartheta-1})\right).
+$$
+
+The product is $\exp(O((J\log J)^\vartheta))=X^{o(1)}$ by
+the split at $J\log J$ and the bound $X\ge H^{1-\upsilon}$.
+Summing the observed shifts therefore costs
+$X^{-\varepsilon(1-\varepsilon)/2+o(1)}$.
+The exceptional-prime logarithmic budget is $O(J\log J)$, so the
+zero-moment masses are still bounded by powers of $\log J$ and the
+fixed positive moment masses are $\exp(o(J))$.
 
 For the real reciprocal phase in the small-$X_0$ branch set
-$A'=2\cdot10^{-4}\log J$ and again take
-$m=\max(3,\lceil6(A'+1)\rceil)$. The same scale inequalities
-hold when $\upsilon<1/4$. In particular $\log(m!)=o(J)$,
+$A'=A_H/(1-\upsilon)+1$ and again take
+$m=\max(3,\lceil6(A'+1)\rceil)$. The bound
+$|d-B|\le X^{A'}$ follows from $X\ge H^{1-\upsilon}$ and
+$|B|=O_M(H)$, so the same scale inequalities hold.
+In particular $\log(m!)=o(J)$,
 $\Lambda_m^2/\lambda_m\ll X^{-1+o(1)}$, and
 $\lambda_m L_*^m\gg X^{1/4-\varepsilon}$.
 The derivative-test constants are bounded independently of
-$m$, and $2^m\ll J^{1/4}$. The normalized real-phase sum is
+$m$, and $2^m\ll J^{1/4}$ since $6\log 2/[20(1-\upsilon)]<1/4$.
+The normalized real-phase sum is
 therefore $O(\exp(-b_0J^{3/4}))$ for an absolute $b_0>0$.
 The remaining branches save powers. For the omitted radii
-use the cutoff $H^{2+10^{-4}\log J}$ in the exact discrepancy
+use the cutoff $H^{2+A_H}$ in the exact discrepancy
 bound. Its logarithm is $O(J\log J)$, so the combined weight
 mass is still polylogarithmic in $H$. The dyadic coefficient
 tail keeps a power saving.
 
 For $|d|\ge H^{5/4}$ the sampled comparison adds
-$O_{M,V}(H^{1+1/100}J_K^3(\log J_K)^C/K)$ under the same
+$O_{M,V}(H^{1+1/10}J_K^3(\log J_K)^C/K)$ under the same
 condition on $K$. To see the uniformity on the support of $W$,
 the midpoint $2h=d$ lies outside $|h|\le MH$ for large $H$.
 The two variable shifted divisor factors have averaged bound
 $O(J_K^2(\log J_K)^C)$ as in the fixed-difference comparison.
-For the two fixed factors, $f(h-d)\le H^{2\cdot10^{-4}\log2+o(1)}$
+For the two fixed factors, $f(h-d)\le H^{(\log 2)/10+o(1)}$
 by the factorial estimate and
 $\sum_{0<|h|\le MH}f(h)\ll_M HJ(\log J)^C$.
 The complete residue terms obey the same bound.

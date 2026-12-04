@@ -343,3 +343,87 @@ For unweighted ordered quadruples of primes, the same
 constant applies at scale $X^3/(\log X)^4$ by the
 prime-power and initial-interval estimates in the
 [averaged prime-counting argument](prime-correlation.md).
+
+## Prime counts with the pair normalization
+
+Let $\mathfrak S_2(k_i)$ be the ordinary prime-pair singular
+series for the gap $k_i$. In the sum defining $M(X;K,H)$, divide
+each summand by $\mathfrak S_2(k_1)\mathfrak S_2(k_2)$.
+For the resulting sum $\widetilde M(X;K,H)$,
+
+$$
+\widetilde M(X;K,H)=X^3\mathcal V+o(X^3).
+$$
+
+First truncate the two pair products to primes $p\le P$.
+For fixed $P$, split the even parameter $k=2m$ into residue
+classes for $m$ modulo the product of the odd primes up to $P$.
+On each class the truncated normalizing weight is constant.
+The four homogeneous forms still have complexity one after
+this parametrization. At every $p\le P$, the two starting
+residues $n$ and $n+h$ are independent, with the two gaps
+fixed modulo $p$. Their local survival density factors into
+the two pair factors. The truncated normalizing weight
+cancels them. At $p>P$ the original prime factor $\beta_p$
+is independent of the specified residue class for $m$.
+Summing the finitely many classes therefore gives
+$X^3\mathcal V\prod_{p>P}\beta_p+o_P(X^3)$.
+
+To control the removed tail, the uniform two-prime upper-bound
+sieve gives
+
+$$
+\sum_{\substack{1\le n\le X\\1\le n+k_i\le X}}
+\Lambda(n)\Lambda(n+k_i)\ll X\mathfrak S_2(k_i).
+$$
+
+For the prime terms, apply the shifted-pair bound on the larger
+prime in the interval $(k_i,k_i+X]$ and multiply by
+$(\log X)^2$. The proper prime powers cost
+$O(\sqrt X(\log X)^3)$, and $\mathfrak S_2(k_i)$ has an
+absolute positive lower bound for positive even $k_i$.
+If $k_i\ge X$ the restricted sum is zero.
+[Uniform shifted-prime sieve bound, Lemma 2.1](https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/correlations-of-almost-primes/08F8E4E4C36F68ED6DDA373CCAF7A221#sec2)
+
+For each $k$, bounding $w$ by one and using $n,n+h$ as
+independent summation variables now bounds the raw quadruple
+count by $O(X^2\mathfrak S_2(k_1)\mathfrak S_2(k_2))$.
+Writing $\mathfrak S_{2,P}$ for the truncated product,
+the difference of the two normalized counts is bounded
+in absolute value by $O(X^2)$ times
+
+$$
+\sum_k\left|1-\frac{\mathfrak S_2(k_1)\mathfrak S_2(k_2)}
+{\mathfrak S_{2,P}(k_1)\mathfrak S_{2,P}(k_2)}\right|.
+$$
+
+The ratio is $(1+O(1/P))T_1T_2$, where
+$T_i=\prod_{p>P,\ p\mid k_i}(1+1/(p-2))$.
+Choose $P$ larger than the prime divisors of $2ab$.
+For squarefree $q$ supported on primes above $P$,
+the congruence $q\mid k_i$ holds on one residue class
+of the even parameter. The probability is $O_{a,b,u,v}(1/q)$
+when $q$ can divide $k_i=O(X)$, and it is zero otherwise.
+Expanding the finite product for $T_i^2$ shows
+$\mathbb E(T_i^2-1)=O_{a,b,u,v}(1/P)$.
+Since $(T_i-1)^2\le T_i^2-1$, Cauchy–Schwarz gives
+$\mathbb E|1-(1+O(1/P))T_1T_2|=O_{a,b,u,v}(P^{-1/2})$.
+Thus removing the truncation costs $O(X^3P^{-1/2})$.
+Letting $X$ tend to infinity and then $P$ tend to infinity
+gives the displayed normalized asymptotic.
+The same removal of prime powers and short initial intervals
+also gives $\mathcal V$ at the unweighted scale
+$X^3/(\log X)^4$, since both inverse pair factors are bounded.
+
+For a finite-window check, take $(a,b,u,v)=(1,2,2,2)$,
+$K=X/20$ and $H=X/5$. Let $V_X$ be the integer tent count
+with all four von Mangoldt weights replaced by one.
+A prime-power sieve and prefix sums for the triangular shift
+weight give the following ratios.
+
+| $X$ | $M/(V_X\prod_p\beta_p)$ | $\widetilde M/V_X$ |
+| ---: | ---: | ---: |
+| 4,000 | 0.989309 | 0.992122 |
+| 8,000 | 0.997358 | 0.998219 |
+| 16,000 | 1.003530 | 1.002290 |
+| 32,000 | 0.994408 | 0.995641 |
