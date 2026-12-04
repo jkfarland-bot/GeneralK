@@ -347,17 +347,17 @@ $b_\eta=\tfrac12 e^\gamma C_{\rm eq}\eta^2\mathbb E[(T-\eta^{-1})_+]$.
 ## A subpower scale for $\log d$
 
 The same construction gives a divergent discrepancy while
-$\log d=H^{o(1)}$. Put $J=\log H$ and take
+$\log d=H^{o(1)}$. Fix $0<a\le2$, put $J=\log H$, and take
 
 $$
-u=\frac{\log J}{4\log\log J},\qquad
+u=\frac{a\log J}{\log\log J},\qquad
 Y=H^{1/u},\qquad Z=H^3,\qquad
 L=\lceil3u\rceil,\qquad M=\lceil H^{3L+4}\rceil .
 $$
 
 Then $\log M=O(uJ)=o(Y)$, so $\log(P_Ym)\sim Y$ uniformly.
-The estimate (1) still has error $o(1)$ with these choices. To see
-this with the changing $L$, the total CRT error per shift is at most
+The argument for (1) gives an error $H^{-2+o(1)}$ with these choices.
+With the changing $L$, the total CRT error per shift is at most
 
 $$
 H^{-4}\prod_{Y<p\le Z}(1+C/p)
@@ -372,50 +372,134 @@ $(Cu/Y)^L/L!\le H^{-3+o(1)}$.
 The factors above $Z$ cost $O(Y/Z)$ per shift, and the shared product
 still has mass $O(H)$.
 
-Let $K_Y=2A_YG_Y N_Y$, which is exactly the product of the exceptional
-$\lambda_p$ over $2<p\le Y$. Uniformly for the multipliers above,
-$\kappa_d=K_Y+O(\log M/Y)$. This follows by bounding the relative
-contribution of the extra divisors $p>Y$ by
-$O(\log M/(Y\log Y))$, with a smaller error from the generic tail.
-Similarly $\mathcal L_d/\kappa_d=\log Y+O(1)$, since the extra
-divisors contribute at most $O(\log M/Y)$ to that prime sum.
-The geometric laws give
+### Matching the full one-pole term
+
+Let $S(X)=\sum_{n\ge1}J_0(2n/X)/n$. The definitions give
+$S(X)=U(X/2)-\pi^2X/12$ in the notation of the one-pole calculation.
+Writing $C_s=\log 2+1-\gamma-\log(2\pi)$, we have
 
 $$
-\mathbb E T_Y=\frac1{\log Y}\sum_{2<p\le Y}\frac{\log p}{p-1}
-=1+O(1/\log Y).
+S(X)=-\log X+C_s-\log_+(1/X)-C_s\mathbf1_{X<1}+e(X),
+\qquad |e(X)|\ll\min(X,X^{-1/2}).
 $$
 
-Use (6) with $\log H/\log Y=u$ and the identity
-$\mathbb E[(u-T_Y)_+]=u-\mathbb ET_Y+\mathbb E[(T_Y-u)_+]$.
-Together with (1) and the expression for $M_d$, this gives
+For $X<1$ this follows from $S(X)=-(X/2)\sum_n n^{-2}$.
+For large $X$ the bound is the square-root estimate for the one-pole
+remainder, with bounded intermediate $X$ covered by (5).
+[One-pole constant](../../GS/Main.lean),
+[square-root estimate](../../Model/OnePoleRate.lean)
+
+In the convolution of (4), first evaluate the term $-\log X+C_s$ at
+$X=H/(r\ell)$. The log moment of $\nu_Y/N_Y$ is
+$\sum_{2<p\le Y}(\log p)/(p-1)$. Since $g_Y$ has an absolute log
+moment, its log moment divided by $G_Y$ is
+$\sum_p[g_{Y,p}'(1)/g_{Y,p}(1)]\log p$. The logarithmic derivative at
+$2$ equals $-1$, and at odd primes it is
+
+$$
+\frac{u_Y(p)}{1+u_Y(p)}
+-\begin{cases}
+2/(p-1),&p\le Y,\\
+1/(p-1),&p>Y .
+\end{cases}
+$$
+
+For $p>Y$, this derivative vanishes. For $2<p\le Y$, adding the
+contribution of $\nu_Y/N_Y$ gives
+$u_Y(p)/(1+u_Y(p))-1/(p-1)=1-1/\lambda_p$. The equality uses
+$(p-1)a_p+b_p=p$ and $\lambda_p=(1-1/p)b_p$.
+The contribution $-\log2$ at $2$ cancels the dilation term in $C_s$.
+It follows that the full untruncated term is
+
+$$
+1+K_Y\left[
+-J+I(0)-\gamma+\sum_{2<p\le Y}\left(1-\frac1{\lambda_p}\right)\log p
+\right],
+\qquad K_Y=2A_YG_Y N_Y=\prod_{2<p\le Y}\lambda_p.
+$$
+
+This agrees with $M_d(H)$ to $O_A(J^{-A})$ for every fixed $A>0$,
+uniformly in $m$. Indeed the factors from the extra divisors $p>Y$
+change $\kappa_d$ by $O(\log M/Y)$ and the prime sum by
+$O(\log M/Y)$. The generic factors and summands above $Y$ have
+respective tails $O(\sum_{p>Y}p^{-2})$ and
+$O(\sum_{p>Y}(\log p)/p^2)$, and $I(d/H)=O(H/d)$.
+
+For the clipped log term, replacing $\log_+(r\ell/H)$ by
+$\log_+(r/H)$ costs at most $(\log\ell)\mathbf1_{r\ell>H}$.
+When $\ell\le Y$, this indicator requires $T_Y\ge u-1$.
+The same bound applies to the indicator multiplying $C_s$.
+For the $e$ term, when $\ell\le Y$ and $T_Y\le u-2$ we have
+$X\ge Y$ and $|e(X)|\ll Y^{-1/2}$. On the other values of $T_Y$,
+the uniform bound $|e(X)|\ll1$ suffices. The contributions from
+$\ell>Y$ in all three estimates are $O(N_YY^{-1/8})$, using the
+absolute $1/4$ moment of $g_Y$. Thus
 
 $$
 \mathbb E_m\bigl[M_{P_Ym}(H)-F_{P_Ym}^*(H)\bigr]
-=K_Y\log Y\,\mathbb E[(T_Y-u)_+]+O(J).
+=K_Y\log Y\,\mathbb E[(T_Y-u)_+]
++O\!\left(N_Y\Pr(T_Y\ge u-2)\right)+O_A(J^{-A}).
 \tag{11}
 $$
 
-A lower bound for the tail in (11) follows directly from the finite
-geometric laws. Let $r=\lceil2(u+1)\rceil$. If at least $r$ primes
-in $(\sqrt Y,Y]$ have positive exponents, then $T_Y-u\ge1$.
-The probability of exactly $r$ successes in this interval equals
-$\prod_{\sqrt Y<p\le Y}(1-1/p)$ times the elementary symmetric sum
-of order $r$ in the odds $a_p=1/(p-1)$.
-Writing $\mu=\sum_{\sqrt Y<p\le Y}a_p\sim\log2$, this symmetric sum
-is at least $\mu^r(1-O(r^2/\sqrt Y))/r!$. Indeed the repeated
-indices in the ordered expansion of $\mu^r$ have relative weight
-at most $\binom r2\max_p(a_p/\mu)$.
-The prefactor is bounded below by a positive constant.
-Since $r\log r=(\tfrac12+o(1))\log J$, this yields
-$\mathbb E[(T_Y-u)_+]\ge J^{-1/2-o(1)}$.
-Finally $K_Y\log Y\asymp(J/u)^2$, so (11) gives a multiplier with
+### Bounds for the finite-law tail
+
+Write $\Psi_Y(s)=\log\mathbb E e^{sT_Y}$. For $0<s\le2\log u$,
+the geometric expansion and weighted Mertens estimate in (8) give
 
 $$
-M_d(H)-F_d^*(H)\ge J^{3/2-o(1)},
-\qquad
-\log d\sim H^{\,4\log\log\log H/\log\log H}.
+\begin{aligned}
+\Psi_Y(s)&=\int_0^1\frac{e^{st}-1}{t}\,dt+O(1+e^s/\log Y),\\
+\Psi_Y'(s)&=\frac{e^s-1}{s}+O((1+e^s)/\log Y),\\
+\Psi_Y''(s)&\ll (e^s-1)/s+1.
+\end{aligned}
 $$
+
+For the degree-one terms in the geometric series, partial summation
+against the weighted prime measure costs $O(e^s/\log Y)$, since the
+three test functions are monotone and bounded by $O(e^s)$.
+The higher-degree terms cost $O(1)$ in $\Psi_Y$ and
+$O(1/\log Y)$ in its first derivative. Indeed,
+$p^{-1+s/\log Y}\le p^{-3/4}$, and a derivative inserts a
+factor $\log p/\log Y$. The same bound with the second derivative
+insertion gives a bounded error there.
+
+Choose $s>0$ with $(e^s-1)/s=u+u^{2/3}$. Then
+$s=\log u+\log\log u+o(1)$ and $\Psi_Y(s)=(1+o(1))u$,
+using the contribution near $t=1$ in the first integral.
+Under the probability measure with density
+$e^{sT_Y-\Psi_Y(s)}$, the mean is $u+u^{2/3}+o(1)$
+and the variance is $O(u)$. Chebyshev's inequality puts
+$T_Y$ in $[u+1,u+2u^{2/3}]$ with probability $1-o(1)$
+under this measure. Returning to the original law gives
+
+$$
+\begin{aligned}
+\log\mathbb E[(T_Y-u)_+]&\ge
+-u(\log u+\log\log u-1)+o(u),\\
+\log\Pr(T_Y\ge u-2)&\le
+-u(\log u+\log\log u-1)+o(u),
+\end{aligned}
+$$
+
+where the second line is Chernoff's bound at the same $s$.
+Since $K_Y\asymp N_Y\asymp\log Y$, the ratio of the first error
+in (11) to its positive term is $O(e^{o(u)}/\log Y)=o(1)$.
+For $a<2$, the lower bound gives some multiplier with
+
+$$
+M_d(H)-F_d^*(H)\ge J^{2-a-o(1)},
+\qquad
+\log d\sim H^{\,(\log\log J)/(a\log J)}.
+$$
+
+For $a=2$ one has
+$u(\log u+\log\log u-1)=2\log J+(\log2-1+o(1))u$.
+After multiplication by $K_Y\log Y\asymp (J/u)^2$,
+the discrepancy is at least $\exp((1-\log2-\epsilon)u)$
+for every fixed $0<\epsilon<1-\log2$ and all sufficiently
+large $H$. This includes the scale
+$\log d\sim H^{\,(\log\log\log H)/(2\log\log H)}$.
 
 ## Numerical size of the hybrid discrepancy
 
