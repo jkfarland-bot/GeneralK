@@ -284,7 +284,8 @@ when both the common parameter and the shift are averaged over
 intervals of length comparable to a prime cutoff $X$.
 Fix $\kappa,\xi>0$ and suppose $K/X\to\kappa$, $H/X\to\xi$.
 Let $M(X;K,H)$ be the sum over even $k\in[K,2K]$ and integers
-$h,n$, of the product of the von Mangoldt weights at
+$h,n$, including all shifts in the tent, of the product of the
+von Mangoldt weights at
 
 $$
 n,\qquad n+ak+u,\qquad n+h,\qquad n+h+bk+v.

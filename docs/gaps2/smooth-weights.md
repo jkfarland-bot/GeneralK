@@ -201,6 +201,13 @@ differ by $O(\varepsilon)$. Positivity of $\rho$ squeezes the normalized
 integer-length correction between bounds differing by $O(\varepsilon)$,
 and then $\varepsilon\downarrow0$.
 
+The [weighted sieve check](check_weighted.py) evaluates the normalized
+continuous intersection length times the tent. For
+$(H,k_1,k_2)=(50{,}000,35{,}002,35{,}000)$ the sieve and expansion
+give $-1.441514561$ and $-1.403234965$. At
+$(200{,}000,140{,}002,140{,}000)$ the values are $-1.408827764$
+and $-1.429381267$.
+
 ## General weights in the averaged distant-gap model
 
 Fix $A>1$, $M\ge1$ and $V<\infty$. Let $W$ be continuous,

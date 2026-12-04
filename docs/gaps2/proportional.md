@@ -291,6 +291,12 @@ The existing sieve in [g2.cpp](g2.cpp) computes the sum using the full local tab
 
 For a superlinear-window check, take $H=300{,}000$, $k_2=3{,}783{,}460\approx H\log H$, and $k_1=k_2+2$. The sieve gives $-24.336914$ and the expansion gives $-24.325965$, with a residual of $-0.010949$. These predictions can be evaluated with [check_proportional.py](check_proportional.py).
 
+At $H=10^6$ the same driver checks five gap geometries. In the
+straddling case $(k_1,k_2)=(999{,}998,1{,}000{,}004)$ it gives
+$-47.534174579$ against $-47.524781187$. For the growing
+difference at $(400{,}000,1{,}200{,}000)$ the residual is
+$-0.002438061$.
+
 ## Fixed-gap coefficients for slowly growing unequal gaps
 
 For distinct positive even $k_i\le H/2$, put $K_*=\max(k_1,k_2)$.
