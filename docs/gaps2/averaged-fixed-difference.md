@@ -773,6 +773,42 @@ Since $(\log 2)/10<1/10$ and
 $\sum_{0<|h|<H}f(h)\ll HJ(\log J)^C$, division by $K$
 gives the stated sampling error.
 
+## Sharper sampling at polynomial differences
+
+For every fixed $A>1$ and $M\ge1$, Henriot's divisor bound gives
+
+$$
+\sum_{\substack{|h|\le MH\\h\ne0,d}}\tau(|h|)\tau(|h-d|)
+\ll_{A,M} H(\log(2H))^2(\log\log(3H))^C
+\qquad (0<|d|\le H^A).
+$$
+
+Translate $h$ by an integer of size $(M+2)H$ so that all arguments
+of the summation parameter are comparable to $H$. The two translated
+linear forms are primitive and have distinct roots. Their product
+has coefficient norm $O_{A,M}(H^{A+1})$, so the size condition
+in Henriot's theorem holds for a fixed exponent below $1/(A+1)$.
+Split at the two zeros and into a bounded number of intervals of
+length at most their starting points. Intervals shorter than $H^{1/2}$
+cost $H^{1/2+o(1)}$ by the individual divisor bound.
+The remaining intervals satisfy the short-interval condition.
+
+For primes away from $d$, the generic Euler factor in the divisor
+bound is $(1-2/p)(1+2/p)^2=1+2/p+O(p^{-2})$.
+The discriminant factor is bounded by
+$\prod_{p\mid d}(1+O(1/p))\ll_{A}(\log\log(3H))^C$.
+This proves the displayed estimate.
+[Henriot, Theorem 5 and Corollary 2](https://arxiv.org/pdf/1102.1643#page=7)
+
+The two variable arguments in the gap sample still cost
+$O(J_K^2(\log J_K)^C)$ in their first moment at each
+$2h\ne d$. At the single midpoint the $O(J_K^3)$ cost is
+multiplied by at most $H^{o(1)}$ from the fixed arguments.
+Thus the sampled-to-complete error is
+$O_{A,M}(HJ_K^4(\log J_K)^C/K)$ when $K\ge2(MH+|d|)$.
+The bound applies directly to bounded shift weights supported
+in $[-MH,MH]$, including the averaged rectangular indicator.
+
 ## Direct comparison with the shared-gap model at primorial multiples
 
 For any fixed $0\le s\le3$, there are nonzero even differences
