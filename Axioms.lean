@@ -22,3 +22,7 @@ open HypT
 #print axioms MS.modelSum_one
 #print axioms MS.modelSum_two
 #print axioms MS.modelSum_two_leading
+#print axioms MS.rho_merdy
+#print axioms MS.exact_reduction
+#print axioms MS.class_sum
+#print axioms MS.sum_Sset_filter

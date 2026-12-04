@@ -49,3 +49,19 @@ Submission to Palomar is at https://submit.palomar-registry.org/ with the full c
 - two poles, `f = g ⋆ (τ(n)/n)`: `Σ_q f(q) J₀(q/X) = −½E(0) log²X − (E(0)(2γ + log 2π − 1) + E′(0)) log X + o(log X)` (`MS.modelSum_two`; leading term `MS.modelSum_two_leading`).
 
 Hypotheses: `Σ|g(d)|(1 + log d)^j/d < ∞`. Both statements are part of the Palomar entry: `Challenge.lean` states them (as `MS.model_sum_one_pole`, `MS.model_sum_two_poles`) next to the pair-sum theorem, and `comparator.json` checks all three. Route: `J₀(t) = tψ(1/t) − 1` (`J0`), Dirichlet-convolution interchange (`Conv`), `V(Y) = Σ_m J₀(m/Y)/m = U(Y) − ζ(2)Y` reusing the GS asymptotic (`V`, `One`), `W(Y) = Σ_n V(Y/n)/n = −½log²Y + (1 − 2γ − log 2π) log Y + o(log Y)` via `Σ_{n<N} log n/n = ½log²N + O(1)` and a Cesàro step (`LogSum`, `W`), Tannery (`Two`). The large-moduli estimates that turn these model sums into T* itself (Merdy's sectors and transition range, which use the Weil bound) are not formalised.
+
+## Lean: Merdy's exact reduction for general k (B1)
+
+`Model/Lattice`, `Rho`, `Fact`, `Merdy`, `Reduction` prove, with no `sorry` and only the standard axioms, the exact (non-asymptotic) first step of Merdy's method for every `k ≠ 0`. Here `ρ_k(h) = 𝔖({0,k,h,h+k})/𝔖({0,k})²` is defined as the Euler product of its local ratios `(1 − ν_p({0,k,h,h+k})/p)/(1 − ν_p({0,k})/p)²`.
+
+- Lattice identity: the tent sum over a residue class `h ≡ R (mod m)` is `H/m + D(m/H, R/m)` (`MS.lattice_identity`).
+- Euler product split: `ρ_k(h) = G_k · ∏_p e_k(h, p)` for `h ≠ 0, ±k` (`MS.rho_eq_mul`). `G_k` is the constant product of `p(p−4)/(p−2)²` and `p(p−2)/(p−1)²`.
+- Merdy's factorisation (`MS.tprod_ek_merdy`, `MS.rho_merdy`): `∏_p e_k(h, p) = F₂₃(h) · Σ_{d ∣ (h,k)} u′(d) · Σ_{a ∣ h} u(a) · Σ_{b ∣ h−k} v(b) · Σ_{c ∣ h+k} v(c)`.
+  - `d` is odd and squarefree.
+  - `a`, `b`, `c` are squarefree and coprime to `6k`.
+  - `u = 2/(p−4)`, `v = 1/(p−4)`, `u′ = 1/(p−2)`.
+  - `F₂₃` is the local factor at 2, and at 3 when `3 ∤ k`.
+- Exact reduction (Merdy's Lemma 2.4, general `k`; `MS.exact_reduction`): `Σ_{0<|h|<H, h≠±k} (1−|h|/H) ρ_k(h)` equals `G_k Σ_{d,a,b,c,r mod 6} u′(d)u(a)v(b)v(c) F₂₃(r)` times a tent sum over one class of `h`.
+- Each class is a single residue class modulo `M = lcm(d,a,b,c,6)`, or it is empty (`MS.cond_iff`). Its tent sum is `H/M + D(M/H, h₀/M)` minus the excluded points `0, ±k` (`MS.class_sum`, `MS.sum_Sset_filter`).
+
+The method is K. L. Merdy's (Zenodo 24741964). These theorems are not part of the Palomar entry.
