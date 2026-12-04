@@ -429,3 +429,8 @@ weight give the following ratios.
 | 8,000 | 0.997358 | 0.998219 |
 | 16,000 | 1.003530 | 1.002290 |
 | 32,000 | 0.994408 | 0.995641 |
+
+For the vanishing-logarithm example $(a,b,u,v)=(3,6,2,10)$,
+with $X=64{,}000$, $K=X/50$ and $H=X/5$, the ratios are
+$1.000925$ and $1.000610$. This also checks the two fixed
+translate factors at $3$ in the prime-counting formula.

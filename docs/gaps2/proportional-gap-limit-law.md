@@ -245,6 +245,31 @@ For the intervals $[1/2,3/4]$ and $[1/8,3/8]$, the constant
 term in this mean is approximately $-2.447836332$, from
 integrating the four tent contributions over the two intervals.
 
+The mixed moments involving the arithmetic log sums also have
+convergent Euler formulas. For $s,t\in\{+,-\}$ put
+$m_p=\mathbb E(L_{p,s}L_{p,t})$, $M=\prod_{p>2}m_p$, and
+$a_p=(m_p-1)/m_p$. Then
+
+$$
+\begin{aligned}
+\mathbb E[Z_sL_t]
+&=M\sum_{p>2}a_p\log p,\\
+\mathbb E[L_sL_t]
+&=M\left[\left(\sum_{p>2}a_p\log p\right)^2
+       +\sum_{p>2}(a_p-a_p^2)(\log p)^2\right].
+\end{aligned}
+$$
+
+In the second identity a prime appearing in both log sums
+contributes $\mathbb E[(L_{p,s}-1)(L_{p,t}-1)]=m_p-1$.
+Distinct primes give the product of the two marked local
+expectations. The local deviations have absolute first
+moment $O(p^{-2})$, which justifies exchanging the sums and
+expectations. Integrating the resulting moments against the
+positions gives, for the example above, variance $0.140677643$
+for the limiting constant and covariance $0.132993532$
+between it and the logarithmic coefficient.
+
 ## Compactly supported weights
 
 Let $W$ be continuous and compactly supported, with weak derivative
