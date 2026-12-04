@@ -1,8 +1,16 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["GS.fejerSum_asymptotic"],
+  "theorem_names": [
+    "GS.fejerSum_asymptotic",
+    "MS.model_sum_one_pole",
+    "MS.model_sum_two_poles"
+  ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
   "enable_nanoda": true
 }

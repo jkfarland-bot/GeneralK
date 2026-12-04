@@ -15,8 +15,14 @@ project:
     variance of primes in short intervals. The proof is elementary: an exact
     finite reduction to a one-variable sum, Euler products for the constants,
     a Riemann-sum evaluation of ∫₀¹ ψ(1/u) du via Stirling's formula, and
-    Tannery's theorem. The repository also contains exact local identities
-    from the GeneralK project (Hypothesis T*).
+    Tannery's theorem. The entry also proves K. L. Merdy's model sums for one
+    and two zeta poles: with J₀(t) = ∑_j (1 - t|j|)₊ - 1/t - 1 and
+    E(s) = ∑ g(d) d^{-1-s}, ∑_q f(q) J₀(q/X) = -E(0)(log X + γ + log 2π - 1)
+    - E'(0) + o(1) for f = g ⋆ (1/n), and = -½E(0) log² X
+    - (E(0)(2γ + log 2π - 1) + E'(0)) log X + o(log X) for f = g ⋆ (τ(n)/n).
+    The two-pole sum carries the leading -½ log² H term of the GeneralK
+    Theorem A (T*). The repository also contains exact local identities from
+    the GeneralK project.
   authors:
     - "Farland, Joseph S."
   license: "Apache-2.0"
@@ -40,6 +46,19 @@ sources:
       The k = 2 case of their asymptotic for R_k(h) (R_2(h) = -h log h + A h + o(h),
       A = 2 - γ - log 2π). We prove the Fejér-weighted form by a different,
       elementary route; the o(1) is not made quantitative.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Second-order asymptotics for the weighted singular series of translated twin prime pairs"
+    authors:
+      - "Merdy, K. L."
+    id: "doi:10.5281/zenodo.24741964"
+    type: "preprint"
+    location: "Zenodo record 24741964 (v24.4, 2 December 2026)"
+    relationship: "formalizes"
+    note: >-
+      Proposition 3.4 (model sums sum_q f(q) J₀(q/X) for weights with zeta(1+s)^j E(s)):
+      we prove j = 1 to o(1) and j = 2 to o(log X), under the hypothesis
+      sum |g(d)| (1 + log d)^j / d < ∞.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "On Hardy and Littlewood's contribution to the Goldbach conjecture"
@@ -67,8 +86,11 @@ status:
   scope: >-
     Fully formalized: the limit statement GS.fejerSum_asymptotic for the
     Fejér-weighted sum over 0 < |h| < H, H → ∞ through the natural numbers.
-    Not formalized: an explicit error term, the unweighted sum, and the
-    k ≥ 3 cases of Montgomery–Soundararajan. The HypT library contains only
+    Also fully formalized: MS.model_sum_one_pole and MS.model_sum_two_poles
+    (Merdy's Prop. 3.4, j = 1 and j = 2). Not formalized: an explicit error
+    term, the unweighted sum, the k ≥ 3 cases of Montgomery–Soundararajan,
+    the constant term of the j = 2 model sum, and the large-moduli estimates
+    (Weil bound) that connect the model sums to the GeneralK Theorem A. The HypT library contains only
     exact local identities from the GeneralK note, not its asymptotic theorems.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -95,6 +117,9 @@ fidelity:
   divergences: >-
     The sources give an explicit error term (O(H^{1/2+ε}) in R_2); this
     formalization proves the same main term with an unquantified o(1) error.
+    For Merdy's Prop. 3.4 we write the weight as f = g ⋆ (1/n) or g ⋆ (τ(n)/n)
+    with an explicit summability hypothesis on g instead of analytic
+    conditions on E(s), and for j = 2 we prove the log² and log terms only.
 
 review:
   status: "self-assessed"
@@ -114,6 +139,16 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Proof in GS.Main as GS.fejerSum_add_log_tendsto; Solution.lean restates it."
+    - source: "Merdy, Zenodo 24741964, Prop. 3.4 (j = 1)"
+      lean: "MS.model_sum_one_pole"
+      module: "Challenge"
+      status: "proved"
+      note: "Proof in Model.One as MS.modelSum_one."
+    - source: "Merdy, Zenodo 24741964, Prop. 3.4 (j = 2), main and log terms"
+      lean: "MS.model_sum_two_poles"
+      module: "Challenge"
+      status: "proved"
+      note: "Proof in Model.Two as MS.modelSum_two; the constant term is not stated."
 
 acknowledgements: >-
   Mathlib (Euler products, Stirling's formula, harmonic numbers, Tannery's

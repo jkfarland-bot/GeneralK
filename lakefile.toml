@@ -1,5 +1,5 @@
 name = "hypt"
-defaultTargets = ["HypT", "GS", "Challenge", "Solution"]
+defaultTargets = ["HypT", "GS", "Challenge", "Solution", "Model"]
 
 [[require]]
 name = "mathlib"
@@ -19,3 +19,6 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+[[lean_lib]]
+name = "Model"
