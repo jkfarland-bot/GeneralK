@@ -68,12 +68,21 @@ Hypotheses: `Σ|g(d)|(1 + log d)^j/d < ∞`. Both statements are part of the Pal
 
 The method is K. L. Merdy's (Zenodo 24741964). These theorems are not part of the Palomar entry.
 
-## Lean: the unequal-gap CRT phase
+## Lean: the unequal-gap phase and lattice integral
 
 `Model/UnequalGapPhase.lean` proves the phase decomposition in Section 7 of the manuscript.
 `MS.crtPhase_exact` gives the integer factorization, `MS.crtPhase_mod_one` gives the real phase
 identity with an explicit integer summand, and `MS.crtPhase_exists` supplies the inverse for positive
 coprime moduli. These declarations are included in `Axioms.lean`.
+
+`MS.Dlat_unitAverage_integral` in `Model/LatticeIntegral.lean` gives the integral of the
+reduced-residue average against `dt/t` as `-Λ(n)/φ(n)` for every `n > 1`.
+It combines the absolutely integrable dilation difference in `Model/DlatDilation.lean`
+with the existing reduced-residue Möbius formula.
+
+`MS.Dlat_logAbsSine` in `Model/LogSineCutoff.lean` gives the individual integral
+`-log |2 sin (π s)|` for every nonintegral phase `s`. The finite-cutoff identity reduces
+the case `0 < s < 1` to Stirling's limit and Euler's sine product.
 
 ## Lean: Merdy's small moduli and averaged model for general k (B3)
 

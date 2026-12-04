@@ -22,3 +22,5 @@ public import Model.Outer
 public import Model.OuterQ
 public import Model.Moment
 public import Model.UnequalGapPhase
+public import Model.LatticeIntegral
+public import Model.LogSineCutoff

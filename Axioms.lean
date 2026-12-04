@@ -57,3 +57,9 @@ open HypT
 #print axioms MS.crtPhase_exact
 #print axioms MS.crtPhase_mod_one
 #print axioms MS.crtPhase_exists
+#print axioms MS.integrableOn_Dlat_dilation_sub
+#print axioms MS.integral_Dlat_dilation_sub
+#print axioms MS.Dlat_units_integral
+#print axioms MS.Dlat_unitAverage_integral
+#print axioms MS.Dlat_logSine
+#print axioms MS.Dlat_logAbsSine
