@@ -206,7 +206,8 @@ continuous intersection length times the tent. For
 $(H,k_1,k_2)=(50{,}000,35{,}002,35{,}000)$ the sieve and expansion
 give $-1.441514561$ and $-1.403234965$. At
 $(200{,}000,140{,}002,140{,}000)$ the values are $-1.408827764$
-and $-1.429381267$.
+and $-1.429381267$. The differences, about $0.038$ and $0.021$, shrink as $H$ grows and are of the size of the
+$o(1)$ terms at these heights; the check confirms the main terms but does not test the error term.
 
 ## General weights in the averaged distant-gap model
 
