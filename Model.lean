@@ -18,3 +18,4 @@ public import Model.Weights
 public import Model.Masses
 public import Model.Equi
 public import Model.Small
+public import Model.Outer

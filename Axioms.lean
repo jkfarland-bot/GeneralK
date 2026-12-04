@@ -41,3 +41,7 @@ open HypT
 #print axioms MS.Dlat_abs_le_one
 #print axioms MS.small_block
 #print axioms MS.small_modulus
+#print axioms MS.psiP_dist
+#print axioms MS.Dlat_dist
+#print axioms MS.Dlat_units
+#print axioms MS.averaged_model
