@@ -1,8 +1,0 @@
-{
-  "challenge_module": "ModelChallenge",
-  "solution_module": "ModelSolution",
-  "theorem_names": ["MS.model_sum_one_pole", "MS.model_sum_two_poles"],
-  "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
-  "enable_nanoda": true
-}

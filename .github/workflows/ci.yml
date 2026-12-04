@@ -58,5 +58,3 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Run the toolchain's lake comparator
         run: ./scripts/verify-comparator.sh
-      - name: Run lake comparator on the model-sum statements
-        run: ./scripts/verify-comparator.sh comparator-model.json

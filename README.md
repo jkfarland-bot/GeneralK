@@ -33,7 +33,7 @@ $$\sum_{0<|h|<H}\Bigl(1-\frac{|h|}{H}\Bigr)\bigl(\mathfrak S(h)-1\bigr) = -\log 
 
 where $\mathfrak S(h)$ is the Hardy–Littlewood singular series of $\{0,h\}$. This is the $k=2$ case of Montgomery–Soundararajan (2004) and matches Goldston (1992) at the main-term level.
 
-- `Challenge.lean`: the statement and its three definitions (twin prime constant, pair singular series, Fejér sum), Mathlib only.
+- `Challenge.lean`: the statement and its three definitions (twin prime constant, pair singular series, Fejér sum), plus the two model-sum statements below and `J₀`, Mathlib only.
 - `Solution.lean`: the same statement, proved by `GS.fejerSum_add_log_tendsto`.
 - `comparator.json`, `formalization.yaml`, `scripts/`: Palomar packaging, adapted from the PalomarTemplate; `scripts/verify-comparator.sh` runs `lake comparator` (needs `bubblewrap`, so CI runs it).
 
@@ -48,4 +48,4 @@ Submission to Palomar is at https://submit.palomar-registry.org/ with the full c
 - one pole, `f = g ⋆ (1/n)`: `Σ_q f(q) J₀(q/X) = −E(0)(log X + γ + log 2π − 1) − E′(0) + o(1)` (`MS.modelSum_one`, Merdy's Prop. 3.4 with `j = 1`);
 - two poles, `f = g ⋆ (τ(n)/n)`: `Σ_q f(q) J₀(q/X) = −½E(0) log²X − (E(0)(2γ + log 2π − 1) + E′(0)) log X + o(log X)` (`MS.modelSum_two`; leading term `MS.modelSum_two_leading`).
 
-Hypotheses: `Σ|g(d)|(1 + log d)^j/d < ∞`. `ModelChallenge.lean`, `ModelSolution.lean` and `comparator-model.json` package the two statements for `lake comparator` (CI runs it). Route: `J₀(t) = tψ(1/t) − 1` (`J0`), Dirichlet-convolution interchange (`Conv`), `V(Y) = Σ_m J₀(m/Y)/m = U(Y) − ζ(2)Y` reusing the GS asymptotic (`V`, `One`), `W(Y) = Σ_n V(Y/n)/n = −½log²Y + (1 − 2γ − log 2π) log Y + o(log Y)` via `Σ_{n<N} log n/n = ½log²N + O(1)` and a Cesàro step (`LogSum`, `W`), Tannery (`Two`). The large-moduli estimates that turn these model sums into T* itself (Merdy's sectors and transition range, which use the Weil bound) are not formalised.
+Hypotheses: `Σ|g(d)|(1 + log d)^j/d < ∞`. Both statements are part of the Palomar entry: `Challenge.lean` states them (as `MS.model_sum_one_pole`, `MS.model_sum_two_poles`) next to the pair-sum theorem, and `comparator.json` checks all three. Route: `J₀(t) = tψ(1/t) − 1` (`J0`), Dirichlet-convolution interchange (`Conv`), `V(Y) = Σ_m J₀(m/Y)/m = U(Y) − ζ(2)Y` reusing the GS asymptotic (`V`, `One`), `W(Y) = Σ_n V(Y/n)/n = −½log²Y + (1 − 2γ − log 2π) log Y + o(log Y)` via `Σ_{n<N} log n/n = ½log²N + O(1)` and a Cesàro step (`LogSum`, `W`), Tannery (`Two`). The large-moduli estimates that turn these model sums into T* itself (Merdy's sectors and transition range, which use the Weil bound) are not formalised.
