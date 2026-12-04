@@ -23,7 +23,7 @@ The proof adapts Merdy's method (Zenodo 24741964, k = 2) to general k. The writt
 - `HypT/Lattice.lean` proves the degenerate-family identity D(q/H, k/(2q)) - w(k/2) = -H/q for q >= H + k (the 3 | k case).
 - `HypT/Beta.lean` holds the local identities behind the closed form of β_k: the second log-derivative coefficients, the sector weight 3/(p-3), and the vanishing of the averaged degenerate family.
 
-The analytic estimates (model-sum asymptotics, the Weil bound, the Dartyge-Martin Lemma 8) are not formalized.
+The Lean implementation of the scalar model sums and progression bounds is documented below.
 
 Build: `lake exe cache get && lake build`, then `lake env lean Axioms.lean`.
 
@@ -67,6 +67,73 @@ Hypotheses: `Σ|g(d)|(1 + log d)^j/d < ∞`. Both statements are part of the Pal
 - Each class is a single residue class modulo `M = lcm(d,a,b,c,6)`, or it is empty (`MS.cond_iff`). Its tent sum is `H/M + D(M/H, h₀/M)` minus the excluded points `0, ±k` (`MS.class_sum`, `MS.sum_Sset_filter`).
 
 The method is K. L. Merdy's (Zenodo 24741964). These theorems are not part of the Palomar entry.
+
+## Lean: the unequal-gap phase and lattice integral
+
+`Model/UnequalGapPhase.lean` proves the phase decomposition in Section 7 of the manuscript.
+`MS.crtPhase_exact` gives the integer factorization, `MS.crtPhase_mod_one` gives the real phase
+identity with an explicit integer summand, and `MS.crtPhase_exists` supplies the inverse for positive
+coprime moduli. These declarations are included in `Axioms.lean`.
+
+`MS.Dlat_unitAverage_integral` in `Model/LatticeIntegral.lean` gives the integral of the
+reduced-residue average against `dt/t` as `-Λ(n)/φ(n)` for every `n > 1`.
+It combines the absolutely integrable dilation difference in `Model/DlatDilation.lean`
+with the existing reduced-residue Möbius formula.
+
+`MS.Dlat_logAbsSine` in `Model/LogSineCutoff.lean` gives the individual integral
+`-log |2 sin (π s)|` for every nonintegral phase `s`. The finite-cutoff identity reduces
+the case `0 < s < 1` to Stirling's limit and Euler's sine product.
+
+For a collision at position `θ` relative to the window, `MS.movingDlat_eq` expresses
+`D(t, θ/t)` as a linear combination of rescaled zero-phase discrepancies.
+`MS.Dlat_moving_unitAverage_integral` integrates the translated reduced-residue average
+against `dt/t`, giving `-max(0, 1 - |θ|) Λ(n)/φ(n)`.
+
+The four one-variable sectors are disjoint and have an explicit residual denominator
+(`Model/UnequalGapSectors.lean`). `Model/UnequalGapEqui.lean` proves a one-pole
+progression estimate on every interval `(A,B]` with error at most
+`4 (A+1)^(−δ) Σ |e(d)| d^δ` per unit class. `Model/UnitPhaseAverage.lean`
+proves that the inverse phase is uniformly distributed over the units of its
+reduced denominator. `MS.inverseResidueDlatAverage_integral` combines that
+finite average with the moving integral.
+
+`Model/MovingModel.lean` proves the absolutely convergent moving one-pole model
+and its asymptotic at each fixed collision position. The logarithmic coefficient
+is multiplied by the tent weight, and `MS.movingModel_one_tendsto_outside` gives
+the finite limit at or beyond the window edge.
+
+The quantitative moving model estimate `MS.movingModel_one_error_bound` is uniform
+in the collision position. `Model/WConstant.lean` derives the finite term of the
+two-pole model through the square-root estimate for the one-pole remainder and
+an improper Riemann-sum limit. `Model/FiniteCorrelation.lean` proves the finite
+Goldbach autocorrelation and window identities.
+
+`Model/AveragedGapLocal.lean` checks the complete local means for independent
+gaps and a shared gap. `Model/FixedDifferenceLocal.lean` checks the local means
+for gaps with a prescribed difference. `Model/UnequalGapEuler.lean` splits
+the infinite product into a generic baseline and a finite correction and
+proves the mean-one identity for each finite truncation. The exact weighted
+residue expansion is in `Model/UnequalGapReduction.lean`, with its CRT classes
+and shifted tent sums in `Model/UnequalGapSelectedLattice.lean`.
+`Model/UnequalGapWindow.lean` gives the exact lattice formula for
+the full Euler correlation on each exceptional residue class.
+`Model/FiniteResidueMean.lean` bounds residue sampling errors, and
+`Model/TentWidth.lean` gives the exact identity for rectangular-width averages.
+
+## Growing gaps, test weights, and Goldbach averages
+
+- [Moving unequal gaps](docs/gaps2/proportional.md) gives the uniform expansion for distinct positive even gaps up to $H\exp(J^{1/4}/(\log J)^B)$ with $J=\log(2H)$ and fixed $B>5/4$. It includes a reproducible sieve check.
+- [Moving single gaps](docs/phase3/logarithmic-range.md) gives the corresponding expansion at a common gap with fixed $B>3/4$.
+- [Averages over distant gaps](docs/gaps2/averaged-far-gaps.md) gives the averaged asymptotic for independently sampled gaps and the quadratic logarithmic polynomial for a shared gap.
+- [Distant gaps in a fixed ratio](docs/gaps2/averaged-scaled-gaps.md) gives the one-pole expansion for gaps $ak,bk$ sampled through a common even $k$.
+- [Distant gaps with a common affine parameter](docs/gaps2/averaged-affine-gaps.md) extends the one-pole expansion to $ak+u,bk+v$, including vanishing logarithmic coefficients.
+- [A limit law at proportional gaps](docs/gaps2/proportional-gap-limit-law.md) gives the distribution and moments of the logarithmic coefficient for two independently sampled proportional gaps.
+- [Distant gaps with a prescribed difference](docs/gaps2/averaged-fixed-difference.md) gives a power-saving expansion in every fixed polynomial range and a stretched-exponential error bound for the complete model up to $|d|\le H^{(\log\log(2H))/20}$.
+- [Primorial differences](docs/gaps2/primorial-difference-obstruction.md) give a limit on uniformity through a hybrid Euler product and the Dickman distribution.
+- [Rectangular-window averages](docs/gaps2/rectangular-average.md) gives shrinking-width formulas and the endpoint profile, including power-shrinking widths for distant gaps with a prescribed difference.
+- [Larger fixed patterns](docs/gaps2/higher-patterns.md) evaluates the extracted coefficients and identifies several unconditional cases beyond prime pairs.
+- [General test weights](docs/gaps2/smooth-weights.md) extends the moving-gap and prescribed-difference formulas to translated tents and compactly supported weights whose weak derivative has bounded variation.
+- [Goldbach representation counts](docs/gaps2/prime-correlation.md) gives the finite correlation identities, a first-order averaged prime-counting theorem, and diagonal terms at secondary scale.
 
 ## Lean: Merdy's small moduli and averaged model for general k (B3)
 

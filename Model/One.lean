@@ -60,36 +60,50 @@ lemma f_conv (g f : ℕ → ℝ) (hf : ∀ q, f q = ∑ d ∈ q.divisors, g d / 
   have : (q:ℝ) ≠ 0 := by exact_mod_cast hq
   field_simp
 
+private lemma summable_onePole_product (g : ℕ → ℝ)
+    (hg : Summable fun d : ℕ => |g d| * (1 + Real.log d) / d) {X : ℝ} (hX : 0 < X) :
+    Summable (fun p : ℕ × ℕ => g p.1 / p.1 * (1 / (p.2 : ℝ)) * J0 ((p.1 * p.2 : ℕ) / X)) := by
+  have hb : Summable (fun p : ℕ × ℕ =>
+      (2 * X) * ((|g p.1| * (1 + Real.log p.1) / p.1) * (1 / (p.2 : ℝ) ^ 2))) :=
+    ((hg.mul_of_nonneg (Real.summable_one_div_nat_pow.2 one_lt_two)
+      (fun d => by positivity) (fun e => by positivity))).mul_left _
+  refine Summable.of_norm_bounded hb (fun ⟨d, e⟩ => ?_)
+  rw [Real.norm_eq_abs]
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · simp
+  rcases Nat.eq_zero_or_pos e with rfl | he
+  · simp
+  have hd' : (0:ℝ) < d := by exact_mod_cast hd
+  have he' : (0:ℝ) < e := by exact_mod_cast he
+  have hJ := abs_J0_le_div (t := ((d * e : ℕ) : ℝ) / X) (by positivity)
+  rw [div_div_eq_mul_div] at hJ
+  simp only
+  rw [abs_mul, abs_mul, abs_div, abs_of_pos hd', abs_of_pos (by positivity : (0:ℝ) < 1 / e)]
+  calc |g d| / d * (1 / e) * |J0 (((d * e : ℕ) : ℝ) / X)|
+      ≤ |g d| / d * (1 / e) * (2 * X / ((d * e : ℕ) : ℝ)) := by gcongr
+    _ = (2 * X) * ((|g d| / (d:ℝ) ^ 2) * (1 / (e:ℝ) ^ 2)) := by push_cast; field_simp
+    _ ≤ (2 * X) * ((|g d| * (1 + Real.log d) / d) * (1 / (e:ℝ) ^ 2)) := by
+        have := le_a_sq g d
+        have h2 : (0:ℝ) ≤ 1 / (e:ℝ) ^ 2 := by positivity
+        have h3 := mul_le_mul_of_nonneg_right this h2
+        nlinarith
+
+/-- The one-pole model sum converges absolutely at every positive scale. -/
+theorem summable_modelSum_one (g : ℕ → ℝ)
+    (hg : Summable fun d : ℕ => |g d| * (1 + Real.log d) / d)
+    (f : ℕ → ℝ) (hf : ∀ q, f q = ∑ d ∈ q.divisors, g d / q) {X : ℝ} (hX : 0 < X) :
+    Summable fun q : ℕ => f q * J0 (q / X) := by
+  simp_rw [f_conv g f hf]
+  exact summable_conv
+    (fun d => g d / d) (fun e => 1 / (e : ℝ)) (fun q => J0 (q / X)) (by simp) (by simp)
+    (summable_onePole_product g hg hX)
+
 /-- The `j = 1` model sum equals `∑_d g(d)/d · V(X/d)`. -/
 lemma modelSum_eq_V (g : ℕ → ℝ) (hg : Summable fun d : ℕ => |g d| * (1 + Real.log d) / d)
     (f : ℕ → ℝ) (hf : ∀ q, f q = ∑ d ∈ q.divisors, g d / q) {X : ℝ} (hX : 0 < X) :
     ∑' q : ℕ, f q * J0 (q / X) = ∑' d : ℕ, g d / d * V (X / d) := by
   simp_rw [f_conv g f hf]
-  have hs : Summable (fun p : ℕ × ℕ => g p.1 / p.1 * (1 / (p.2 : ℝ)) * J0 ((p.1 * p.2 : ℕ) / X)) := by
-    have hb : Summable (fun p : ℕ × ℕ =>
-        (2 * X) * ((|g p.1| * (1 + Real.log p.1) / p.1) * (1 / (p.2 : ℝ) ^ 2))) :=
-      ((hg.mul_of_nonneg (Real.summable_one_div_nat_pow.2 one_lt_two)
-        (fun d => by positivity) (fun e => by positivity))).mul_left _
-    refine Summable.of_norm_bounded hb (fun ⟨d, e⟩ => ?_)
-    rw [Real.norm_eq_abs]
-    rcases Nat.eq_zero_or_pos d with rfl | hd
-    · simp
-    rcases Nat.eq_zero_or_pos e with rfl | he
-    · simp
-    have hd' : (0:ℝ) < d := by exact_mod_cast hd
-    have he' : (0:ℝ) < e := by exact_mod_cast he
-    have hJ := abs_J0_le_div (t := ((d * e : ℕ) : ℝ) / X) (by positivity)
-    rw [div_div_eq_mul_div] at hJ
-    simp only
-    rw [abs_mul, abs_mul, abs_div, abs_of_pos hd', abs_of_pos (by positivity : (0:ℝ) < 1 / e)]
-    calc |g d| / d * (1 / e) * |J0 (((d * e : ℕ) : ℝ) / X)|
-        ≤ |g d| / d * (1 / e) * (2 * X / ((d * e : ℕ) : ℝ)) := by gcongr
-      _ = (2 * X) * ((|g d| / (d:ℝ) ^ 2) * (1 / (e:ℝ) ^ 2)) := by push_cast; field_simp
-      _ ≤ (2 * X) * ((|g d| * (1 + Real.log d) / d) * (1 / (e:ℝ) ^ 2)) := by
-          have := le_a_sq g d
-          have h2 : (0:ℝ) ≤ 1 / (e:ℝ) ^ 2 := by positivity
-          have h3 := mul_le_mul_of_nonneg_right this h2
-          nlinarith
+  have hs := summable_onePole_product g hg hX
   have := tsum_conv (fun d => g d / d) (fun e => 1 / (e : ℝ)) (fun q => J0 (q / X)) (by simp) (by simp) hs
   rw [this]
   refine tsum_congr (fun d => ?_)
