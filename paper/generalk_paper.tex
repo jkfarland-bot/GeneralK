@@ -144,12 +144,12 @@ take $H$ a multiple of $L$: between consecutive multiples the weighted sum is af
 interpolation remark). Below, arguments such as $J_0(q/H)$ refer to the lattice length.
 
 \subsection{Model, sectors, transition range}
-Merdy splits the moduli into small moduli $q\le H^{1/4}$ (Proposition~4.2), the averaged model (unit averages of $D$,
+Merdy's small-modulus estimate uses the companion modulus $m=bc\le H^{1/4}$ (Proposition~4.2). The other parts are
+the averaged model (unit averages of $D$,
 Proposition~4.3 and the master identity), outer moduli (Proposition~5.1), two asymmetric sectors handled by reciprocity
 (Proposition~5.2), and a transition range of boxes in which three or four variables are comparable (Proposition~5.3,
-Appendix~A). The model sum (his Proposition~3.4) evaluates $\sum_q f(q)J_0(q/X)$ for a weight $f$ with
-$\sum_qf(q)q^{-s}=\zeta(1+s)^jE_f(s)$:
-for $j=1$,
+Appendix~A). His Proposition~3.4 treats the two-pole model sum $\sum_q f(q)J_0(q/X)$ for the weights $u,z$.
+The one-pole analogue used here, for $\sum_q f(q)q^{-s}=\zeta(1+s)E_f(s)$, is
 \begin{equation}\label{eq:model1}
 \sum_qf(q)J_0(q/X)=-E_f(0)\Bigl[\log X+\gamma+\log2\pi-1+\frac{E_f'}{E_f}(0)\Bigr]+O(X^{-\delta}).
 \end{equation}
@@ -973,6 +973,11 @@ asymptotics, the complete local means for the gap averages, and the finite-diffe
 widths are also formalised. The repository includes the complete shifted-tent decomposition and
 the local residue count for the averaged Goldbach representation correlation. The transition estimates used in the global asymptotics are proved here
 and in the accompanying notes.
+
+\paragraph{Code and proof notes.} The Lean sources, proof notes, and numerical scripts are available in the
+\href{https://github.com/jkfarland-bot/GeneralK/releases/tag/v1.6}{GeneralK v1.6 release}.
+The \href{https://doi.org/10.5281/zenodo.24777454}{software DOI \nolinkurl{10.5281/zenodo.24777454}}
+identifies the archive across versions.
 
 \section{Goldbach pairs}\label{sec:goldbach}
 Correlating representations of the even integers $N_1,N_2$ at shift $h$ leads to the forms
