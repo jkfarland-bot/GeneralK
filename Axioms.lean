@@ -38,3 +38,6 @@ open HypT
 #print axioms MS.tau_class_bound
 #print axioms MS.class_conv_bound
 #print axioms MS.prop41
+#print axioms MS.Dlat_abs_le_one
+#print axioms MS.small_block
+#print axioms MS.small_modulus
