@@ -13,7 +13,7 @@
 \newcommand{\e}{\mathrm e}
 \newcommand{\sk}{\Sg(k)}
 \title{Second-order asymptotics for sums of singular series over translates of a prime pair:\\
-every even gap, uniformity in the gap, the range $k\asymp H$, and two different gaps}
+every even gap, moving windows, and two different gaps}
 \author{Joseph S. Farland\\ \small ORCID: \href{https://orcid.org/0009-0007-6809-804X}{0009-0007-6809-804X}}
 \date{December 2026}
 \begin{document}
@@ -26,13 +26,12 @@ $\Sg(2)F_2(H)=-\frac12\log^2H-(2\gamma+\log4\pi-1)\log H+\beta_2+o(1)$. We exten
 (i)~For every even $k$ the $\log H$ coefficient is $2\gamma+\log4\pi-1+A^*(k)$, $A^*(k)=\sum_{p\mid k,\,p>2}\log p/(p-1)$,
 and when $3\mid k$ the degenerate translates $h=\pm k$ contribute an exact extra term $T_k\log H$, $T_k=2\Sg(\{0,k,2k\})/\Sg(k)$;
 the constant $\beta_k$ is given in closed form. (ii)~The error term is explicit in $k$, uniformly for $k\le H^{1/5-\varepsilon}$.
-(iii)~For $k\le\Theta H$ the law persists with the same coefficient $b_k$, the degenerate term becoming $(1-k/H)_+T_k\log H$, and an explicit constant depending on $k/H$;
-this covers correlations of Goldbach representations of $N$ at shifts $|h|<H$ with $N\asymp H$.
+(iii)~For $k\le H\exp((\log(2H))^\alpha)$ with fixed $0<\alpha<1/4$, the law persists with the same coefficient $b_k$, the degenerate term becoming $(1-k/H)_+T_k\log H$, and an explicit constant depending on $k/H$;
+this covers the singular-series model for correlations of Goldbach representations of $N$ at shifts $|h|<H$ with $N\asymp H$.
 (iv)~For two different gaps $k_1\ne k_2$ the $\log^2H$ term disappears and the sum is $-\alpha\log H+\beta+o(1)$ with both
-constants in closed form; the constant rests on the identity $\int_0^\infty D(T,s)\,dT/T=-\log|2\sin\pi s|$ for Merdy's
-lattice discrepancy. High-precision computations confirm every main term, and the exact algebraic identities of the
-single-gap argument are formalised in Lean~4. The unequal-gap proof includes the four sectors and the transition estimate. The single-gap extensions include proof sketches. We also explain why the available bounds for Kloosterman fractions stop
-at $k\le H^{1+\delta}$ for a small $\delta$.
+constants in closed form. The expansion is uniform for different gaps up to $H\exp((\log(2H))^\alpha)$ for fixed $\alpha<1/4$, with a tent factor on each collision. The lattice constant uses the identity $\int_0^\infty D(T,s)\,dT/T=-\log|2\sin\pi s|$ for Merdy's
+lattice discrepancy. Numerical calculations test the displayed terms, and the exact algebraic identities of the
+single-gap argument are formalised in Lean~4. The unequal-gap proof includes the four sectors and the transition estimate. We also obtain gap-averaged expansions when the gaps grow beyond the pointwise range.
 \end{abstract}
 
 \tableofcontents
@@ -82,8 +81,8 @@ Let $\varepsilon>0$. There are $C,\eta>0$ such that for even $k\le H^{1/5-\varep
 \end{theorem}
 For $k\le H^{1/5-\varepsilon}$ the first term dominates; the other two record how the gap enters.
 
-\begin{theorem}[the range $k\asymp H$]\label{thm:theta}
-Fix $\Theta>0$ and put $\theta=k/H$. Uniformly for even $k\le\Theta H$,
+\begin{theorem}[moving single gaps]\label{thm:theta}
+Fix $0<\alpha<1/4$ and put $\theta=k/H$. Uniformly for positive even $k\le H\exp((\log(2H))^\alpha)$,
 \[
 \Sg(k)F_k(H)+(1-\theta)_+T_k\log H=-\tfrac12\log^2H-b_k\log H+\beta^h_k(\theta)+o(1),
 \]
@@ -91,8 +90,7 @@ with $\beta^h_k(\theta)$ explicit (Section~\ref{sec:theta}, equation~\eqref{eq:b
 \end{theorem}
 For $k=N$ the quantity $\rho_N(h)$ is exactly the normalised singular series for the correlation of Goldbach
 representations of $N$ at shift $h$ (Section~\ref{sec:goldbach}), so Theorem~\ref{thm:theta} describes these correlations
-for $N\le\Theta H$. In the range $N\ge H$ the sector term and the $T_N\log H$ term both vanish. Theorem~\ref{thm:gaps2}, by contrast, is for fixed
-$k_1,k_2$ as $H\to\infty$, i.e.\ the range $H\gg N_1,N_2$.
+through the moving range of Theorem~\ref{thm:theta}. In the range $N\ge H$ the sector term and the $T_N\log H$ term both vanish. For two different targets, Theorem~\ref{thm:gaps2} treats fixed gaps and Corollary~\ref{cor:subexp-gaps} allows gaps up to $H\exp((\log(2H))^\alpha)$ for any fixed $0<\alpha<1/4$.
 
 \begin{theorem}[two different gaps]\label{thm:gaps2}
 Let $k_1\ne k_2$ be fixed positive even integers, $d=k_1-k_2$, $E=\{0,d,k_1,-k_2\}$,
@@ -106,7 +104,7 @@ $\kappa_c=\prod_p(1-1/p)\,r_p(c)$, and $\beta_{k_1,k_2}$ given by~\eqref{eq:beta
 \subsection{Status of the proofs}
 The single-gap arguments use Merdy's preprint~\cite{Merdy} and are given by their changes to his proof.
 Section~\ref{sec:gaps2} gives the unequal-gap argument in full, using Merdy's one-pole model sum and
-the inverse-sum estimate of Dartyge and Martin~\cite[Lemma~8]{DM}. Every main term has been checked
+the inverse-sum estimate of Dartyge and Martin~\cite[Lemma~8]{DM}. Section~\ref{sec:gaps2-moving} gives the uniform refinement. The fixed-gap terms have been checked
 numerically to $10^{-3}$--$10^{-2}$. Section~\ref{sec:lean} describes the scope of the Lean formalisation.
 
 \section{Merdy's framework}\label{sec:framework}
@@ -248,9 +246,11 @@ $F=-82.27438$ against $2B-3=-82.27439$).
 \begin{proof}[Proof sketch]
 Every step of~\cite{Merdy} was re-read with $k$ tracked. The gap enters in four ways.
 \begin{enumerate}[leftmargin=*]
-\item The small and outer moduli, the averaged tail and the divisor-sum bounds cost factors $(\log\log3k)^C$ or $k^{o(1)}$.
-\item The reciprocity step discards $\e(hk/(Lq))$, at cost $O(|h|kJ^3/Q)$ with $|h|\le(\log H)^{80}$, i.e.\
-$O(k(\log H)^{87}/H)$ since $Q\ge H/\log^4H$. When $3\mid k$ the degenerate families cost $O(k\log H/H)$.
+\item The small moduli, outer moduli, and averaged tail use divisor-sum bounds.
+The factors depending on $k$ are $(\log\log3k)^C$ or $k^{o(1)}$.
+\item The reciprocity step discards $\e(hk/(Lq))$. Its error is $O(|h|kJ^3/Q)$.
+Using $|h|\le(\log H)^{80}$ and $Q\ge H/\log^4H$ gives $O(k(\log H)^{87}/H)$.
+For $3\mid k$ the degenerate families cost $O(k\log H/H)$.
 \item The phase modulus $n'=n/\gcd(k,n)$ contains no prime of $k$, so the bad-prime modulus stays $\le6|h|$ and the
 asymmetric sectors, defined on $n'$, need no change. The fixed factor $a_k$ lowers the box scale to $M\gg Q^{1/5}$ for
 $k\le H^{1/5}$; every use of $M$ in Appendix~A is scale-free or needs only $M\ge Q^c$.
@@ -270,7 +270,7 @@ $a_k$ instead (change~4 there). The error bound is below $1$ only for astronomic
 so numerics test the main terms, not the rate.
 \end{remark}
 
-\section{The range $k\asymp H$: Theorem~\ref{thm:theta}}\label{sec:theta}
+\section{Moving single gaps: Theorem~\ref{thm:theta}}\label{sec:theta}
 \subsection{Statement of the constant}
 In lattice units, with $c=1/(L\Sg(k))$ and $\mathrm{model}_k=M_k$,
 \[
@@ -320,8 +320,23 @@ regular-box sector bound with this scale. The density conditions $a_k\le H^{1-\v
 sector rate then hold with room.
 \end{enumerate}
 This part is a sketch: it was read by the second reader, but the margins were rechecked by us only.
-The divisor sums over $Li\pm k$ in the outer moduli are short-interval sums, which is why the range is $k\le\Theta H$ with
-$\Theta$ fixed; Shiu's theorem and the quantitative Step~4 would extend it to $k\le H(\log H)^A$.
+The same expansion holds uniformly for $k\le H(\log(2H))^A$ with any fixed $A\ge0$. Increase the upper
+modulus cutoff to $(H/L)(\log(2H))^{70+A}$ and the Fourier cutoff to $(\log(2H))^{80+A}$.
+H\"older's inequality with the full-range $\tau_{64}$ sums over $i,Li-k,Li+k$ loses at most
+$(\log(2H))^{2A/3}$, which the enlarged cutoff absorbs. Restrict the actual sector denominator to
+$n'\le(\log(2H))^{20}$ by the absolute outer moment. The moving unit integral above the top band
+then has an exact $-1/t$ tail, and the quantitative partial-summation error still saves a fixed
+power of $H$. The separate logarithmic-range proof in the accompanying notes records the
+uniform model and truncation estimates.
+
+For the subexponential range, the divisor short-interval estimate of Shiu~\cite{Shiu} restores the original
+polylogarithmic cutoffs, as in Section~\ref{sec:subexp-gaps}. The two absolute terms in the transition range
+are selected before Fourier expansion. They contribute $O(J^{4\alpha-1}(\log J)^C)$ after setting the
+extraction threshold to $\exp(C_\alpha J^\alpha)$. Fixed positive Rankin exponents below $\alpha$
+absorb the extra variation in the branches with inverse-sum cancellation. The unit-phase integral
+above the last retained octave is $O(n'/J^{70})$ by the bound for individual spikes in
+Section~\ref{sec:subexp-gaps}. The accompanying single-gap proof details the companion moduli and
+the regular-box estimates with these thresholds.
 
 \section{Two different gaps: proof of Theorem~\ref{thm:gaps2}}\label{sec:gaps2}
 \subsection{Local factors and the exact reduction}
@@ -592,6 +607,276 @@ using the mean-one identity $r_p^{\rm gen}(1+4v(p)/p)=1$.
 Here $\lambda_{p,c}=1-1/(p-2)^2$, so the prime sum converges absolutely. This completes the proof of
 Theorem~\ref{thm:gaps2}.
 
+\section{Moving unequal gaps}\label{sec:gaps2-moving}
+\subsection{The expansion}
+
+Put $E=\{0,k_1-k_2,k_1,-k_2\}$, $w(t)=(1-|t|)_+$, $\theta_c=c/H$, and $w_c=w(\theta_c)$. Let $r_p(h)$ be the local factor of the normalized singular series $\rho(h)$ of the two translated pairs. For $c\in E$ define
+
+\[
+\lambda_{p,c}=(1-1/p)r_p(c),\qquad
+\kappa_c=\prod_p\lambda_{p,c},\qquad
+\mathcal L_c=\sum_p(\lambda_{p,c}-1)\log p\prod_{\ell\ne p}\lambda_{\ell,c}.
+\]
+
+As in the fixed-gap theorem, $r_p(c)$ counts distinct residues at a collision. The definition of $\mathcal L_c$ applies when a local factor is zero. The products and sums converge absolutely away from their finitely many special primes. Define the even function
+
+\[
+I(\theta)=w(\theta)(1-\log(2\pi))
+-\frac12\left[|1+\theta|\log|1+\theta|+|1-\theta|\log|1-\theta|-2|\theta|\log|\theta|\right],
+\]
+
+with $0\log0=0$.
+
+\begin{theorem}[Moving unequal gaps]\label{thm:gaps2-moving}
+Fix $\Theta>0$. With the preceding notation, uniformly for distinct positive even $k_i\le\Theta H$,
+
+\[
+\begin{aligned}
+\sum_{h\notin E}w(h/H)(\rho(h)-1)
+={}&-\log H\sum_{c\in E}w_c\kappa_c\\
+&+\sum_{c\in E}\left[w_c+\kappa_c\bigl(I(\theta_c)-\gamma w_c\bigr)+w_c\mathcal L_c\right]
++o_\Theta(1).
+\end{aligned}
+\]
+
+\end{theorem}
+
+The fixed-gap formula follows by taking $\theta_c\to0$, since $(w_c-1)\log H=o(1)$ for fixed $c$. When a moving collision point has $|c|\ge H$, its logarithmic term and local correction vanish. Its term $\kappa_c I(c/H)$ can remain. For example, $I(1)=-\log2$.
+
+\subsection{The two moving lattice identities}
+
+Write $D(T,s)=\sum_{j\in\mathbb Z}w(T(j+s))-1/T$, $D_0(T)=D(T,0)$, and $D_\theta(T)=D(T,\theta/T)$. For $b_- = |\theta-1|$, $b_+=|\theta+1|$, and $b_0=|\theta|$, set $a_-=b_-/2$, $a_+=b_+/2$, and $a_0=-b_0$. Terms with $b_i=0$ are omitted. Then
+
+\[
+D_\theta(T)=\sum_{i\in\{-,+,0\}}a_iD_0(T/b_i),\qquad
+\sum_i a_i=w(\theta),\qquad \sum_i a_i b_i=1.
+\]
+
+Pair the terms indexed by $j$ and $-j$. For $v\ge0$, $w(\theta+v)+w(\theta-v)$ equals $(b_--v)_++(b_+-v)_+-2(b_0-v)_+$. The terms at $j=0$ and the subtraction of $1/T$ match by the two sums of coefficients. Consequently, with $J_0=D_0-1$,
+
+\[
+D_\theta(T)-w(\theta)=\sum_i a_i J_0(T/b_i).
+\]
+
+For $n>1$ define $U_{n,\theta}(T)=\varphi(n)^{-1}\sum_{(u,n)=1}D(T,u/n+\theta/T)$. M\"obius inversion on the residue classes gives
+
+\[
+U_{n,\theta}(T)=\frac1{\varphi(n)}\sum_{d\mid n}\mu(d)D_\theta(dT/n).
+\]
+
+Summing over the classes $u\equiv0\bmod d$ combines their lattices into one with step $dT/n$ and the same displacement $\theta$. The lattice bound yields $D_\theta(T)=O(T)$ near zero. For $T>1+|\theta|$, only the translate indexed by zero can contribute, so $D_\theta(T)=w(\theta)-1/T$. Subtract $D_\theta(T/n)$ in each summand of the M\"obius formula. Integrating the difference of the two dilations from $\varepsilon$ to $A$ leaves an upper endpoint integral tending to $w(\theta)\log d$ and a lower endpoint integral tending to zero. Therefore
+
+\[
+\int_0^\infty U_{n,\theta}(T)\frac{dT}{T}
+=-w(\theta)\frac{\Lambda(n)}{\varphi(n)}.
+\]
+
+The domination used here is uniform for $|\theta|\le\Theta$. The difference $D_\theta(dV)-D_\theta(V)$ is $O(dV)$ when $V<1/d$, bounded when $1/d\le V\le 2+\Theta$, and $O(1/V)$ above that interval. The same bounds apply when the integral is replaced by a sum with bounded weight mass on every octave. For boundedness at all $T,s$, the two shifted differences in the periodic Bernoulli formula for $D(T,s)/T$ are each at most $1/T$ by the Lipschitz estimate. Thus $|D(T,s)|\le1$ independently of $\theta$.
+
+\subsection{Keeping the varying primes out of the fixed modulus}
+
+Use the fixed modulus $L=6$. For $p\ge5$ let $A_p,B_p\subset\mathbb Z/p\mathbb Z$ be the sets $\{0,k_1\}$ and $\{0,k_2\}$ modulo $p$, of sizes $\alpha_p,\beta_p$. Put
+
+\[
+b_p=\frac{1-(\alpha_p+\beta_p)/p}{(1-\alpha_p/p)(1-\beta_p/p)},\qquad
+\eta_p(r)=\frac{|A_p\cap(r+B_p)|}{p-\alpha_p-\beta_p}.
+\]
+
+Then $r_p(h)=b_p(1+\eta_p(h))$, and $\sum_{r\bmod p}\eta_p(r)\le4/(p-4)$. Each residue is counted once in this sum even when several collision points coincide modulo $p$. Write $\mathcal B$ for the primes $p\ge5$ dividing $k_1k_2(k_1-k_2)(k_1+k_2)$. At every $p\ge5$ outside $\mathcal B$ there are four distinct collision residues, each of weight $1/(p-4)$. The factor $C=\prod_{p\ge5}b_p$ is bounded and bounded away from zero uniformly, since $b_p=1+O(p^{-2})$ with a uniform implied constant.
+
+Put $K(l)=r_2(l)r_3(l)$ and $v(p)=1/(p-4)$ at the generic primes. Extend $v$ multiplicatively on squarefree integers supported on those primes, and set it to zero elsewhere. Expand the extra local factors at the primes of $\mathcal B$ into a squarefree $a$ and a residue $\xi\bmod a$, with weight $W_a(\xi)=\prod_{p\mid a}\eta_p(\xi)$. At the generic primes use four pairwise coprime variables $x_c$, one per $c\in E$, and set $q=\prod_c x_c$. The local factorization gives a CRT discrepancy with modulus $Laq$ and root $R$ determined by $l\bmod L$, $\xi\bmod a$, and $c\bmod x_c$. Its weight is $C K(l)W_a(\xi)\prod_c v(x_c)$. The local mean-one identities show that the corresponding CRT densities sum to one.
+
+Write $J=\log(2H)$ and choose $Z=\exp(100(\log J)^2)$. The following estimates are uniform in the gap range. The absolute exponent $A$ in powers of $\log J$ can change between estimates.
+
+\begin{itemize}[leftmargin=*]
+\item The total exceptional-prime assignment mass is $O((\log J)^A)$ for some absolute $A$. The mass with $a>Z$ is $O(J^{-100}(\log J)^A)$. For the tail use Rankin with exponent $1/\log J$. Split the local sum at $p=J^2$, where $p^{1/\log J}\le e^2$ on the lower range. On the upper range, the number of primes in $\mathcal B$ is $O_\Theta(J)$, and each weighted local term is $O(J^{-2})$. This uses $\sum_{p\in\mathcal B}\log p=O_\Theta(J)$.
+\item Write $n v(n)=(1*g)(n)$. At a generic prime $g(p)=4/(p-4)$ and $g(p^2)=-p/(p-4)$. At a forbidden prime $g(p)=-1$ and $g(p^j)=0$ for $j\ge2$. The same Rankin argument gives $\sum_{d>Z}|g(d)|/d=O(J^{-100}(\log J)^A)$. Also $\sum_d|g(d)|/d^{2/3}=H^{o(1)}$, since $\sum_{p\in\mathcal B}p^{-2/3}=O_\Theta(J^{1/3})$ by splitting at $p=J$. The last estimate holds if one also excludes the primes of a modulus of size $H^{O(1)}$.
+\item On every dyadic interval, $v$ has bounded mass. The mass weighted by $3^{\omega(x)}$ is $O((\log(2X))^2)$ on $[X,2X)$. This follows from the fixed-gap convolution with $1$ or $\tau_3$, since our $v$ is bounded by the weight with no growing prime exclusions.
+\end{itemize}
+
+\subsection{Exact subtraction and tails}
+
+For each $c\in E$, take the CRT terms with $l\equiv c\bmod L$, $\xi\equiv c\bmod a$, and $x_{c'}=1$ for $c'\ne c$. For $q>1$ this is exactly the family whose residue class contains the excluded integer $c$. It cannot contain another excluded point, because no generic prime identifies two collision residues. Subtracting that point gives $D_{\theta_c}(La x_c/H)-w_c$ exactly.
+
+The terms with $q=1$ may contain several excluded points. Count their subtraction once per point, in that point's own family. After the individual families are extracted, the difference in the coefficient of their $D$ is at most $1+|E|$. Its total is $o(1)$, by $D=O(La/H)$ for $a\le Z$ and the assignment tail for $a>Z$. Removing the excluded points from the subtracted mean contributes $\sum_c w_c$. For real $H$, the difference between $\sum_h w(h/H)$ and $H$ is $O(1/H)$.
+
+In the remaining CRT terms $q>1$, none of the excluded points belongs to the residue class. Terms with $Laq\le H/J^4$ contribute $O(J^{-1}(\log J)^A)$, using $D=O(Laq/H)$ and the $O(J^3)$ dyadic mass of the four variables. For $Laq>Q_0=HJ^{70}$, separate the finite observed count from the mean term. The latter is $O(HQ_0^{-1}J^3(\log J)^A)$ by dyadic summation. For $La\le Q_0$ sum over $q>Q_0/(La)$ and include the factor $H/(La)$. For $La>Q_0$ use $H/(La)\le H/Q_0$ and the convergent product $\prod_{c\in E}\sum_{x_c}v(x_c)/x_c$. Majorize the observed count by multiplying its weights by $Laq/Q_0$. For each $h\notin E$, the local divisor factors then obey
+
+\[
+1+p\eta_p(h)\le\prod_{c\in E:\,p\mid h-c}\left(1+\frac p{p-4}\right).
+\]
+
+Each actual intersection of the two local sets comes from at least one of the four pairs of points giving the collision labels. Different intersections can be assigned distinct labels. The analogous bound at a generic prime is immediate. Absorbing $p=5,7$ into a constant, use $1+p/(p-4)\le18/7$. Hölder with four factors and $(18/7)^4<44$ bounds the observed tail by $O_\Theta(HJ^{43}/Q_0)$, using $\sum_{n\le X}\tau_{44}(n)\ll X(\log(2X))^{43}$. Counting a double collision with both labels is what preserves this cutoff.
+
+Thus the remainder lies in $H/J^4<Laq\le HJ^{70}$. Its assignment tail $a>Z$ is negligible by boundedness of $D$ and the dyadic mass bounds. The anchor families have absolute $x_c$-mass $O_\Theta(1+\log H)$ at every $a$, since $D_\theta(T)-w(\theta)=-1/T$ for $T>1+\Theta$. Their assignment tails are negligible as well.
+
+\subsection{The anchor families and sectors}
+
+Let $\mathcal E(s)=\zeta(1+s)^{-1}\sum_{n\ge1}v(n)n^{-s}$, defined by continuation of the Euler product from $\operatorname{Re}s>0$. For $J_0$, the one-pole model is
+
+\[
+\sum_x v(x)J_0(x/X)=\mathcal E(0)(-\log X+1-\gamma-\log(2\pi))-\mathcal E'(0)
+ + O\left(X^{-1/3}\sum_d\frac{|g(d)|}{d^{2/3}}\right).
+\]
+
+This follows by harmonic convolution from the unweighted kernel sum $\sum_{n\ge1}J_0(n/X)/n$. For $X\ge1$ its exact expression is
+
+\[
+-\sum_{n\le X}\frac1n+\frac1X\sum_{n\le X}\{X/n\}(1-\{X/n\})-X\sum_{n>X}\frac1{n^2}.
+\]
+
+The middle term differs by $O(X^{-1/3})$ from $\int_1^\infty\{u\}(1-\{u\})\,du/u^2=2-\log(2\pi)$. Split its Riemann sum at $n/X=X^{-1/3}$ and use the derivative bound $O(t^{-2})$ above that split. For the integral, each interval $[m,m+1]$ gives $(2m+1)\log(1+1/m)-2$, and telescoping followed by Stirling gives the stated value. If $X<1$, the kernel sum is $-X\zeta(2)$, and the same error estimate applies since $1+|\log X|\ll X^{-1/3}$. This also justifies the convolution remainder for large divisors $d>X$.
+
+Apply the moving kernel identity to each anchor family with $X=Hb_i/(La)$. The factor $a_i=O(b_i)$ makes the error $O_\Theta(H^{-1/3+o(1)}b_i^{2/3})$ uniformly even as $b_i\to0$. Write $v_{p,c}=\eta_p(c)$ for $p\in\mathcal B$. After summing over the anchored $a$, the result for $c$ is
+
+\[
+\kappa_c\left[-w_c\log H+I(\theta_c)-\gamma w_c+
+w_c\left(\log L-\frac{\mathcal E'(0)}{\mathcal E(0)}+
+\sum_{p\in\mathcal B}\frac{v_{p,c}}{1+v_{p,c}}\log p\right)\right].
+\]
+
+Here $C K(c)\mathcal E(0)\prod_{p\in\mathcal B}(1+v_{p,c})=\kappa_c$. Adding back the anchored $a$-tail in the main term is harmless. Its logarithms are bounded by $O_\Theta(J)$, since $\log a=O_\Theta(J)$ and the Euler logarithmic derivative is $O((\log J)^A)$. For the latter, the additional local derivative is $\log p/(p-1)$ at forbidden primes. The primes up to $J^2$ contribute $O(\log J)$ by the prime harmonic estimate with logarithmic weights, and the primes above $J^2$ contribute $O_\Theta(1/J)$ by the bound for $\sum_{p\in\mathcal B}\log p$.
+
+For the remaining terms and a total modulus band $[Q,2Q)$, the sector of $c$ is $b=La m\le Q^{1/5}$, where $x=x_c$ and $m=q/x$. Two sectors would imply $q\le(q/x_c)(q/x_{c'})\le Q^{2/5}/(La)^2$, impossible because $Laq\ge Q$. Fix the other three variables and an assignment of $l,\xi$. The root is
+
+\[
+R/(Laq)\equiv (R_b-c)\bar x/b+c/(Laq)\pmod1,
+\]
+
+where $R_b$ is the inherited residue modulo $b$. Its reduced inverse modulus is $n=b/\gcd(R_b-c,b)$, and $m\mid n$ because a generic prime in $m$ carries a different collision point. The case $n=1$ would be an extracted anchor. Averaging over unit classes of $x\bmod b$ gives $U_{n,\theta_c}(T)$ with $T=Laq/H$.
+
+Uniform equidistribution follows from $n v(n)=1*g(n)$. On any subinterval of $[X,2X]$, where $X\gg Q^{4/5}$, expanding the convolution and comparing harmonic sums in one reduced class modulo $b$ against their unit average costs $O(X^{-1}\sum_{d\le2X}|g(d)|)=X^{-1/3}H^{o(1)}$. After extracting $d$, the counting discrepancy per class is $O(1)$, so the harmonic discrepancy is $O(d/X)$. Summing over at most $b\le Q^{1/5}$ classes gives a power saving. The supremum and dyadic variation of $D(T,s+\theta/T)$ are $O_\Theta(1+T)$, uniformly in $s$. This follows from the periodic Bernoulli formula for $D$, using the Lipschitz bound for $B_2(\{s\})$. The polynomial losses in $J$ from variation and outer weights do not affect the power saving.
+
+After averaging, the complete $x$-mass against $|U_{n,\theta_c}|$ is $O_\Theta(\tau(n)(1+\log n)/\varphi(n))$. Apply the three ranges for the dilation differences to $V=T/n$ and use bounded dyadic mass of $v$. Since $n$ is squarefree, $\tau(n)/\varphi(n)\le2\tau(m)/\varphi(m)$. The outer $m$-terms have $3^{\omega(m)}$ possible assignments, and their majorant contains $\prod_{p\mid m}6v(p)/(p-1)$. Its absolute $1/3$-moment and logarithmic moment converge. In particular $m>J^4$ costs $O(J^{-4/3}(\log J)^A)$ after summing the $a$-weights. For $m\le J^4$, the additional range $n>J^8$ is negligible from $\tau(n)/\varphi(n)\ll n^{-1/2}$ and the polylogarithmic mass of $a$ and $m$. Here $\log n=O((\log J)^2)$ since $a\le Z$.
+
+On the remaining range the sector condition is automatic and $x\gg H^{1-o(1)}$ throughout the retained band. The harmonic density of $v$ restricted to $(x,b)=1$ is $\mathcal E(0)\prod_{p\mid m}(1+v(p))^{-1}$. This follows by the same convolution, with $m$ added to the forbidden primes. On a subinterval of an octave the error against logarithmic density is $X^{-1/3}H^{o(1)}$, by ordinary harmonic summation. Partial summation replaces the $x$-sum by the integral of $U_{n,\theta_c}$ against this density times $dT/T$. Extending the range below $J^{-4}$ costs $O(J^{-4})$ in the integral, from the small-$T$ bound for $D$. Above $J^{70}$, $T/n>1+\Theta$, so $U_{n,\theta_c}(T)=-1/T$ exactly and the extension costs $O(J^{-70})$. These errors remain negligible with the outer weights. The unit-average identity now gives the sector constant, uniformly for varying $n$ and $\theta_c$.
+
+The integral has the same absolute majorant as the averaged $x$-sum, obtained by integrating the three ranges for each dilation difference in place of dyadic summation. Thus one can restore the omitted $m,n$ ranges in the limiting expression. To restore $a>Z$, use that the integral is zero unless $n$ is prime and that $m\mid n$. The only possible $m$ are $1$ and one generic prime. Their total weight after multiplying by $\Lambda(n)/\varphi(n)$ is bounded uniformly, by convergence of $\sum_p v(p)\log p/(p-1)$. The assignment tail then makes the restored contribution negligible.
+
+Only prime $n=p$ contribute. There are three possibilities.
+
+\begin{itemize}[leftmargin=*]
+\item If $p\mid L$, then $m=1$, all assigned exceptional-prime residues agree with $c$, and $l$ differs from $c$ only modulo $p$. Summing its local weight over the differing residues gives $p-r_p(c)$, by mean one.
+\item If $p\notin\mathcal B$ and $p\nmid L$, then $m=p$ and its prime is assigned to one of the other three classes. All fixed and exceptional residues match $c$. The sector contribution is $-w_c\kappa_c(3v(p)/(1+v(p)))\log p/(p-1)$.
+\item If $p\in\mathcal B$, then $m=1$, the residue modulo $L$ matches $c$, and $p\mid a$ is the only assigned prime whose residue differs from $c$. Define $V_p(c)=\sum_{r\ne c\bmod p}\eta_p(r)$ over distinct residues. This sector contributes $-w_c\kappa_c V_p(c)\log p/((p-1)(1+v_{p,c}))$.
+\end{itemize}
+
+For a variable exceptional prime combine the third contribution with the anchor's local coefficient $w_c\kappa_c[v_{p,c}/(1+v_{p,c})-1/(p-1)]\log p$. The identity $b_p[1+(v_{p,c}+V_p(c))/p]=1$ gives $w_c(\lambda_{p,c}-1)\log p\prod_{\ell\ne p}\lambda_{\ell,c}$. The generic-prime calculation is the same identity with $v_{p,c}=v(p)$ and $V_p(c)=3v(p)$. For $p\mid L$ the term from $\log L$ and the local logarithmic derivative combines with the first sector contribution to give the same expression, including when $r_p(c)=0$. This yields $w_c\mathcal L_c$.
+
+\subsection{Uniform cancellation outside the sectors}
+
+The Fourier coefficients of $D(T,s)$ are $c_\nu(\tau)=\sin^2(\pi\nu\tau)/(\pi^2\nu^2\tau)$, with $\tau=1/T$ and $\nu\ne0$. Truncate at $|\nu|\le J^{80}$. Since $T\le J^{70}$, the omitted absolute mass is $O(J^{-10})$ per tuple, which is sufficient after all outer weights and bands are summed.
+
+In each four-variable dyadic box sum over a variable $x=x_c$ of largest scale $M\gg Q^{1/4-o(1)}$, choosing a fixed tie rule. Group the boxes by that choice of $c$. Use the inverse phase above with the twist $e(\nu\theta_c\tau)$ retained in the common coefficient of each group. The sum over $\nu$ of the supremum and variation of $c_\nu(\tau)e(\nu\theta_c\tau)$ on an octave is $O_\Theta(\log(2J))$. The additional variation from the twist is $O_\Theta(|\nu|\tau_0^2)$ when $|\nu|\tau_0\le1$ and $O_\Theta(1/|\nu|)$ otherwise, where $\tau_0$ is the octave's lower endpoint. This retains the macroscopic phase with the same order of Fourier variation used for fixed gaps.
+
+For fixed other variables, the band, a partial upper endpoint, and all sector exclusions restrict $x$ to an interval. Expand $xv(x)=\sum_{d\mid x}g(d)$ and omit $d>Z$ by the bound above. Put $x=dt$. Terms with $(d,La m)>1$ are absent by coprimality. The convolution runs over all remaining $x$, since the weight itself vanishes at a forbidden prime. Separate the residue classes of $t$ modulo $\delta=La\prod_{p\mid m,\,p\mid\nu}p$, where $\delta\le Z^2$ for sufficiently large $H$. At generic primes dividing $m$ and avoiding $\nu$, the coefficient of the inverse phase is a unit, since the fixed root there differs from $c$. In each class of $t$, translate the class parameter modulo the remaining good modulus to obtain an ordinary inverse phase with unit numerator. A length bound $N\asymp X/(d\delta)+1\gg X/Z^3$ is available on a dyadic interval of scale $X$, where $X=M$. The unnormalized terms in the inverse-sum bound are nondecreasing in length, so the same $N$ can bound all subintervals for partial summation. The factor $1/x$ contributes $O(1/X)$, and summing the classes multiplies by at most $\delta$. Thus $\delta N/X\ll 1/d$, since $d\delta\ll X$. Summing over the retained $d$'s costs $O((\log J)^A)$ times the normalized bound, because $\sum |g(d)|/d\ll(\log J)^A$. \cite[Lemma~8]{DM}
+
+Call a coordinate near-maximal if its dyadic scale is at least $M/Z^{20}$. Use the following cases for the three fixed factors, whose good parts omit primes dividing $\nu$.
+
+\begin{itemize}[leftmargin=*]
+\item If at most two coordinates including $x$ are near-maximal, take $q_1$ as the largest good part and $q_2,q_3$ as the other two. If $q_1<Q^{1/20}$, then $La m\le La|\nu|Q^{3/20}<Q^{1/5}$, placing the tuple in the excluded sector of $x$. Otherwise $q_1\le2M$, $q_2,q_3\ll M/Z^{20}$, and Dartyge--Martin's bound saves $Z^{-4}$ apart from the factor $3^{\omega(q_1)}$.
+\item If exactly three coordinates including $x$ are near-maximal, inspect the two fixed near-maximal factors. If either has a prime $p\in[Z^{80},Y_1/Z^{80}]$, with $Y_1$ its dyadic scale, take $q_2=p$, $q_3$ as the good part of the far factor, and $q_1$ as the remaining product. Then $q_2\ll M/Z^{80}$, $q_3\ll M/Z^{20}$, and $Z^{79}\ll q_1\ll M^2/Z^{80}$. The lower bound follows since the residual part of the extracted factor is at least $Z^{80}$ before removing the primes dividing $\nu$. This gives the same saving. Otherwise both fixed near-maximal factors lack such primes.
+\item If all four coordinates are near-maximal, inspect the three fixed factors. If two have primes $p_i\in[Z^{80},\sqrt{Y_i}/Z^{80}]$, take $q_2,q_3$ as their good parts divided by their respective $p_i$. Put both extracted primes into $q_1$ with the third good part. Now $q_2,q_3\ll M/Z^{80}$ and $Z^{160}\le q_1\ll M^2/Z^{160}$. The same bound applies. If fewer than two have such primes, at least two fixed factors lack them.
+\end{itemize}
+
+The $Z^{-4}$ savings follow from the explicit normalized terms $(q_3/N)^{1/2}$, $(q_2/N)^{1/4}$, $3^{\omega(q_1)}q_1^{-1/8}$, and $3^{\omega(q_1)}(\sqrt{q_1}/N)^{1/4}(\log q_1)^{1/4}$. In particular the $q_2$-term in the regular boxes is $O(Z^{-17/4})$. The factor $3^{\omega(q_1)}$ costs at most $O(J^6)$ when the fixed variables are summed. The $O(J^3)$ general boxes and the remaining logarithmic factors leave $o(1)$ in these cases.
+
+A near-maximal factor of scale $Y_1=H^{\Omega(1)}$ with no prime in $[Z^{80},\sqrt{Y_1}/Z^{80}]$ has dyadic $v$-mass $O(\log Z/J)$. It can have at most two prime factors larger than $\sqrt{Y_1}/Z^{80}$. With none, the element is $Z^{80}$-smooth and Rankin with exponent $1/(80\log Z)$ makes the mass negligible. With one, the dyadic prime mass is $O(1/J)$ after fixing the smooth part, whose weight mass is $O(\log Z)$. With two, the smooth part is at most $2Z^{160}$. One large prime has $O(\log Z)$ octaves available, each of mass $O(1/J)$, and the other lies in one octave after fixing the first and the smooth part. This gives $O((\log Z)^2/J^2)$. Lacking a prime in the wider interval of the three-coordinate case implies lacking one in this narrower interval.
+
+The boxes with at least three near-maximal coordinates number $O(J(\log Z)^2)$, by choosing the largest dyadic index and the two indices within $O(\log Z)$ of it. Where the inverse-sum estimate is unused, two fixed coordinates have the exceptional small mass just bounded. The total per frequency and band is $O((\log Z)^4/J)$ from these boxes. All restrictions on good and bad factors are imposed on fixed factors, so they leave the interval of the summed variable intact. Summing the Fourier variation, the $O(\log J)$ bands, and the polylogarithmic assignment mass gives $o(1)$ for the part outside the four sectors.
+
+\subsection{Extension to $k_i\le H(\log(2H))^B$}
+
+\begin{corollary}\label{cor:gaps2-logrange}
+For fixed $B\ge0$ and $J=\log(2H)$, Theorem~\ref{thm:gaps2-moving} holds uniformly for distinct positive even $k_i\le HJ^B$.
+\end{corollary}
+\begin{proof} The moving parameters now satisfy $|\theta_c|\le 2J^B$. The special-prime estimate $\sum_{p\in\mathcal B}\log p=O_B(J)$ still holds. Four changes retain the uniform errors.
+
+\begin{enumerate}[leftmargin=*]
+\item Use the total modulus range $H/J^4<Laq\le HJ^{70+B}$ and Fourier cutoff $J^{80+B}$. The observed upper-tail estimate can bound the four shifted divisor sums by their full ranges $|h-c|\ll HJ^B$, which costs a factor $J^B$ absorbed by the new upper cutoff. The lower tail, the number of dyadic bands, and the Fourier tail still satisfy the bounds used above.
+\item Choose $Z=\exp((100+2B)(\log J)^2)$. The anchor-family absolute mass is $O(1+\log H+\log(2+|\theta_c|))$, using the exact tail beginning at $T>1+|\theta_c|$. The model error after multiplication by $a_i$ is $O(H^{-1/3+o(1)}b_i^{2/3})$, and $b_i\ll J^B$. For restoring the anchor's $a$-tail, $I(\theta)$ is bounded on all real $\theta$. Outside $[-2,2]$ its logarithmic expression is a second difference of $t\log t$, with $O(1/|\theta|)$ bound from its second derivative.
+\item In the sectors the absolute majorant gains at most an additive $\log(2+|\theta_c|)$ alongside $1+\log n$. The dyadic variation bound for $D(T,s+\theta_c/T)$ is $O(1+T+|\theta_c|)$, which remains a power of $J$ and is absorbed by the equidistribution saving. Keep $n\le J^8$, so $T/n>1+|\theta_c|$ at the new upper endpoint. All sector integrations and their Euler recombination hold with the same coefficients.
+\item Treat the assignments with two exceptional small-mass fixed factors before Fourier expansion, bounding their $D$ by one. This partition is independent of $\nu$. The primes required for the good families exceed $Z^{80}$, hence exceed the frequency cutoff, so none can be affected by the primes removed from the modulus. The directly estimated assignments still cost $O((\log J)^A/J)$ for an absolute exponent $A$ up to constants depending on $B$. In the remaining families, the combined Fourier variation is $O((1+|\theta_c|)\log(2J))$. This factor is absorbed by the $Z^{-4}$ inverse-sum saving. Increasing $Z$ in step 2 also absorbs that variation in the convolution-truncation error of the good families.
+\end{enumerate}
+
+\end{proof}
+
+\subsection{A subexponential gap range}\label{sec:subexp-gaps}
+
+\begin{corollary}\label{cor:subexp-gaps}
+Fix $0<\alpha<1/4$ and retain $J=\log(2H)$. The expansion of Theorem~\ref{thm:gaps2-moving} holds
+uniformly for distinct positive even gaps $k_i\le H\exp(J^\alpha)$.
+\end{corollary}
+\begin{proof}
+The gain uses a short-interval divisor bound in the observed outer tail
+and a direct uniform estimate for the integral beyond the top retained octave.
+
+\emph{Outer moduli.} Keep $Q_0=HJ^{70}$ and $K=J^{80}$.
+When $|c|\le 2H$, the shifted $\tau_{44}$ sum has the full-range bound
+$O(HJ^{43})$. Otherwise the arguments $|h-c|$ lie in an interval of length
+$2H$ at height $X\asymp |c|+H\le H\exp(O(J^\alpha))$.
+In particular $2H\ge X^{9/10}$ for sufficiently large $H$.
+Shiu's short-interval theorem~\cite{Shiu}
+applies to $\tau_{44}$ and gives $O(HJ^{43})$ there as well, since the prime
+value of $\tau_{44}$ is $44$. The same Hölder bound therefore controls the
+observed tail. The mean tail, lower cutoff and Fourier truncation are unchanged.
+
+\emph{Convolution and assignment tails.} Choose a fixed $0<\sigma<\alpha$ and use
+$Z=\exp(C_\alpha J^\alpha)$. The bad-prime budget still gives
+$\sum_{p\in\mathcal B}\log p=O(J)$. Splitting the prime sum at $J$ gives
+$\sum_{p\in\mathcal B}p^{-1+\sigma}=O_\sigma(J^\sigma)$.
+At the lower end one may bound by the sum over all integers up to $J$.
+At the upper end, there are $O(J/\log J)$ primes and each contributes at most
+$J^{-1+\sigma}$. All the generic local terms have convergent $\sigma$-moment.
+Thus both the exceptional assignment tail and the harmonic-convolution tail
+at $Z$ are at most $\exp(-\sigma C_\alpha J^\alpha+O_\sigma(J^\sigma))$.
+Taking $C_\alpha$ sufficiently large absorbs the Fourier variation loss
+$\exp(O(J^\alpha))$ on the branches estimated by cancellation.
+The $1/3$-moment estimates remain $H^{o(1)}$.
+
+\emph{Sectors and their upper integral edge.} The equidistribution estimate and
+density replacement still save a fixed power of $H$. The variation factor
+$O(1+T+|\theta|)$ on an octave is $H^{o(1)}$. In the discrete absolute majorant,
+$\log(2+|\theta|)=O(J^\alpha)$. Consequently the same cutoffs $m\le J^4$ and
+$n\le J^8$ still leave $o(1)$, using the absolute $1/3$-moment for $m$ and
+$\tau(n)/\varphi(n)\ll n^{-1/2}$ for the second cutoff.
+
+For a unit class $s=u/n$ with $n>1$ and $T_0\ge4n$, uniformly in the displacement,
+\[
+\int_{T_0}^{\infty}|D(T,s+\theta/T)|\,\frac{dT}{T}
+\ll \frac n{T_0}.
+\]
+To prove it, note that $|j+s|\ge1/n$. When $|\theta|\le2$ there are no tent
+contributions on $T>T_0$ and the bound follows from $1/T$.
+If $|\theta|\ge2$ a contributing $j$ has $j+s$ of the opposite sign to
+$\theta$. With $x=|j+s|$, its support in $T$ lies between
+$(|\theta|-1)/x$ and $(|\theta|+1)/x$. Its integral against $dT/T$
+is $O((|\theta|-1)^{-1})$. There are
+$O(1+(|\theta|+1)/T_0)$ admissible $j$, and if any occur then
+$|\theta|+1\ge T_0/n$. Summing the tent contributions and the $1/T$ term
+proves the bound. The uniform unit average has the same bound.
+Taking $T_0=J^{70}$ extends the compact-band integrals at cost
+$O(J^{-62})$ per retained companion modulus before the outer weights.
+The exact integrated constant is still $-w(\theta)\Lambda(n)/\varphi(n)$.
+
+\emph{Transition boxes.} The counting of the exceptional boxes with at least three
+near-maximal coordinates is $O(J(\log Z)^2)$ per band. The bound
+$O(\log Z/J)$ for one exceptional dyadic factor is still valid.
+The smooth-part Rankin saving in its proof is now
+$\exp(-\Omega(J/\log Z))$, and the prime-harmonic estimates for the other cases
+have the same constants. As before, perform this split before the Fourier
+expansion. The two small absolute masses and the $O(\log J)$ bands give a
+total error $O(J^{4\alpha-1}(\log J)^C)=o(1)$. The good boxes save $Z^{-4}$,
+apart from polynomial factors in $J$, and absorb the larger twist.
+All tested prime-extraction intervals still have endpoints separated by
+powers of $H$, since $Z=H^{o(1)}$.
+
+Finally the anchor rescaling error is
+$O(H^{-1/3+o(1)}\exp(O(J^\alpha)))=o(1)$, and the tail of the evaluated anchor
+constant is controlled by the same assignment moment. This completes the
+uniform expansion in the stated range.
+\end{proof}
+
 \section{Numerical evidence}\label{sec:num}
 All computations use exact sieved local factors: Merdy's program generalised to arbitrary $k$ (lattice $L$, the factors at
 $p\mid k$, exclusion of the degenerate points), run on an Ubuntu virtual machine, and independent sieves in C++. Code and
@@ -673,46 +958,151 @@ identities at generic primes and at $p\mid k$; the coefficient $\log p/(p-1)$ at
 coefficient; the local $T_k$ identities; the second logarithmic derivatives used in $\beta_k$; the averaged degenerate
 local identity; the sector weight $(u+v)/(1+v)=3/(p-3)$; the reciprocity law and the general-$k$ phase
 formula~\eqref{eq:phase}; the unit-average bijection; the shape of $J_0$; and the degenerate identity~\eqref{eq:deg}
-(under the hypothesis $k\le2H$). The repository also formalises the one-pole model-sum asymptotic used in
-Section~\ref{sec:gaps2}. The unequal-gap lattice integral (Lemma~\ref{lem:int}), reduction, and transition estimate
-remain to be formalised.
+(under the hypothesis $k\le2H$). For unequal gaps it covers the Euler-product split, finite weighted residue
+expansion, CRT parametrisation of the selected residue classes, disjoint sectors, the progression estimate for
+the one-pole weight, and the lattice integrals with moving phases. The scalar one- and two-pole model
+asymptotics, the complete local means for the gap averages, and the finite-difference identity for rectangular
+widths are also formalised. The transition estimates used in the global asymptotics are proved here
+and in the accompanying notes.
 
 \section{Goldbach pairs}\label{sec:goldbach}
-Correlating the Goldbach representations of an even $N$ at shift $h$ means counting $n$ with $n$, $N-n$, $n+h$ and $N-n-h$
-all prime. The roots of these linear forms modulo $p$ are $\{0,N,-h,N-h\}$, which is the root set of $\{0,k,h,h+k\}$ with
-$k=-N$. Hence the normalised singular series is exactly $\rho_N(h)$, and Theorems~\ref{thm:A}--\ref{thm:theta} are statements
-about Goldbach-pair correlations; Theorem~\ref{thm:gaps2} describes the correlation of the representations of two different
-even numbers $N_1,N_2$. All of this concerns the singular-series model only: it is parity-blind and says nothing about the
-Goldbach conjecture itself.
+Correlating representations of the even integers $N_1,N_2$ at shift $h$ leads to the forms
+$n,N_1-n,n+h,N_2-n-h$ with roots $\{0,N_1,-h,N_2-h\}$. This gives the normalised singular series
+$\rho(-h)$ of Theorem~\ref{thm:gaps2-moving}. For one target the reflection in $h$ leaves $\rho_N$ invariant.
+The positivity interval of the four forms contains
+\[
+L(h)=\max(0,\min(N_1,N_2-h)-\max(0,-h)-1)
+\]
+integers. The asymptotic of Theorem~\ref{thm:gaps2-moving} describes the prime-counting model after dividing by
+$L(h)\Sg(N_1)\Sg(N_2)$ where $L(h)$ is positive. When $N_i\asymp H$, the unnormalised model uses the shift-dependent
+length as part of the test weight.
+
+There is a first-order averaged prime-counting result. For $f_X(n)=\mathbf 1_{[1,X]}(n)\Lambda(n)$ and
+$R_X(N)=\sum_a f_X(a)f_X(N-a)$, the complexity-one theorem of Green and Tao~\cite{GT} gives
+\[
+\sum_N R_X(N)R_X(N+d)
+= X^3 G(d/X)\prod_p\left(1+\frac{p\mathbf1_{p\mid d}-1}{(p-1)^4}\right)+o(X^3)
+\]
+uniformly for $|d|\le 2X$, with
+$G(u)=\frac16\sum_{j=0}^4(-1)^j\binom4j(2+u-j)_+^3$.
+The equation $c+e-a-b=d$ gives four forms in three variables, and any three homogeneous parts are independent.
+The archimedean factor is the volume of the slice of the unit cube in three parameters. Each nonzero additive frequency
+in the local count contributes $(-1)^4=1$, giving the displayed Euler product. The normalized fixed-target
+secondary expansion for the prime counts would require a finer estimate for the errors in that model.
 
 \section{Limits of the method and outlook}\label{sec:outlook}
 \paragraph{$k$ far beyond $H$.} In the transition range the phase after summing a variable $x$ with the others fixed is
 $hC\bar x/m+hc_x/q$ (cf.~\eqref{eq:mixed-sector-phase}). For an $a$-variable ($c_x=0$) there is no twist, and the Weil and
 Dartyge--Martin bounds are uniform in the numerator, hence in $k$. For a $b$- or $c$-variable ($c_x=\pm k$) the whole phase is
 the Kloosterman fraction $hk\bar m/x$ with the summed variable as modulus and numerator $hk$, against moduli of size about
-$H$; the numerator is $k/H$ times the modulus. Abel summation (Section~\ref{sec:theta}) handles the twist up to $k\le H^{1+o(1)}$, but the theorem we prove is
-$k\le\Theta H$. Among the
+$H$; the numerator is $k/H$ times the modulus. Abel summation (Section~\ref{sec:theta}) gives the subexponential range in Theorem~\ref{thm:theta}. Among the
 bilinear bounds for Kloosterman fractions, those of Pascadi~\cite{Pa} and Dong--Robles--Zeindler~\cite{DRZ} require the
 numerator to be well below the product of the moduli, and only Bettin--Chandee~\cite[Theorem~1]{BC} allows a larger numerator, at a cost
 $\sqrt{1+a/(MN)}$. This suggests $k\le H^{1+\delta}$ with $\delta$ about $1/20$ at best, in balanced boxes. Beyond that one
 would need bilinear bounds with numerator much larger than the product of the moduli; we found no such result.
-Averaging over $k$ (trilinear forms) would give the law for almost all $k$ in any range.
+The pointwise expansion at gaps of power size beyond $H$ remains open.
 
-\paragraph{Further directions.} The method should extend to $r$ translated pairs with distinct gaps (each class with a
-simple pole), to $k\le H^{1-\varepsilon}$ in Theorem~\ref{thm:unif}, and to smooth weights.
+\paragraph{Weights and additional patterns.} The accompanying notes derive the moving unequal-gap expansion for compactly
+supported weights whose weak derivative has bounded variation, including asymmetric weights and windows with corners.
+Higher patterns introduce more collision classes and a transition range in more variables.
+
+\section{Averages over distant gaps}\label{sec:far-averages}
+Let $\mathcal K$ be the positive even integers in $[K,2K]$, with $2\le H\le K/2$.
+For two independently sampled, distinct gaps, the averaged local factor is the
+ordinary pair factor. Indeed, the mean of
+$\mathbf1_{x\notin\{0,k\}}/(1-|\{0,k\}|/p)$ over $k$ is zero at $x=0$ and
+$p/(p-1)$ elsewhere. For a shared gap, the complete mean at an odd prime equals
+\[
+a_p=\frac{p-2}{(p-1)^2}+\frac{p-3}{p-2}\quad (p\nmid h),\qquad
+b_p=\frac1{p-1}+\frac{p-1}{p-2}\quad (p\mid h).
+\]
+In either sampling rule the factor at $2$ is $2\mathbf1_{2\mid h}$.
+
+The proof in the accompanying averaging note factors out the generic product
+$\prod_{p\ge5}p(p-4)/(p-2)^2$, and expands the remaining factors over squarefree moduli
+$q$. With $J=\log(2K)$, the terms $q\le K$ are averaged by CRT and the rest are
+bounded by their first modulus moment. For independent gaps the latter reduces by the divisor
+hyperbola to the joint congruences for $s,t,s+t-h$. Their density is bounded by
+$\gcd(d_1,d_2,d_3)/(d_1d_2d_3)$. For a shared gap the congruences on $h-k$ and $h+k$
+require $\gcd(d_1,d_2)\mid 2h$. The resulting errors after summing over $h$ are
+$O(HJ^4(\log(2J))^C/K)$ for independent gaps and $O(HJ^5(\log(2J))^C/K)$ for
+a shared gap.
+
+When $K\ge H(\log(2H))^{4+\varepsilon}$, the average over ordered distinct pairs is
+\[
+-\log H+2-\gamma-\log(2\pi)+o(1)
+\]
+by the ordinary pair-series asymptotic~\cite[(16)]{MS}. For a shared gap, write
+$A=\prod_{p\ge3}a_p$ and let $u$ have local weights $u(p)=b_p/a_p-1$ at odd primes, with
+squarefree support. The identity $a_p+(b_p-a_p)/p=1$ cancels the full mean and leaves
+$1+2A\sum_d u(d)J_0(2d/H)+O(H^{-1})$. The Dirichlet series of $u$ has two poles in the
+normalization of Proposition~3.4 of~\cite{Merdy}. For $K\ge H(\log(2H))^{5+\varepsilon}$, this gives
+a quadratic polynomial in $\log H$ through $o(1)$, with leading coefficient
+\[
+-\frac14\prod_{p>2}\left(1+\frac{1}{p^2(p-2)}\right).
+\]
+Its first three coefficients are approximately $-0.2832304$, $-1.69486$ and $0.2390$
+in descending powers of $\log H$. The accompanying note gives the differentiated Euler
+product for the remaining constants.
+
+For a prescribed nonzero even difference $d$, also average the gaps $k+d,k$ over
+$k\in\mathcal K$ with $K\ge2(H+|d|)$. If $p\nmid d$ and $p>2$, the complete local means are
+$1-2(p-3)/((p-1)(p-2)^2)$ away from $h\equiv0,d$, and $1+(p-3)/((p-1)(p-2))$ at
+those two residues. At odd $p\mid d$ the shared-gap local means apply. Denote the complete
+means by $R_p(h)$ and set $\lambda_p=(1-1/p)R_p(0)$,
+$\kappa_d=\prod_p\lambda_p$, and
+$\mathcal L_d=\kappa_d\sum_p(\lambda_p-1)(\log p)/\lambda_p$.
+For every fixed $A>1$, the resulting complete-model expansion is uniform for
+$0<|d|\le H^A$. With $W=1+w(d/H)$ it is
+\[
+-W\kappa_d\log H+W+\kappa_d\bigl(I(0)+I(d/H)-\gamma W\bigr)
++W\mathcal L_d+O_A(H^{-\eta_A})
+\]
+for some $\eta_A>0$. The sampled average adds an error of $O_A(HJ^5(\log(2J))^C/K)$.
+The two generic variables allow ordinary completion at the zero anchor and joint completion of the
+inverse phase and smooth weight at the moving anchor when the displacement is small. At large
+displacement, the moving anchor is outside the window. Fixing a residue class modulo the complementary
+coordinate fixes the inverse phase, and derivative estimates bound the remaining reciprocal phase~\cite{RS,AdR}.
+With derivative order growing, the complete-model expansion also holds for
+$|d|\le H^{10^{-4}\log\log(2H)}$ with error $O(\exp(-b(\log(2H))^{3/4}))$ for an absolute $b>0$.
+The accompanying proof gives the cutoffs and sampling error for this range.
+
+Writing $xF(x)$ as the integral of the rectangular sum up to width $x$ gives a rectangular-width
+average over $[H,(1+\tau)H]$ for $\tau=H^{-\beta}$ with $0<\beta<\eta_A$.
+The complete-model error becomes $O_A(H^{-\eta_A+\beta})$, while the sampling error
+applies directly to the averaged indicator. At $|d|=H$ the moving anchor contributes the one-sided
+width term $-\tfrac12\kappa_d\log\tau$. The accompanying notes also extend both displacement
+ranges to compactly supported weights with weak derivative of bounded variation.
+
+For a fixed ratio, let the two gaps be $ak,bk$ with distinct positive integers $a,b$
+and average over $k\in\mathcal K$. There is one anchor at zero. At each odd prime
+write $B_p$ for the local mean there and put $\lambda_p=(1-1/p)B_p$. The value
+of $\lambda_p$ is $1$ if $p\mid ab$, $1+(p-1)/(p(p-2))$ if $p\nmid ab$ and
+$p\mid a-b$, and $1-(p-1)/(p(p-2)^2)$ otherwise. With the product $\kappa_{a,b}$
+and log sum $\mathcal L_{a,b}$ defined as above, the one-pole formula gives
+\[
+-\kappa_{a,b}\log H+1+(1-\gamma-\log(2\pi))\kappa_{a,b}+\mathcal L_{a,b}.
+\]
+The complete-model error is $O_{a,b,\beta}(H^{-\beta})$ for each $0<\beta<1/2$.
+Henriot's divisor estimate for three linear forms~\cite{Henriot} gives an added error
+$O_{a,b}(HJ^4(\log(2J))^C/K)$ for the sampled average.
 
 \section*{Acknowledgements and credit}
 The method is Kevin L.~Merdy's~\cite{Merdy}; the leading term for general fixed patterns is also in~\cite{Merdy2}, whose
 range of validity excludes the two-gap case of Section~\ref{sec:gaps2}. The extensions, checks, computations and the Lean
 formalisation were carried out with the AI assistant Claude (Anthropic); the second readings were done by a different
-Claude model. The author takes responsibility for the content. Earlier versions of these results appeared as the
+Claude model. The additions on growing gaps, weights, and the associated Lean results were developed with Codex (OpenAI). The author takes responsibility for the content. Earlier versions of these results appeared as the
 GeneralK notes v1.0--v1.4 (Zenodo).
 
+\clearpage
 \begin{thebibliography}{99}
+\bibitem{AdR} J.~Arias de Reyna, \emph{Explicit van der Corput's $d$-th derivative estimate}, arXiv:2407.02094 (2024).
 \bibitem{BC} S.~Bettin and V.~Chandee, \emph{Trilinear forms with Kloosterman fractions}, Adv. Math. (2018); arXiv:1502.00769.
 \bibitem{DM} C.~Dartyge and G.~Martin, \emph{Exponential sums with reducible polynomials}, Discrete Anal. 2019:15, 31~pp.; arXiv:1802.09090.
 \bibitem{DRZ} A.~Dong, N.~Robles and D.~Zeindler, \emph{Bilinear forms with Kloosterman fractions and applications}, preprint (2026), arXiv:2601.00292.
 \bibitem{Ga} P.~X.~Gallagher, \emph{On the distribution of primes in short intervals}, Mathematika 23 (1976), 4--9.
+\bibitem{GT} B.~Green and T.~Tao, \emph{Linear equations in primes}, Ann. of Math. 171 (2010), 1753--1850; arXiv:math/0606088.
+\bibitem{Henriot} K.~Henriot, \emph{Nair--Tenenbaum bounds uniform with respect to the discriminant}, arXiv:1102.1643 (2011).
 \bibitem{Ku1} V.~Kuperberg, \emph{Sums of singular series with large sets and the tail of the distribution of primes}, Q. J. Math. 74 (2023), 1457--1479; arXiv:2210.09775.
 \bibitem{Ku2} V.~Kuperberg, \emph{Sums of singular series along arithmetic progressions and with smooth weights}, Int. J. Number Theory 21 (2025), 53--74; arXiv:2301.06095.
 \bibitem{Merdy2} K.~L.~Merdy, \emph{A root-summed Fourier proof of weighted singular-series asymptotics for translated prime patterns}, preprint, Zenodo, 29 November 2026 (record 24649562).
@@ -721,5 +1111,7 @@ GeneralK notes v1.0--v1.4 (Zenodo).
 \bibitem{MS} H.~L.~Montgomery and K.~Soundararajan, \emph{Primes in short intervals}, Comm. Math. Phys. 252 (2004), 589--617.
 \bibitem{Pa} A.~Pascadi, \emph{Sums of Kloosterman fractions and applications}, preprint (2026), arXiv:2611.34917.
 \bibitem{Rios} Z.~Rios, \emph{Variance of prime $k$-tuples in short intervals: a singular-series identity, the rule $1-\delta^k/k!$, and three applications}, preprint, Zenodo, 22 November 2026, doi:10.5281/zenodo.24445291.
+\bibitem{RS} O.~Robert and P.~Sargos, \emph{A third derivative test for mean values of exponential sums with application to lattice point problems}, Acta Arith. 106 (2003), 27--39.
+\bibitem{Shiu} P.~Shiu, \emph{A Brun--Titchmarsh theorem for multiplicative functions}, J. Reine Angew. Math. 313 (1980), 161--170; doi:10.1515/crll.1980.313.161.
 \end{thebibliography}
 \end{document}

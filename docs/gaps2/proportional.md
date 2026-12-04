@@ -154,7 +154,7 @@ The Fourier coefficients of $D(T,s)$ are $c_\nu(\tau)=\sin^2(\pi\nu\tau)/(\pi^2\
 
 In each four-variable dyadic box sum over a variable $x=x_c$ of largest scale $M\gg Q^{1/4-o(1)}$, choosing a fixed tie rule. Group the boxes by that choice of $c$. Use the inverse phase above with the twist $e(\nu\theta_c\tau)$ retained in the common coefficient of each group. The sum over $\nu$ of the supremum and variation of $c_\nu(\tau)e(\nu\theta_c\tau)$ on an octave is $O_\Theta(\log(2J))$. The additional variation from the twist is $O_\Theta(|\nu|\tau_0^2)$ when $|\nu|\tau_0\le1$ and $O_\Theta(1/|\nu|)$ otherwise, where $\tau_0$ is the octave's lower endpoint. This retains the macroscopic phase with the same order of Fourier variation used for fixed gaps.
 
-For fixed other variables, the band, a partial upper endpoint, and all sector exclusions restrict $x$ to an interval. Expand $xv(x)=\sum_{d\mid x}g(d)$ and omit $d>Z$ by the bound above. Put $x=dt$. Separate the residue classes of $t$ modulo $\delta=La\prod_{p\mid m,\,p\mid\nu}p$, where $\delta\le Z^2$ for sufficiently large $H$. At generic primes dividing $m$ and avoiding $\nu$, the coefficient of the inverse phase is a unit, since the fixed root there differs from $c$. In each class of $t$, translate the class parameter modulo the remaining good modulus to obtain an ordinary inverse phase with unit numerator. A length bound $N\asymp X/(d\delta)+1\gg X/Z^3$ is available on a dyadic interval of scale $X$, where $X=M$. The unnormalized terms in the inverse-sum bound are nondecreasing in length, so the same $N$ can bound all subintervals for partial summation. The factor $1/x$ contributes $O(1/X)$, and summing the classes multiplies by at most $\delta$. Thus $\delta N/X\ll 1/d$, since $d\delta\ll X$. Summing over the retained $d$'s costs $O((\log J)^A)$ times the normalized bound, because $\sum |g(d)|/d\ll(\log J)^A$. [Dartyge–Martin, Lemma 8](https://arxiv.org/abs/1802.09090)
+For fixed other variables, the band, a partial upper endpoint, and all sector exclusions restrict $x$ to an interval. Expand $xv(x)=\sum_{d\mid x}g(d)$ and omit $d>Z$ by the bound above. Put $x=dt$. Terms with $(d,La m)>1$ are absent by coprimality. The convolution runs over all remaining $x$, since the weight itself vanishes at a forbidden prime. Separate the residue classes of $t$ modulo $\delta=La\prod_{p\mid m,\,p\mid\nu}p$, where $\delta\le Z^2$ for sufficiently large $H$. At generic primes dividing $m$ and avoiding $\nu$, the coefficient of the inverse phase is a unit, since the fixed root there differs from $c$. In each class of $t$, translate the class parameter modulo the remaining good modulus to obtain an ordinary inverse phase with unit numerator. A length bound $N\asymp X/(d\delta)+1\gg X/Z^3$ is available on a dyadic interval of scale $X$, where $X=M$. The unnormalized terms in the inverse-sum bound are nondecreasing in length, so the same $N$ can bound all subintervals for partial summation. The factor $1/x$ contributes $O(1/X)$, and summing the classes multiplies by at most $\delta$. Thus $\delta N/X\ll 1/d$, since $d\delta\ll X$. Summing over the retained $d$'s costs $O((\log J)^A)$ times the normalized bound, because $\sum |g(d)|/d\ll(\log J)^A$. [Dartyge–Martin, Lemma 8](https://arxiv.org/abs/1802.09090)
 
 Call a coordinate near-maximal if its dyadic scale is at least $M/Z^{20}$. Use the following cases for the three fixed factors, whose good parts omit primes dividing $\nu$.
 
@@ -179,6 +179,81 @@ For any fixed $B\ge0$, the same expansion holds uniformly for distinct positive 
 
 Thus the extra range changes the remainder estimates but does not change the four collision contributions in the expansion.
 
+## A subexponential range for the turning points
+
+Fix $0<\alpha<1/4$ and retain $J=\log(2H)$. The same expansion is uniform for
+distinct positive even gaps
+$$
+k_i\le H\exp(J^\alpha).
+$$
+The gain uses a short-interval divisor bound in the observed outer tail
+and a direct uniform estimate for the integral beyond the top retained octave.
+
+**Outer moduli.** Keep $Q_0=HJ^{70}$ and $K=J^{80}$.
+When $|c|\le 2H$, the shifted $\tau_{44}$ sum has the full-range bound
+$O(HJ^{43})$. Otherwise the arguments $|h-c|$ lie in an interval of length
+$2H$ at height $X\asymp |c|+H\le H\exp(O(J^\alpha))$.
+In particular $2H\ge X^{9/10}$ for sufficiently large $H$.
+[Shiu's short-interval theorem](https://geodesic.mathdoc.fr/item/JRAM_1980__313_152201/)
+applies to $\tau_{44}$ and gives $O(HJ^{43})$ there as well, since the prime
+value of $\tau_{44}$ is $44$. The same Hölder bound therefore controls the
+observed tail. The mean tail, lower cutoff and Fourier truncation are unchanged.
+
+**Convolution and assignment tails.** Choose a fixed $0<\sigma<\alpha$ and use
+$Z=\exp(C_\alpha J^\alpha)$. The bad-prime budget still gives
+$\sum_{p\in\mathcal B}\log p=O(J)$. Splitting the prime sum at $J$ gives
+$\sum_{p\in\mathcal B}p^{-1+\sigma}=O_\sigma(J^\sigma)$.
+At the lower end one may bound by the sum over all integers up to $J$.
+At the upper end, there are $O(J/\log J)$ primes and each contributes at most
+$J^{-1+\sigma}$. All the generic local terms have convergent $\sigma$-moment.
+Thus both the exceptional assignment tail and the harmonic-convolution tail
+at $Z$ are at most $\exp(-\sigma C_\alpha J^\alpha+O_\sigma(J^\sigma))$.
+Taking $C_\alpha$ sufficiently large absorbs the Fourier variation loss
+$\exp(O(J^\alpha))$ on the branches estimated by cancellation.
+The $1/3$-moment estimates remain $H^{o(1)}$.
+
+**Sectors and their upper integral edge.** The equidistribution estimate and
+density replacement still save a fixed power of $H$. The variation factor
+$O(1+T+|\theta|)$ on an octave is $H^{o(1)}$. In the discrete absolute majorant,
+$\log(2+|\theta|)=O(J^\alpha)$. Consequently the same cutoffs $m\le J^4$ and
+$n\le J^8$ still leave $o(1)$, using the absolute $1/3$-moment for $m$ and
+$\tau(n)/\varphi(n)\ll n^{-1/2}$ for the second cutoff.
+
+For a unit class $s=u/n$ with $n>1$ and $T_0\ge4n$, uniformly in the displacement,
+$$
+\int_{T_0}^{\infty}|D(T,s+\theta/T)|\,\frac{dT}{T}
+\ll \frac n{T_0}.
+$$
+To prove it, note that $|j+s|\ge1/n$. When $|\theta|\le2$ there are no tent
+contributions on $T>T_0$ and the bound follows from $1/T$.
+If $|\theta|\ge2$ a contributing $j$ has $j+s$ of the opposite sign to
+$\theta$. With $x=|j+s|$, its support in $T$ lies between
+$(|\theta|-1)/x$ and $(|\theta|+1)/x$. Its integral against $dT/T$
+is $O((|\theta|-1)^{-1})$. There are
+$O(1+(|\theta|+1)/T_0)$ admissible $j$, and if any occur then
+$|\theta|+1\ge T_0/n$. Summing the tent contributions and the $1/T$ term
+proves the bound. The uniform unit average has the same bound.
+Taking $T_0=J^{70}$ extends the compact-band integrals at cost
+$O(J^{-62})$ per retained companion modulus before the outer weights.
+The exact integrated constant is still $-w(\theta)\Lambda(n)/\varphi(n)$.
+
+**Transition boxes.** The counting of the exceptional boxes with at least three
+near-maximal coordinates is $O(J(\log Z)^2)$ per band. The bound
+$O(\log Z/J)$ for one exceptional dyadic factor is still valid.
+The smooth-part Rankin saving in its proof is now
+$\exp(-\Omega(J/\log Z))$, and the prime-harmonic estimates for the other cases
+have the same constants. As before, perform this split before the Fourier
+expansion. The two small absolute masses and the $O(\log J)$ bands give a
+total error $O(J^{4\alpha-1}(\log J)^C)=o(1)$. The good boxes save $Z^{-4}$,
+apart from polynomial factors in $J$, and absorb the larger twist.
+All tested prime-extraction intervals still have endpoints separated by
+powers of $H$, since $Z=H^{o(1)}$.
+
+Finally the anchor rescaling error is
+$O(H^{-1/3+o(1)}\exp(O(J^\alpha)))=o(1)$, and the tail of the evaluated anchor
+constant is controlled by the same assignment moment. This completes the
+uniform expansion in the stated range.
+
 ## A fixed-difference numerical check
 
 The existing sieve in [g2.cpp](g2.cpp) computes the sum using the full local table at the small primes and an estimated tail for the generic Euler product. The following cases use $H=10^6$ and $k_1-k_2=2$. The predicted values were evaluated independently from the local factors above, using primes up to $300{,}000$ for the generic products and including all special primes exactly. These comparisons test the formula at interior, boundary, and exterior collision points. The residuals are numerical evidence for the expansion.
@@ -190,3 +265,16 @@ The existing sieve in [g2.cpp](g2.cpp) computes the sum using the full local tab
 | 1,500,002 | 1,500,000 | −28.194921 | −28.193788 | −0.001134 |
 
 For a superlinear-window check, take $H=300{,}000$, $k_2=3{,}783{,}460\approx H\log H$, and $k_1=k_2+2$. The sieve gives $-24.336914$ and the expansion gives $-24.325965$, with a residual of $-0.010949$. These predictions can be evaluated with [check_proportional.py](check_proportional.py).
+
+## Fixed-gap coefficients for slowly growing unequal gaps
+
+For distinct positive even $k_i\le H/2$, put $K_*=\max(k_1,k_2)$.
+The transition estimate in the bounded moving range gives
+$O(J^{-1}(\log(2J))^C)$ for the remainder. The variation of the main terms
+from replacing every $\theta_c$ by zero costs
+$O((K_*/H)J(\log(2J))^C)$: the tent is Lipschitz, and
+$I(\theta)-I(0)=O(|\theta|(1+|\log|\theta||))$ for $|\theta|\le1/2$.
+The Euler coefficients carry at most powers of $\log(2J)$ from the
+exceptional primes. Consequently the fixed-gap formula
+$-\alpha\log H+\beta_{k_1,k_2}+o(1)$ holds uniformly for
+$k_i\le H/J^{1+\varepsilon}$ for any fixed $\varepsilon>0$.

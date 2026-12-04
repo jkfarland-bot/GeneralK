@@ -165,6 +165,324 @@ of $W'$ over one interval. Uniform convergence $W_j\to W$ gives distributional
 convergence of their second derivatives. The variation bound extends it to
 all continuous tests on $[L,R]$, including $|x-\theta|\log|x-\theta|$.
 
+The translated-tent argument also permits $|y|,k_i\le X\exp((\log(2X))^\alpha)$
+for fixed $0<\alpha<1/4$, using the same replacement of the collision position in
+the subexponential proof. Thus the weighted expansion extends to
+$k_i\le H\exp((\log(2H))^\alpha)$. On retained tent radii $t_j\ge J^{-B}$ apply
+the translated theorem with any fixed $\alpha'$ strictly between $\alpha$ and
+$1/4$, since the ratios of the gaps and centers to $X=t_jH$ absorb the additional
+power of $J$. The discarded short windows obey the same absolute bound: the
+product of the four nonzero shifts is $H^{4+o(1)}<H^5$ on the entire support.
+
 The continuous intersection length of the positive ranges in the two Goldbach sums is
 piecewise linear in the shift. Multiplying it by a tent gives a continuous piecewise
 quadratic weight, to which this formula applies after normalizing the length.
+
+
+At integral targets and shifts, the integer length differs from the continuous
+one by one on the set where the continuous length is positive. After dividing
+the length by $H$, its contribution to the centered singular-series statistic
+is $o(1)$ for comparable targets. To see this, surround the indicator of that
+interval by continuous piecewise linear minorants and majorants with transition
+strips of scaled length $\varepsilon$. Multiply by the tent. For fixed
+$\varepsilon$ these weights have a common support and signed second-derivative
+variation bound. Their weighted sums of $\rho$ have first-order terms given
+by their integrals, by (3) and ordinary Riemann summation. The two integrals
+differ by $O(\varepsilon)$. Positivity of $\rho$ squeezes the normalized
+integer-length correction between bounds differing by $O(\varepsilon)$,
+and then $\varepsilon\downarrow0$.
+
+## General weights in the averaged distant-gap model
+
+Fix $A>1$, $M\ge1$ and $V<\infty$. Let $W$ be continuous,
+supported in $[-M,M]$, and have weak derivative of bounded variation
+with $|dW'|(\mathbb R)\le V$. This section does not assume reflection
+symmetry. For a nonzero even integer $|d|\le H^A$, use the
+complete local model $\rho_d^{\mathrm{av}}$ and the coefficients
+$\kappa_d,\mathcal L_d$ from [the averaged fixed-difference
+expansion](averaged-fixed-difference.md). Set $\theta_c=c/H$ and
+
+$$
+\mathcal A_W(\theta)=\frac12\int_{\mathbb R}
+ |u-\theta|\log|u-\theta|\,dW'(u),\qquad 0\log0=0.
+$$
+
+There exists $\eta_A>0$ depending only on $A$ such that, uniformly
+under the stated support and variation bounds,
+
+$$
+\begin{aligned}
+\sum_{h\notin\{0,d\}}W(h/H)(\rho_d^{\mathrm{av}}(h)-1)
+={}&-\kappa_d\log H\sum_{c\in\{0,d\}}W(\theta_c)\\
+&+\sum_{c\in\{0,d\}}\left[
+ \bigl(1+\mathcal L_d+(1-\gamma-\log(2\pi))\kappa_d\bigr)W(\theta_c)
+ -\kappa_d\mathcal A_W(\theta_c)
+ \right]
+ +O_{A,M,V}(H^{-\eta_A}).
+\end{aligned}
+$$
+
+If even $k$ is sampled in $[K,2K]$ and the two gaps are $k+d,k$,
+the same formula holds for the sampled weight average with additional
+error $O_{A,M,V}(HJ_K^5(\log J_K)^C/K)$, where
+$J_K=\log(2K)$ and $K\ge 2((M+1)H+|d|)$.
+The two other collision shifts are outside the support.
+
+### Translated tents at retained radii
+
+For a physical radius $X$ and real center $B$, the CRT equation
+is unchanged. Write $q=2axy$ as in the uniform fixed-difference
+proof and $T=q/X$. For a residue with root $u$, the translated
+tent discrepancy is $D(T,(u-B)/q)$.
+For the coordinate at $c\in\{0,d\}$ the phase is
+
+$$
+\frac{c-B}{q}+\frac{(u_b-c)/(2a)}{y}\bar x\pmod 1,\qquad b=2ay ,
+$$
+
+where $u_b$ is the inherited root. Since $2a$ divides both anchors,
+the reduced modulus remains $y$, and the inverse numerator remains
+a unit modulo $y$. The term shared by the two pure families is
+$D(2a/X,-B/(2a))$, which is $O(a/X)$ uniformly in $B$.
+The complete integer tent has total mass $X+D(1/X,-B)$,
+so its discrepancy costs $O(1/X)$ uniformly as well.
+
+First suppose $|d|\le H^{5/4}$ and fix $1/4<\delta_1<1$.
+Use the power cutoffs and the three
+central estimates in the [uniform fixed-difference
+proof](averaged-fixed-difference.md#uniformly-growing-differences)
+with $X$ in place of $H$ and with $\delta_1$ as the bound on the
+moving phases. Choose $0<\sigma<(1-\delta_1)/2$ and
+$1/3<r_0<(1-\delta_1/3)/2$. The translated proof is uniform when
+
+$$
+|B|/X\le X^\lambda,\qquad |d-B|/X\le X^{\delta_1},\qquad
+0<\lambda<\min\bigl(\delta_1,\sigma/4,(3r_0-1)/4\bigr).
+$$
+
+For the first central case, where the coordinate at $0$ has
+scale at least $X^{r_0}$, ordinary completion still suffices.
+On a band of total moduli, for $|\nu|\le X^{3\varepsilon}$
+the added twist variation costs at most $O(X^{\lambda+4\varepsilon})$
+since $q\ge X^{1-\varepsilon}$. Thus the two exponents after summing
+frequencies are at most $-\sigma/2+\lambda+9\varepsilon$ and
+$(1-3r_0)/2+\lambda+23\varepsilon/2$.
+They are negative for sufficiently small fixed $\varepsilon$.
+In the other central cases replace $d$ by $d-B$ in the
+real phase. Joint completion and the third derivative test use
+only its magnitude. The adaptive class and density truncations,
+spike integral tails, and pure dilation errors use the bound
+$X^{\delta_1}$ for both displacements. The exceptional assignments
+and the central convolution divisors are discarded against the raw
+bounded kernel before Fourier expansion, so neither tail carries
+the twist.
+
+The observed outer tail needs a shifted divisor estimate on the
+physical support $|h-B|<X$. For each $c\in\{0,d\}$, if
+$|B-c|\le2X$ the nonzero arguments $|h-c|$ lie in the full range
+up to $3X$. Otherwise they lie in an interval of length $2X$
+with endpoint $Y=O(X^{1+\delta_1})$. Because $\delta_1<1$,
+$2X\ge Y^{1/2}$ for all sufficiently large $X$. Thus the sums
+of $\tau_{16}(|h-c|)$ are $O(X(\log(2X))^{15})$ in either
+case, by the full-range estimate or Shiu. This is the estimate
+for the full observed range before imposing the modulus cutoff.
+Cauchy–Schwarz then gives the same upper tail saving as in the
+untranslated proof. The same argument with $\tau_4$ is available
+for the shifted sampling estimates. [Shiu, Theorem 1](https://geodesic.mathdoc.fr/item/JRAM_1980__313_152201/)
+
+Consequently the translated tent has a power-saving uniform
+expansion with the scales $\log X$ and $(c-B)/X$:
+
+$$
+\sum_{h\notin\{0,d\}}w((h-B)/X)(\rho_d^{\mathrm{av}}(h)-1)
+=\sum_{c\in\{0,d\}}\left[
+w(z_c)\bigl(1+\mathcal L_d-\kappa_d(\log X+\gamma)\bigr)
++\kappa_d I(z_c)\right]+O(X^{-\eta_1}),\qquad z_c=(c-B)/X .
+$$
+
+Here $\eta_1>0$ depends only on the fixed margins
+$\delta_1,\lambda,\sigma,r_0$ and the chosen cutoffs.
+
+### Translated tents at large displacements
+
+Suppose $H^{5/4}\le|d|\le H^A$, $|B|\ll_M H$ and
+$H^{1-\upsilon}\le X\ll_M H$, with a sufficiently small fixed
+$\upsilon>0$. Then $d$ is outside the translated support. The
+pure family is the one at zero, and $x_d=1$ characterizes it.
+For $x_d>1$ the class cannot contain zero, so the rest is the
+raw discrepancy. The term at the other anchor in the displayed
+translated expansion reduces to $\kappa_d I((d-B)/X)$, which
+is $O(H^{-1/4}(\log\log(3H))^C)$ and can be restored after
+estimating the raw sum. Here we used $I(z)=O(1/|z|)$ for $|z|\ge2$.
+
+Use the [large-displacement proof for centered
+tents](averaged-fixed-difference.md#large-displacements) with $X$
+as the scale. Fix $\varepsilon=10^{-3}$ for the power cutoffs
+and choose $\upsilon$ so that $|B|/X\le X^\lambda$ with a fixed
+$\lambda<1/40$. The zero-anchor sector $x_d\le Q^{1/5}$
+uses displacement $-B/X$ and the adaptive class and density
+truncations. The class scale ratio is at least
+$X^{1-2/5-\lambda-2\varepsilon}$, so that replacement still saves
+a fixed power. The zero pure dilation error is bounded by
+$X^{-\beta+\lambda(1-\beta)+\beta\varepsilon+o(1)}$, for instance
+with $\beta=1/4$. The spike integral bound applies at the upper
+sector edge. The zero-anchor constants therefore have the same
+functions of $-B/X$ as in the translated formula.
+
+Outside this sector use ordinary completion in the boxes with
+$X_0\ge X^{2/5}$, retaining the extra twist from $-B$. Here
+$X_0$ denotes the scale of the zero coordinate. Both normalized
+completion terms save $X^{-1/10}$ before the cutoff losses.
+After summing the frequencies and accounting for the twist,
+the two exponents are bounded by $-1/10+\lambda+9\varepsilon$
+and $-1/10+\lambda+23\varepsilon/2$, both negative.
+
+When $X_0<X^{2/5}$, fix the actual zero coordinate $x_0$ and
+split the moving coordinate $x_d=r(t_0+x_0j)$ into classes
+modulo the full $x_0$. The inverse term is constant in each
+class, so the real phase for the derivative test is
+
+$$
+f(j)=\frac{\nu(d-B)}{2a x_0\,r(t_0+x_0j)},\qquad
+L_*=\frac{X_d}{r x_0},\qquad
+V_*=\frac{|\nu(d-B)|}{2a x_0X_d},
+$$
+
+where $X_d$ is the scale of the moving coordinate. With
+the power cutoffs, $L_*\gg X^{1/5-3\varepsilon}$ and
+$V_*\gg X^{1/4-\varepsilon}$. For fixed $A$, take $A'=2A$,
+so $V_*\ll X^{A'-1+4\varepsilon}$ once $\upsilon<1/4$.
+Choose derivative order $m=\max(3,\lceil6(A'+1)\rceil)$.
+On the defining octave the derivative bounds
+$\lambda_m\le |f^{(m)}|\le\Lambda_m$ satisfy
+$\Lambda_m\le m!V_*/L_*^m$,
+$\Lambda_m/\lambda_m\le2^{m+1}$, and
+$\lambda_m L_*^m\ge2^{-m-1}m!V_*$.
+As in the centered proof these give
+$\Lambda_m^2/\lambda_m\ll X^{-1+o(1)}$ and
+$\lambda_m L_*^m\gg X^{1/4-\varepsilon}$.
+The derivative test then saves a power of $X$ after normalizing
+by $L_*$, on every partial interval. Summing the classes and
+restoring the harmonic weight costs $O(1/r)$. The tent
+coefficients and their octave variations are $O(1/|\nu|)$,
+so summing the frequencies costs only $O(\log X)$.
+[Arias de Reyna, Theorem 11](https://arxiv.org/html/2407.02094v1#S4)
+
+For fixed $A$, the full shifted $\tau_{16}$ sums on the
+translated support of length $2X$ still satisfy the bound
+$O_A(X(\log X)^{15})$. For an argument near zero use the
+full range through $3X$. Else the interval endpoint is at
+most $O(X^{2A})$, and Shiu applies with exponent $1/(4A)$.
+The exceptional-prime logarithmic budget is $O_A(\log X)$.
+These estimates supply the same power-saving outer and
+assignment tails. Thus the translated expansion displayed
+above also holds for the large-displacement split, with
+some power saving depending only on $A$.
+
+### Power truncation of the tent representation
+
+Use the dyadic interpolants described above on a fixed interval
+containing the support. At level $j$ their difference is a sum
+of translated tents of scaled radius $t_j$, with total absolute
+coefficient at most $Vt_j$. Their physical centers are $O_M(H)$
+and their physical radii are $X=t_jH$. Choose a fixed
+$\upsilon>0$ sufficiently small that
+
+$$
+\frac{\upsilon}{1-\upsilon}<\lambda,\qquad
+\frac{1/4+\upsilon}{1-\upsilon}<\delta_1 .
+$$
+
+For every retained $t_j\ge H^{-\upsilon}$ the required center
+bound holds uniformly for large $H$, and the small-displacement
+phase bound holds when $|d|\le H^{5/4}$. In particular
+$X\ge H^{1-\upsilon}$. Summing the retained errors gives a fixed
+power saving in both displacement ranges.
+
+For omitted $t_j<H^{-\upsilon}$ use a bound for arbitrary
+translated radii, including radii below one. Fix $|B|\ll_M H$
+and $0<X\ll_M H$. If a nonexcluded observed shift contributes
+to the exact CRT expansion, then $ax\mid h$ and $y\mid h-d$.
+In particular $q=2axy\le2|h||h-d|\ll H^{A+1}<H^{A+2}$
+for large $H$. Up to $H^{A+2}$ each translated discrepancy and
+each excluded weight is bounded by one. The total weight mass
+is $O_A((\log(2H))^2(\log\log(3H))^C)$ from the two generic
+variables and the exceptional assignment mass. Above $H^{A+2}$
+only the subtracted mean remains, after removing the excluded
+points. It has dyadic weight $O(X(1+\log q)/q)$ times the
+exceptional mass. The two baseline exclusions and complete
+integer tent discrepancy are bounded. This proves the same
+polylogarithmic bound for the complete-model statistic for all
+such centers and radii, uniformly in $d$.
+
+The absolute coefficient mass below the cutoff is $O(VH^{-\upsilon})$,
+so the omitted true statistics have a power saving.
+The omitted model terms do as well, since $I$ is bounded,
+$\kappa_d,\mathcal L_d$ are at most fixed powers of $\log\log(3H)$,
+and
+$\sum_{t_j<H^{-\upsilon}}t_j(1+|\log t_j|)\ll H^{-\upsilon}\log(2H)$.
+For each retained basis tent use $\log X=\log H+\log t_j$
+and the identity for $\mathcal A_T$ above. The full series of
+these archimedean terms represents $\mathcal A_W$ by the
+weak convergence of the interpolant second derivatives.
+The explicit tail bound on the basis terms also gives
+uniformity as the anchor positions vary with $H$.
+This proves the claimed formula with a power saving after
+slightly decreasing $\eta$.
+
+Finally, the sampled-to-complete comparison applies directly to
+$W(h/H)$. Its proof bounds the absolute per-shift errors and
+needs only bounded weights supported on $|h|\le MH$. The weak
+derivative assumption is used for the complete-model expansion.
+The fixed support and variation bounds give a uniform sup norm
+for $W$. This avoids a loss from applying the sampling comparison
+separately at every tent radius.
+
+### Superpolynomial displacements
+
+The same formula is uniform for $|d|\le H^{10^{-4}\log J}$,
+where $J=\log(2H)$, with complete-model error
+$O_{M,V}(\exp(-bJ^{3/4}))$ for an absolute $b>0$.
+Use the preceding small-displacement proof through $H^{5/4}$.
+Above $H^{5/4}$ use the retained translated radii with the
+same fixed small $\upsilon,\lambda,\varepsilon$. The support
+$|h-B|<X$ gives $|h|=O_M(H)$ and
+$|h-d|\le H^{10^{-4}\log J+o(1)}$. For nonzero arguments,
+$n\ge\omega(n)!$ gives $\omega(|h|)=o(J)$ and
+$\omega(|h-d|)\le2\cdot10^{-4}J$ for large $H$.
+Thus the observed first-moment product in the upper tail is
+at most $H^{2\cdot10^{-4}\log4+o(1)}$ per shift.
+The factor $X^{-\varepsilon}$ from the outer cutoff absorbs
+this, since $X\ge H^{1-\upsilon}$ and $\varepsilon=10^{-3}$.
+This uses the uncut shifted interval, with $O(X)$ possible
+observed shifts. The exceptional-prime logarithmic budget is
+$O(J\log J)$, so the zero-moment masses are still bounded by
+powers of $\log J$ and the fixed positive moment masses
+are $\exp(o(J))$.
+
+For the real reciprocal phase in the small-$X_0$ branch set
+$A'=2\cdot10^{-4}\log J$ and again take
+$m=\max(3,\lceil6(A'+1)\rceil)$. The same scale inequalities
+hold when $\upsilon<1/4$. In particular $\log(m!)=o(J)$,
+$\Lambda_m^2/\lambda_m\ll X^{-1+o(1)}$, and
+$\lambda_m L_*^m\gg X^{1/4-\varepsilon}$.
+The derivative-test constants are bounded independently of
+$m$, and $2^m\ll J^{1/4}$. The normalized real-phase sum is
+therefore $O(\exp(-b_0J^{3/4}))$ for an absolute $b_0>0$.
+The remaining branches save powers. For the omitted radii
+use the cutoff $H^{2+10^{-4}\log J}$ in the exact discrepancy
+bound. Its logarithm is $O(J\log J)$, so the combined weight
+mass is still polylogarithmic in $H$. The dyadic coefficient
+tail keeps a power saving.
+
+For $|d|\ge H^{5/4}$ the sampled comparison adds
+$O_{M,V}(H^{1+1/100}J_K^3(\log J_K)^C/K)$ under the same
+condition on $K$. To see the uniformity on the support of $W$,
+the midpoint $2h=d$ lies outside $|h|\le MH$ for large $H$.
+The two variable shifted divisor factors have averaged bound
+$O(J_K^2(\log J_K)^C)$ as in the fixed-difference comparison.
+For the two fixed factors, $f(h-d)\le H^{2\cdot10^{-4}\log2+o(1)}$
+by the factorial estimate and
+$\sum_{0<|h|\le MH}f(h)\ll_M HJ(\log J)^C$.
+The complete residue terms obey the same bound.
+The comparison again applies to $W$ directly.

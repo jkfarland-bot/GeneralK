@@ -1,4 +1,4 @@
-"""Compare the proposed moving-gap asymptotic with the existing g2 sieve."""
+"""Compare the moving-gap expansion with the existing g2 sieve."""
 
 import argparse
 import csv
@@ -23,7 +23,7 @@ def primes_up_to(limit):
 
 
 def prime_factors(n):
-    """Factor an offset whose size is at most a constant times the window."""
+    """Return the distinct prime divisors of a positive offset."""
     factors = set()
     p = 2
     while p * p <= n:
@@ -48,7 +48,7 @@ def x_log_x(x):
     return 0.0 if x == 0 else x * math.log(x)
 
 
-def predict(k1, k2, window, primes):
+def collision_coefficients(k1, k2, primes):
     collisions = (0, k1 - k2, k1, -k2)
     exceptional = {2, 3}
     for n in (k1, k2, abs(k1 - k2), k1 + k2):
@@ -57,17 +57,7 @@ def predict(k1, k2, window, primes):
     good = [p for p in primes if p not in exceptional]
     good_product = math.exp(math.fsum(math.log1p(-1 / (p - 2) ** 2) for p in good))
     good_log_sum = math.fsum(-math.log(p) / ((p - 1) * (p - 3)) for p in good)
-
-    terms = []
-    logarithm = math.log(window)
     for c in collisions:
-        theta = c / window
-        weight = max(0.0, 1.0 - abs(theta))
-        scale_log = (
-            x_log_x(abs(theta - 1)) / 2
-            + x_log_x(abs(theta + 1)) / 2
-            - x_log_x(abs(theta))
-        )
         factors = {p: lambda_factor(k1, k2, c, p) for p in exceptional}
         kappa = good_product * math.prod(factors.values())
         exceptional_log_sum = math.fsum(
@@ -75,11 +65,25 @@ def predict(k1, k2, window, primes):
             * math.prod(other for q, other in factors.items() if q != p)
             for p, local in factors.items()
         )
+        yield c, kappa, kappa * good_log_sum + exceptional_log_sum
+
+
+def predict(k1, k2, window, primes):
+    logarithm = math.log(window)
+    terms = []
+    for c, kappa, local_log_sum in collision_coefficients(k1, k2, primes):
+        theta = c / window
+        weight = max(0.0, 1.0 - abs(theta))
+        scale_log = (
+            x_log_x(abs(theta - 1)) / 2
+            + x_log_x(abs(theta + 1)) / 2
+            - x_log_x(abs(theta))
+        )
         terms.append(
             weight - scale_log * kappa
             + weight * (
-                kappa * (1 - EULER_GAMMA - math.log(2 * math.pi) - logarithm + good_log_sum)
-                + exceptional_log_sum
+                kappa * (1 - EULER_GAMMA - math.log(2 * math.pi) - logarithm)
+                + local_log_sum
             )
         )
     return math.fsum(terms)
