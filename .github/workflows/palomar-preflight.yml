@@ -1,0 +1,22 @@
+name: Palomar full preflight
+run-name: Palomar full preflight for a1fedfa
+
+on:
+  push:
+    branches: [codex/palomar-full-preflight]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: jkfarland-bot/GeneralK
+      commit: a1fedfad90040dc2d2eba7e92f09f35d7f31c9d8
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: gkpreflight1
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I have approval from a responsible author or maintainer"}'
