@@ -12,3 +12,7 @@ public import Model.Rho
 public import Model.Fact
 public import Model.Merdy
 public import Model.Reduction
+public import Model.Shape
+public import Model.Mult
+public import Model.Weights
+public import Model.Masses

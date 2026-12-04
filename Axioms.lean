@@ -26,3 +26,12 @@ open HypT
 #print axioms MS.exact_reduction
 #print axioms MS.class_sum
 #print axioms MS.sum_Sset_filter
+#print axioms MS.Dlat_formula
+#print axioms MS.Dlat_abs_le
+#print axioms MS.Dlat_lip_s
+#print axioms MS.Dlat_lip_t
+#print axioms MS.summable_of_local
+#print axioms MS.summable_e1_v
+#print axioms MS.summable_e2_u
+#print axioms MS.mass_u_dyadic
+#print axioms MS.mass_v_dyadic
