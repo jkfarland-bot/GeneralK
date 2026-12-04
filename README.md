@@ -115,16 +115,21 @@ the infinite product into a generic baseline and a finite correction and
 proves the mean-one identity for each finite truncation. The exact weighted
 residue expansion is in `Model/UnequalGapReduction.lean`, with its CRT classes
 and shifted tent sums in `Model/UnequalGapSelectedLattice.lean`.
+`Model/UnequalGapWindow.lean` gives the exact lattice formula for
+the full Euler correlation on each exceptional residue class.
 `Model/FiniteResidueMean.lean` bounds residue sampling errors, and
 `Model/TentWidth.lean` gives the exact identity for rectangular-width averages.
 
 ## Growing gaps, test weights, and Goldbach averages
 
-- [Moving unequal gaps](docs/gaps2/proportional.md) gives the uniform expansion for distinct positive even gaps up to $H\exp((\log(2H))^\alpha)$ for any fixed $0<\alpha<1/4$. It includes a reproducible sieve check.
-- [Moving single gaps](docs/phase3/logarithmic-range.md) gives the same subexponential range for the expansion at a common gap.
+- [Moving unequal gaps](docs/gaps2/proportional.md) gives the uniform expansion for distinct positive even gaps up to $H\exp(J^{1/4}/(\log J)^B)$ with $J=\log(2H)$ and fixed $B>5/4$. It includes a reproducible sieve check.
+- [Moving single gaps](docs/phase3/logarithmic-range.md) gives the corresponding expansion at a common gap with fixed $B>3/4$.
 - [Averages over distant gaps](docs/gaps2/averaged-far-gaps.md) gives the averaged asymptotic for independently sampled gaps and the quadratic logarithmic polynomial for a shared gap.
 - [Distant gaps in a fixed ratio](docs/gaps2/averaged-scaled-gaps.md) gives the one-pole expansion for gaps $ak,bk$ sampled through a common even $k$.
+- [Distant gaps with a common affine parameter](docs/gaps2/averaged-affine-gaps.md) extends the one-pole expansion to $ak+u,bk+v$, including vanishing logarithmic coefficients.
+- [A limit law at proportional gaps](docs/gaps2/proportional-gap-limit-law.md) gives the distribution and moments of the logarithmic coefficient for two independently sampled proportional gaps.
 - [Distant gaps with a prescribed difference](docs/gaps2/averaged-fixed-difference.md) gives a power-saving expansion in every fixed polynomial range and a stretched-exponential error bound in a superpolynomial range for the complete model.
+- [Primorial differences](docs/gaps2/primorial-difference-obstruction.md) give a limit on uniformity through a hybrid Euler product and the Dickman distribution.
 - [Rectangular-window averages](docs/gaps2/rectangular-average.md) gives shrinking-width formulas and the endpoint profile, including power-shrinking widths for distant gaps with a prescribed difference.
 - [Larger fixed patterns](docs/gaps2/higher-patterns.md) evaluates the extracted coefficients and identifies several unconditional cases beyond prime pairs.
 - [General test weights](docs/gaps2/smooth-weights.md) extends the moving-gap and prescribed-difference formulas to translated tents and compactly supported weights whose weak derivative has bounded variation.

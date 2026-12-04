@@ -70,6 +70,14 @@ For fixed gaps, all four collisions eventually lie strictly inside. This gives
 a logarithmic-width average of the sharp cutoff with constant
 $\sum_c[1+\mathcal L_c-\kappa_c(\gamma+\log(2\pi))]$.
 
+At the logarithmically trimmed boundary
+$k_i\le H\exp(J^{1/4}/(\log J)^B)$, with fixed $B>5/4$,
+the unequal-gap proof gives a remaining error
+$O((\log J)^{5-4B})$ from the exceptional boxes, with all
+other errors smaller by a fixed power of $J$.
+Formula (1) therefore also holds there with
+$\eta=(\log J)^{-\beta}$ for $0<\beta<4B-5$.
+
 ## Power-shrinking width for distant gaps with a prescribed difference
 
 Sample even $k\in[K,2K]$ with gaps $k+d,k$. Fix $A>1$ and let
@@ -129,3 +137,43 @@ complete-model remainder by this width leaves a remainder of
 the same stretched-exponential order with a smaller constant
 in the exponent. The direct sampling estimate for the averaged
 indicator remains the one in the prescribed-difference theorem.
+
+## Fluctuations at individual integer widths
+
+For each fixed pair of distinct positive even gaps, there are
+infinitely many integers $H$ for which
+
+$$
+S(H+1)-S(H)\gg_{k_1,k_2}\log\log H.
+$$
+
+In particular, for every fixed $A\in\mathbb R$ the remainder
+$S(H)+A\log H$ has absolute value $\gg_{k_1,k_2}\log\log H$
+along a sequence of integer widths.
+
+To construct the widths, take $L$ to be the fixed exceptional
+prime product from the [unequal-gap expansion](proportional.md).
+At each prime of $L$, the mean-one local identity supplies a
+residue with positive local ratio. Choose a residue $l\bmod L$
+having all these values. Let $P_Y$ be the product of the primes
+$p\le Y$ with $p\nmid L$. Choose $m_Y$ in $[L,2L)$ with
+$P_Ym_Y\equiv l\bmod L$, and set $H_Y=P_Ym_Y$.
+
+At a generic prime the local factor is the positive baseline
+$p(p-4)/(p-2)^2$ times a factor at least one. Each prime
+in $P_Y$ adds the factor $1+1/(p-4)$ at the zero label.
+The generic baseline product is positive. Consequently
+
+$$
+\rho(H_Y)\gg_{k_1,k_2}\prod_{\substack{p\le Y\\p\nmid L}}
+\left(1+\frac1{p-4}\right)\gg_{k_1,k_2}\log Y
+\gg_{k_1,k_2}\log\log H_Y.
+$$
+
+The middle estimate follows from the Mertens prime product,
+since the ratio of each displayed factor to $(1-1/p)^{-1}$
+is $1+O(p^{-2})$. For sufficiently large $Y$ the two shifts
+$H_Y,-H_Y$ avoid every excluded collision. The difference of
+the sharp sums is exactly $\rho(H_Y)+\rho(-H_Y)-2$.
+Nonnegativity of the singular-series factors gives the lower
+bound. Adding $A\log H$ changes the difference by $O_A(1/H)$.

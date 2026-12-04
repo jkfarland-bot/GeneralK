@@ -174,6 +174,15 @@ $1/4$, since the ratios of the gaps and centers to $X=t_jH$ absorb the additiona
 power of $J$. The discarded short windows obey the same absolute bound: the
 product of the four nonzero shifts is $H^{4+o(1)}<H^5$ on the entire support.
 
+The same interpolation reaches the logarithmically trimmed boundary
+$k_i\le H\exp(J^{1/4}/(\log J)^B)$ for fixed $B>5/4$.
+On retained radii $X=t_jH\ge HJ^{-B_0}$ choose a fixed
+$5/4<B'<B$ for the translated-tent estimate. Dividing the gaps
+and centers by $X$ adds only $O(\log J)$ to the logarithmic
+displacement, and $J_X=\log(2X)=J+O(\log J)$. The margin between
+$B'$ and $B$ absorbs both changes. The argument for the discarded
+radii remains valid since $k_i\le H^{1+o(1)}$.
+
 The continuous intersection length of the positive ranges in the two Goldbach sums is
 piecewise linear in the shift. Multiplying it by a tent gives a continuous piecewise
 quadratic weight, to which this formula applies after normalizing the length.
@@ -196,8 +205,8 @@ and then $\varepsilon\downarrow0$.
 
 Fix $A>1$, $M\ge1$ and $V<\infty$. Let $W$ be continuous,
 supported in $[-M,M]$, and have weak derivative of bounded variation
-with $|dW'|(\mathbb R)\le V$. This section does not assume reflection
-symmetry. For a nonzero even integer $|d|\le H^A$, use the
+with $|dW'|(\mathbb R)\le V$. The weight may be asymmetric.
+For a nonzero even integer $|d|\le H^A$, use the
 complete local model $\rho_d^{\mathrm{av}}$ and the coefficients
 $\kappa_d,\mathcal L_d$ from [the averaged fixed-difference
 expansion](averaged-fixed-difference.md). Set $\theta_c=c/H$ and

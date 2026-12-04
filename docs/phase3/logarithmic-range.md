@@ -174,15 +174,18 @@ errors, since $\mathfrak S(k)$ grows at most as a fixed power of $\log J$.
 
 ## Subexponential range
 
-Fix $0<\alpha<1/4$. The expansion at the start of this note holds uniformly
-for positive even $k\le H\exp(J^\alpha)$. Keep the modulus band
-$H_i/J^4<q\le H_iJ^{70}$ and the Fourier cutoff $K=J^{80}$. Choose a fixed
-$0<\sigma<\alpha$ and put $Z=\exp(C_\alpha J^\alpha)$ for a sufficiently
-large constant $C_\alpha$.
+The expansion at the start of this note holds uniformly, for every fixed
+$B>3/4$, for positive even $k\le H\exp(J^{1/4}/(\log J)^B)$.
+This includes every fixed range $k\le H\exp(J^\alpha)$ with
+$0<\alpha<1/4$. Write $U=\log_+(k/H)$, assume $U\le J^{1/4}$,
+and fix $0<\sigma<1/4$. Set $S=1+U+J^\sigma$ and
+$Z=\exp(C_\sigma S)$ for a sufficiently large fixed constant.
+Keep the modulus band $H_i/J^4<q\le H_iJ^{70}$ and the Fourier
+cutoff $K=J^{80}$.
 
 The observed outer tail still uses the three $\tau_{64}$ sums. For $k\le2H$
 the arguments have size $O(H)$. For $k>2H$ the shifted arguments lie in
-intervals of length $2H$ at height $X\asymp k+H\le H\exp(O(J^\alpha))$.
+intervals of length $2H$ at height $X\asymp k+H\le H\exp(O(1+U))$.
 In particular $2H\ge X^{9/10}$ for large $H$. Each shifted sum is
 $O(HJ^{63})$ by Shiu's theorem with multiplicative weight $\tau_{64}$.
 The Hölder argument therefore gives $O(J^{-7})$ for the observed tail with
@@ -193,7 +196,7 @@ The fixed Rankin moment at $\sigma$ gives
 
 $$
 \sum_{a_k>Z}u'(a_k)+\sum_{d>Z}\frac{|g_k(d)|}{d}
-\ll_\sigma \exp\bigl(-\sigma C_\alpha J^\alpha+O_\sigma(J^\sigma)\bigr).
+\ll_\sigma \exp\bigl(-\sigma C_\sigma S+O_\sigma(J^\sigma)\bigr).
 $$
 
 Indeed $\sum_{p\mid k}\log p=O(J)$ and hence
@@ -248,7 +251,7 @@ $q_2=p$ with $q_2/N\ll Z^{-87}$, and $q_1$ lies between a constant
 times $Z^{99}$ and a constant times $M^2/Z^{100}$ as in E1.
 The Dartyge–Martin bound thus gives a power of $Z$ here as well.
 The divisor weights on the fixed coordinates cost at most a fixed
-power of $J$, so with large $C_\alpha$ these savings absorb the moving
+power of $J$, so with large $C_\sigma$ these savings absorb the moving
 variation. [Merdy, Appendix A.4–A.5](https://zenodo.org/records/24741964)
 
 The two exceptional absolute terms are determined by the box and the
@@ -281,19 +284,29 @@ For a fixed $a_k$ and modulus band, choose the largest dyadic index
 in $O(J)$ ways and two near-maximal indices in $O((\log Z)^2)$ ways.
 The product constraint leaves only a bounded number of choices
 for the fourth. Bound $D$ by one in the two absolute terms, use the
-two bad masses, and sum over the $O(\log J)$ bands. The $a_k$ weights
-have total mass at most a fixed power of $\log J$. The resulting bound is
+two bad masses, and sum over the $O(\log J)$ bands. The total
+$a_k$ mass is $O(\log J)$, by comparing
+$1+u'(p)=1+1/(p-2)$ with $(1-1/p)^{-1}$ up to a convergent
+Euler product. For $p\le J^2$ this gives $O(\log J)$, and for
+$p>J^2$ the prime budget gives a bounded product. The generic
+Euler prefactor in the lattice reduction is bounded. The
+conversion to the normalized formula also multiplies by
+$\mathfrak S(k)$, whose reciprocal-prime product gives
+$\mathfrak S(k)\ll\log J$ by the same split.
+Including the factor $O(\log J)$ for the bands, the resulting
+error in the normalized formula is
 
 $$
-O\!\left(\frac{(\log Z)^4}{J}(\log J)^C\right)
-=O\!\left(J^{4\alpha-1}(\log J)^C\right)=o(1).
+O\!\left(\frac{S^4}{J}(\log J)^3\right).
 $$
 
 In the moving sectors, class averaging and density replacement still
 save a fixed power of $H$ since $Z$, the moving position and the kernel
 variation are all $H^{o(1)}$. The $1/3$-moment of the companion weights
-makes the part $n>J^{20}$ negligible even with the factor
-$\log(2+\theta)=O(J^\alpha)$. For the retained $n>1$, the
+makes the part $n>J^{20}$ cost
+$O((1+U)J^{-20/3}(\log J)^C)$ after the outer weights,
+including the factor $\log(2+\theta)=O(1+U)$.
+For the retained $n>1$, the
 [unit-phase spike estimate for distinct gaps](../gaps2/proportional.md#a-subexponential-range-for-the-turning-points)
 gives an absolute upper integral tail $O(n/J^{70})$ uniformly in
 $\theta$. This is $O(J^{-50})$ before the outer weights. The lower
@@ -302,11 +315,16 @@ again evaluated by the same complete moving unit integral.
 
 The two-pole model error depends on $k$ only through the moment derived
 above and remains power-saving in $H$. For the one-pole moving families,
-the rescaling error is $O(H^{-1/3+o(1)}\exp(O(J^\alpha)))$.
-The centered pure-family mass is $O(J)$ since $\log(2+\theta)=O(J^\alpha)$.
+the rescaling error is $O(H^{-1/3+o(1)}\exp(O(U)))$.
+The centered pure-family mass is $O(J)$ since $\log(2+\theta)=O(1+U)$.
 The fixed Rankin bound therefore controls the omitted pure assignments,
 and restoring the evaluated arithmetic constants uses $\log a_k=O(J)$.
 The exact diagonal conversion applies to all of these estimates.
+The remaining errors are $O(J^{-1}(\log J)^C)$ in total.
+At the stated endpoint, $J^\sigma=o(J^{1/4}/(\log J)^B)$
+and the exceptional term is $O((\log J)^{3-4B})=o(1)$.
+For $U\le J^\alpha$ choose $\sigma<\alpha$ to retain the
+fixed-$\alpha$ power saving in $J$.
 
 ## Fixed-gap coefficients with a growing gap
 

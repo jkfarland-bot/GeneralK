@@ -181,43 +181,52 @@ Thus the extra range changes the remainder estimates but does not change the fou
 
 ## A subexponential range for the turning points
 
-Fix $0<\alpha<1/4$ and retain $J=\log(2H)$. The same expansion is uniform for
-distinct positive even gaps
+Retain $J=\log(2H)$. For any fixed $B>5/4$, the same expansion
+is uniform for distinct positive even gaps
+
 $$
-k_i\le H\exp(J^\alpha).
+k_i\le H\exp\!\left(\frac{J^{1/4}}{(\log J)^B}\right).
 $$
-The gain uses a short-interval divisor bound in the observed outer tail
-and a direct uniform estimate for the integral beyond the top retained octave.
+
+This includes every fixed range $k_i\le H\exp(J^\alpha)$ with
+$0<\alpha<1/4$. To track the errors, put
+$U=\log_+(\max(k_1,k_2)/H)$ and suppose $U\le J^{1/4}$.
+Fix $0<\sigma<1/4$, define $S=1+U+J^\sigma$ and use
+$Z=\exp(C_\sigma S)$ with a sufficiently large fixed constant.
+The absolute contribution of the exceptional transition boxes determines
+the endpoint.
 
 **Outer moduli.** Keep $Q_0=HJ^{70}$ and $K=J^{80}$.
 When $|c|\le 2H$, the shifted $\tau_{44}$ sum has the full-range bound
 $O(HJ^{43})$. Otherwise the arguments $|h-c|$ lie in an interval of length
-$2H$ at height $X\asymp |c|+H\le H\exp(O(J^\alpha))$.
+$2H$ at height $X\asymp |c|+H\le H\exp(O(1+U))$.
 In particular $2H\ge X^{9/10}$ for sufficiently large $H$.
 [Shiu's short-interval theorem](https://geodesic.mathdoc.fr/item/JRAM_1980__313_152201/)
 applies to $\tau_{44}$ and gives $O(HJ^{43})$ there as well, since the prime
 value of $\tau_{44}$ is $44$. The same Hölder bound therefore controls the
 observed tail. The mean tail, lower cutoff and Fourier truncation are unchanged.
 
-**Convolution and assignment tails.** Choose a fixed $0<\sigma<\alpha$ and use
-$Z=\exp(C_\alpha J^\alpha)$. The bad-prime budget still gives
+**Convolution and assignment tails.** The bad-prime budget still gives
 $\sum_{p\in\mathcal B}\log p=O(J)$. Splitting the prime sum at $J$ gives
 $\sum_{p\in\mathcal B}p^{-1+\sigma}=O_\sigma(J^\sigma)$.
 At the lower end one may bound by the sum over all integers up to $J$.
 At the upper end, there are $O(J/\log J)$ primes and each contributes at most
 $J^{-1+\sigma}$. All the generic local terms have convergent $\sigma$-moment.
 Thus both the exceptional assignment tail and the harmonic-convolution tail
-at $Z$ are at most $\exp(-\sigma C_\alpha J^\alpha+O_\sigma(J^\sigma))$.
-Taking $C_\alpha$ sufficiently large absorbs the Fourier variation loss
-$\exp(O(J^\alpha))$ on the branches estimated by cancellation.
+at $Z$ are at most $\exp(-\sigma C_\sigma S+O_\sigma(J^\sigma))$.
+Taking $C_\sigma$ sufficiently large absorbs the Fourier variation loss
+$O(e^U\log(2J))$ on the branches estimated by cancellation.
 The $1/3$-moment estimates remain $H^{o(1)}$.
 
 **Sectors and their upper integral edge.** The equidistribution estimate and
 density replacement still save a fixed power of $H$. The variation factor
 $O(1+T+|\theta|)$ on an octave is $H^{o(1)}$. In the discrete absolute majorant,
-$\log(2+|\theta|)=O(J^\alpha)$. Consequently the same cutoffs $m\le J^4$ and
-$n\le J^8$ still leave $o(1)$, using the absolute $1/3$-moment for $m$ and
-$\tau(n)/\varphi(n)\ll n^{-1/2}$ for the second cutoff.
+$\log(2+|\theta|)=O(1+U)$ and $\log n\ll S+\log(2m)$ when $a\le Z$.
+The range $m>J^4$ costs $O(SJ^{-4/3}(\log J)^C)$ using its
+absolute $1/3$-moment and logarithmic moment. For $m\le J^4$,
+the range $n>J^8$ costs $O(SJ^{-4}(\log J)^C)$ by
+$\tau(n)/\varphi(n)\ll n^{-1/2}$. Since $S\ll J^{1/4}$, these
+are both smaller than $J^{-1}$ times powers of $\log J$.
 
 For a unit class $s=u/n$ with $n>1$ and $T_0\ge4n$, uniformly in the displacement,
 $$
@@ -243,16 +252,32 @@ $O(\log Z/J)$ for one exceptional dyadic factor is still valid.
 The smooth-part Rankin saving in its proof is now
 $\exp(-\Omega(J/\log Z))$, and the prime-harmonic estimates for the other cases
 have the same constants. As before, perform this split before the Fourier
-expansion. The two small absolute masses and the $O(\log J)$ bands give a
-total error $O(J^{4\alpha-1}(\log J)^C)=o(1)$. The good boxes save $Z^{-4}$,
-apart from polynomial factors in $J$, and absorb the larger twist.
+expansion. For each assignment of the exceptional primes and each band,
+the two small absolute masses thus give $O((\log Z)^4/J)$.
+The total assignment mass is $O((\log J)^4)$:
+for $p\le J^2$ compare $1+\sum_r\eta_p(r)\le1+4/(p-4)$
+to $(1-1/p)^{-4}$ up to a convergent Euler product. The primes
+of $\mathcal B$ above $J^2$ contribute a bounded product by their
+logarithmic budget. The six fixed residue classes have bounded
+weight, and the number of central bands is $O(\log J)$. Hence
+the full absolute exceptional contribution is
+
+$$
+O\!\left(\frac{S^4}{J}(\log J)^5\right).
+$$
+
+The good boxes save $Z^{-4}$ apart from polynomial factors in $J$,
+and absorb the twist with sufficiently large $C_\sigma$.
 All tested prime-extraction intervals still have endpoints separated by
 powers of $H$, since $Z=H^{o(1)}$.
 
 Finally the anchor rescaling error is
-$O(H^{-1/3+o(1)}\exp(O(J^\alpha)))=o(1)$, and the tail of the evaluated anchor
-constant is controlled by the same assignment moment. This completes the
-uniform expansion in the stated range.
+$O(H^{-1/3+o(1)}\exp(O(U)))=o(1)$, and the tail of the evaluated anchor
+constant is controlled by the same assignment moment. The other errors
+are $O(J^{-1}(\log J)^C)$ in total. At the stated endpoint,
+$J^\sigma=o(J^{1/4}/(\log J)^B)$, so the exceptional term is
+$O((\log J)^{5-4B})=o(1)$. For $U\le J^\alpha$ one may choose
+$\sigma<\alpha$ to recover the error $O(J^{4\alpha-1}(\log J)^C)$.
 
 ## A fixed-difference numerical check
 

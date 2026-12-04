@@ -26,10 +26,10 @@ $\Sg(2)F_2(H)=-\frac12\log^2H-(2\gamma+\log4\pi-1)\log H+\beta_2+o(1)$. We exten
 (i)~For every even $k$ the $\log H$ coefficient is $2\gamma+\log4\pi-1+A^*(k)$, $A^*(k)=\sum_{p\mid k,\,p>2}\log p/(p-1)$,
 and when $3\mid k$ the degenerate translates $h=\pm k$ contribute an exact extra term $T_k\log H$, $T_k=2\Sg(\{0,k,2k\})/\Sg(k)$;
 the constant $\beta_k$ is given in closed form. (ii)~The error term is explicit in $k$, uniformly for $k\le H^{1/5-\varepsilon}$.
-(iii)~For $k\le H\exp((\log(2H))^\alpha)$ with fixed $0<\alpha<1/4$, the law persists with the same coefficient $b_k$, the degenerate term becoming $(1-k/H)_+T_k\log H$, and an explicit constant depending on $k/H$;
+(iii)~With $J=\log(2H)$, for $k\le H\exp(J^{1/4}/(\log J)^B)$ with fixed $B>3/4$, the law persists with the same coefficient $b_k$, the degenerate term becoming $(1-k/H)_+T_k\log H$, and an explicit constant depending on $k/H$;
 this covers the singular-series model for correlations of Goldbach representations of $N$ at shifts $|h|<H$ with $N\asymp H$.
 (iv)~For two different gaps $k_1\ne k_2$ the $\log^2H$ term disappears and the sum is $-\alpha\log H+\beta+o(1)$ with both
-constants in closed form. The expansion is uniform for different gaps up to $H\exp((\log(2H))^\alpha)$ for fixed $\alpha<1/4$, with a tent factor on each collision. The lattice constant uses the identity $\int_0^\infty D(T,s)\,dT/T=-\log|2\sin\pi s|$ for Merdy's
+constants in closed form. The expansion is uniform for different gaps up to $H\exp(J^{1/4}/(\log J)^B)$ for fixed $B>5/4$, with a tent factor on each collision. The lattice constant uses the identity $\int_0^\infty D(T,s)\,dT/T=-\log|2\sin\pi s|$ for Merdy's
 lattice discrepancy. Numerical calculations test the displayed terms, and the exact algebraic identities of the
 single-gap argument are formalised in Lean~4. The unequal-gap proof includes the four sectors and the transition estimate. We also obtain gap-averaged expansions when the gaps grow beyond the pointwise range.
 \end{abstract}
@@ -82,7 +82,8 @@ Let $\varepsilon>0$. There are $C,\eta>0$ such that for even $k\le H^{1/5-\varep
 For $k\le H^{1/5-\varepsilon}$ the first term dominates; the other two record how the gap enters.
 
 \begin{theorem}[moving single gaps]\label{thm:theta}
-Fix $0<\alpha<1/4$ and put $\theta=k/H$. Uniformly for positive even $k\le H\exp((\log(2H))^\alpha)$,
+Fix $B>3/4$ and put $J=\log(2H)$ and $\theta=k/H$.
+Uniformly for positive even $k\le H\exp(J^{1/4}/(\log J)^B)$,
 \[
 \Sg(k)F_k(H)+(1-\theta)_+T_k\log H=-\tfrac12\log^2H-b_k\log H+\beta^h_k(\theta)+o(1),
 \]
@@ -90,7 +91,7 @@ with $\beta^h_k(\theta)$ explicit (Section~\ref{sec:theta}, equation~\eqref{eq:b
 \end{theorem}
 For $k=N$ the quantity $\rho_N(h)$ is exactly the normalised singular series for the correlation of Goldbach
 representations of $N$ at shift $h$ (Section~\ref{sec:goldbach}), so Theorem~\ref{thm:theta} describes these correlations
-through the moving range of Theorem~\ref{thm:theta}. In the range $N\ge H$ the sector term and the $T_N\log H$ term both vanish. For two different targets, Theorem~\ref{thm:gaps2} treats fixed gaps and Corollary~\ref{cor:subexp-gaps} allows gaps up to $H\exp((\log(2H))^\alpha)$ for any fixed $0<\alpha<1/4$.
+through the moving range of Theorem~\ref{thm:theta}. In the range $N\ge H$ the sector term and the $T_N\log H$ term both vanish. For two different targets, Theorem~\ref{thm:gaps2} treats fixed gaps and Corollary~\ref{cor:subexp-gaps} gives the moving range.
 
 \begin{theorem}[two different gaps]\label{thm:gaps2}
 Let $k_1\ne k_2$ be fixed positive even integers, $d=k_1-k_2$, $E=\{0,d,k_1,-k_2\}$,
@@ -330,10 +331,13 @@ power of $H$. The separate logarithmic-range proof in the accompanying notes rec
 uniform model and truncation estimates.
 
 For the subexponential range, the divisor short-interval estimate of Shiu~\cite{Shiu} restores the original
-polylogarithmic cutoffs, as in Section~\ref{sec:subexp-gaps}. The two absolute terms in the transition range
-are selected before Fourier expansion. They contribute $O(J^{4\alpha-1}(\log J)^C)$ after setting the
-extraction threshold to $\exp(C_\alpha J^\alpha)$. Fixed positive Rankin exponents below $\alpha$
-absorb the extra variation in the branches with inverse-sum cancellation. The unit-phase integral
+polylogarithmic cutoffs, as in Section~\ref{sec:subexp-gaps}. Put $U=\max(0,\log(k/H))$,
+$S=1+U+J^{1/8}$ and set the extraction threshold to $\exp(CS)$.
+The two absolute terms in the transition range are selected before Fourier expansion. The raw
+box bound is $O(S^4/J)$. The exceptional assignments, band count and factor $\Sg(k)$ each add a
+factor $\log J$, giving $O(S^4(\log J)^3/J)=o(1)$ for $B>3/4$.
+Rankin at exponent $1/8$ absorbs the extra variation in the branches with inverse-sum
+cancellation. The unit-phase integral
 above the last retained octave is $O(n'/J^{70})$ by the bound for individual spikes in
 Section~\ref{sec:subexp-gaps}. The accompanying single-gap proof details the companion moduli and
 the regular-box estimates with these thresholds.
@@ -804,40 +808,41 @@ For fixed $B\ge0$ and $J=\log(2H)$, Theorem~\ref{thm:gaps2-moving} holds uniform
 \subsection{A subexponential gap range}\label{sec:subexp-gaps}
 
 \begin{corollary}\label{cor:subexp-gaps}
-Fix $0<\alpha<1/4$ and retain $J=\log(2H)$. The expansion of Theorem~\ref{thm:gaps2-moving} holds
-uniformly for distinct positive even gaps $k_i\le H\exp(J^\alpha)$.
+Fix $B>5/4$ and retain $J=\log(2H)$. The expansion of Theorem~\ref{thm:gaps2-moving} holds
+uniformly for distinct positive even gaps $k_i\le H\exp(J^{1/4}/(\log J)^B)$.
 \end{corollary}
 \begin{proof}
 The gain uses a short-interval divisor bound in the observed outer tail
 and a direct uniform estimate for the integral beyond the top retained octave.
+Put $U=\max(0,\log(\max(k_1,k_2)/H))$ and $S=1+U+J^{1/8}$.
 
 \emph{Outer moduli.} Keep $Q_0=HJ^{70}$ and $K=J^{80}$.
 When $|c|\le 2H$, the shifted $\tau_{44}$ sum has the full-range bound
 $O(HJ^{43})$. Otherwise the arguments $|h-c|$ lie in an interval of length
-$2H$ at height $X\asymp |c|+H\le H\exp(O(J^\alpha))$.
+$2H$ at height $X\asymp |c|+H\ll H\exp(U)$.
 In particular $2H\ge X^{9/10}$ for sufficiently large $H$.
 Shiu's short-interval theorem~\cite{Shiu}
 applies to $\tau_{44}$ and gives $O(HJ^{43})$ there as well, since the prime
 value of $\tau_{44}$ is $44$. The same Hölder bound therefore controls the
 observed tail. The mean tail, lower cutoff and Fourier truncation are unchanged.
 
-\emph{Convolution and assignment tails.} Choose a fixed $0<\sigma<\alpha$ and use
-$Z=\exp(C_\alpha J^\alpha)$. The bad-prime budget still gives
+\emph{Convolution and assignment tails.} Take $\sigma=1/8$ and
+$Z=\exp(CS)$. The bad-prime budget still gives
 $\sum_{p\in\mathcal B}\log p=O(J)$. Splitting the prime sum at $J$ gives
 $\sum_{p\in\mathcal B}p^{-1+\sigma}=O_\sigma(J^\sigma)$.
 At the lower end one may bound by the sum over all integers up to $J$.
 At the upper end, there are $O(J/\log J)$ primes and each contributes at most
 $J^{-1+\sigma}$. All the generic local terms have convergent $\sigma$-moment.
 Thus both the exceptional assignment tail and the harmonic-convolution tail
-at $Z$ are at most $\exp(-\sigma C_\alpha J^\alpha+O_\sigma(J^\sigma))$.
-Taking $C_\alpha$ sufficiently large absorbs the Fourier variation loss
-$\exp(O(J^\alpha))$ on the branches estimated by cancellation.
+at $Z$ are at most $\exp(-\sigma CS+O_\sigma(J^\sigma))$.
+Taking $C$ sufficiently large absorbs the Fourier variation loss
+$\exp(O(U))$ on the branches estimated by cancellation.
 The $1/3$-moment estimates remain $H^{o(1)}$.
 
 \emph{Sectors and their upper integral edge.} The equidistribution estimate and
 density replacement still save a fixed power of $H$. The variation factor
 $O(1+T+|\theta|)$ on an octave is $H^{o(1)}$. In the discrete absolute majorant,
-$\log(2+|\theta|)=O(J^\alpha)$. Consequently the same cutoffs $m\le J^4$ and
+$\log(2+|\theta|)=O(1+U)$. Consequently the same cutoffs $m\le J^4$ and
 $n\le J^8$ still leave $o(1)$, using the absolute $1/3$-moment for $m$ and
 $\tau(n)/\varphi(n)\ll n^{-1/2}$ for the second cutoff.
 
@@ -865,14 +870,17 @@ $O(\log Z/J)$ for one exceptional dyadic factor is still valid.
 The smooth-part Rankin saving in its proof is now
 $\exp(-\Omega(J/\log Z))$, and the prime-harmonic estimates for the other cases
 have the same constants. As before, perform this split before the Fourier
-expansion. The two small absolute masses and the $O(\log J)$ bands give a
-total error $O(J^{4\alpha-1}(\log J)^C)=o(1)$. The good boxes save $Z^{-4}$,
+expansion. The two small absolute masses leave $O(S^4/J)$ per band.
+The exceptional assignment mass is $O((\log J)^4)$ by the prime budget and
+the local bound $1+4/(p-4)$, and there are $O(\log J)$ bands.
+The total bad-box error is $O(S^4(\log J)^5/J)=o(1)$ for $B>5/4$.
+The good boxes save $Z^{-4}$,
 apart from polynomial factors in $J$, and absorb the larger twist.
 All tested prime-extraction intervals still have endpoints separated by
 powers of $H$, since $Z=H^{o(1)}$.
 
 Finally the anchor rescaling error is
-$O(H^{-1/3+o(1)}\exp(O(J^\alpha)))=o(1)$, and the tail of the evaluated anchor
+$O(H^{-1/3+o(1)}\exp(O(U)))=o(1)$, and the tail of the evaluated anchor
 constant is controlled by the same assignment moment. This completes the
 uniform expansion in the stated range.
 \end{proof}
@@ -962,7 +970,8 @@ formula~\eqref{eq:phase}; the unit-average bijection; the shape of $J_0$; and th
 expansion, CRT parametrisation of the selected residue classes, disjoint sectors, the progression estimate for
 the one-pole weight, and the lattice integrals with moving phases. The scalar one- and two-pole model
 asymptotics, the complete local means for the gap averages, and the finite-difference identity for rectangular
-widths are also formalised. The transition estimates used in the global asymptotics are proved here
+widths are also formalised. The repository includes the complete shifted-tent decomposition and
+the local residue count for the averaged Goldbach representation correlation. The transition estimates used in the global asymptotics are proved here
 and in the accompanying notes.
 
 \section{Goldbach pairs}\label{sec:goldbach}
@@ -989,6 +998,8 @@ The equation $c+e-a-b=d$ gives four forms in three variables, and any three homo
 The archimedean factor is the volume of the slice of the unit cube in three parameters. Each nonzero additive frequency
 in the local count contributes $(-1)^4=1$, giving the displayed Euler product. The normalized fixed-target
 secondary expansion for the prime counts would require a finer estimate for the errors in that model.
+For unweighted ordered prime representations the same first-order constant applies at scale
+$X^3/(\log X)^4$, by removing proper prime powers and the short initial coordinate intervals.
 
 \section{Limits of the method and outlook}\label{sec:outlook}
 \paragraph{$k$ far beyond $H$.} In the transition range the phase after summing a variable $x$ with the others fixed is
@@ -1065,7 +1076,11 @@ displacement, the moving anchor is outside the window. Fixing a residue class mo
 coordinate fixes the inverse phase, and derivative estimates bound the remaining reciprocal phase~\cite{RS,AdR}.
 With derivative order growing, the complete-model expansion also holds for
 $|d|\le H^{10^{-4}\log\log(2H)}$ with error $O(\exp(-b(\log(2H))^{3/4}))$ for an absolute $b>0$.
-The accompanying proof gives the cutoffs and sampling error for this range.
+The accompanying proof gives the cutoffs and sampling error for this range. A primorial
+construction in the notes gives differences with $|d|\le\exp(cH^\eta)$ for any fixed $c,\eta>0$
+on which the complete-model formula misses a term of order $(\log H)^2$. The obstruction comes
+from the hybrid product with shared-gap factors at the small primes and ordinary pair factors above them.
+The obstruction also occurs on a sequence with $\log|d|=H^{o(1)}$.
 
 Writing $xF(x)$ as the integral of the rectangular sum up to width $x$ gives a rectangular-width
 average over $[H,(1+\tau)H]$ for $\tau=H^{-\beta}$ with $0<\beta<\eta_A$.
@@ -1073,6 +1088,9 @@ The complete-model error becomes $O_A(H^{-\eta_A+\beta})$, while the sampling er
 applies directly to the averaged indicator. At $|d|=H$ the moving anchor contributes the one-sided
 width term $-\tfrac12\kappa_d\log\tau$. The accompanying notes also extend both displacement
 ranges to compactly supported weights with weak derivative of bounded variation.
+
+\clearpage
+\subsection{Common-parameter gaps and proportional sampling}
 
 For a fixed ratio, let the two gaps be $ak,bk$ with distinct positive integers $a,b$
 and average over $k\in\mathcal K$. There is one anchor at zero. At each odd prime
@@ -1086,6 +1104,15 @@ and log sum $\mathcal L_{a,b}$ defined as above, the one-pole formula gives
 The complete-model error is $O_{a,b,\beta}(H^{-\beta})$ for each $0<\beta<1/2$.
 Henriot's divisor estimate for three linear forms~\cite{Henriot} gives an added error
 $O_{a,b}(HJ^4(\log(2J))^C/K)$ for the sampled average.
+
+\paragraph{Affine gaps and the logarithmic coefficient.}
+The accompanying notes extend the common-parameter argument to $ak+u,bk+v$ for fixed even
+$u,v$. Only the common anchor contributes a harmonic pole, and the constant formula includes
+cases where the local factor at $3$ vanishes. For distinct gaps sampled in fixed
+proportional intervals, the notes give a limit distribution for $-F_{k_1,k_2}(H)/\log H$
+with explicit local moments and their Euler products.
+For scaled intervals $[1/2,3/4]$ and $[1/8,3/8]$, the limiting mean is $11/4$ and the variance
+is approximately $0.305597334$.
 
 \section*{Acknowledgements and credit}
 The method is Kevin L.~Merdy's~\cite{Merdy}; the leading term for general fixed patterns is also in~\cite{Merdy2}, whose

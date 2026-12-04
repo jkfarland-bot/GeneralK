@@ -30,6 +30,7 @@ L(h)=\max(0,\min(N_1,N_2-h)-\max(0,-h)-1)
 \tag{3}
 $$
 integers. The local factors give $\mathfrak S_2(N_1)\mathfrak S_2(N_2)\rho(-h)$ in the paper's orientation of $\rho$.
+The interval cardinality is formalized in [GoldbachGeometry.lean](../../Model/GoldbachGeometry.lean).
 An even test weight is invariant under the reflection $h\mapsto-h$.
 At $h=0$ the first and third forms coincide, and at $h=N_2-N_1$ the second and fourth coincide. These shifts contribute a squared von Mangoldt factor.
 At $h=-N_1$ or $h=N_2$, the length in (3) is zero.
@@ -102,12 +103,42 @@ $$
 \frac1p\left((p-1)^4+\sum_{\nu=1}^{p-1}e(-\nu d/p)\right).
 $$
 The zero frequency contributes $(p-1)^4$. At each nonzero frequency each nonzero-coordinate sum is $-1$, whose fourfold product is one. Divide the count by $p^3$ and multiply by $(1-1/p)^{-4}$ to obtain the von Mangoldt local factor in (7). The Euler product converges absolutely.
+The exact residue count and its normalized factor are also
+formalized by partitioning the quadruples into pair-sum fibers.
+[PrimeCorrelationLocal.lean](../../Model/PrimeCorrelationLocal.lean)
 
 The same argument handles a tent in the shift $h=c-a$ by using
 $w(h/H)=\int_0^1\mathbf 1_{\{|c-a|\le tH\}}\,dt$.
 For each $t$ the region is convex, and the error in Green–Tao is uniform in that region. The archimedean factor becomes the weighted volume.
 Removing any fixed number of collision planes costs $O(X^2(\log X)^4)$ by counting points and bounding the four weights.
 The resulting averaged prime theorem has scale $X^3$. The secondary terms of the centered average need a finer error estimate.
+
+## Ordered prime representations without weights
+
+Let $r_X(N)$ count ordered pairs of primes $a,b\le X$ with
+$a+b=N$. Uniformly for integers $|d|\le2X$,
+
+$$
+\sum_N r_X(N)r_X(N+d)
+=\frac{X^3}{(\log X)^4}G(d/X)
+\prod_p\left(1+\frac{p\,\mathbf1_{p\mid d}-1}{(p-1)^4}\right)
++o\!\left(\frac{X^3}{(\log X)^4}\right).
+$$
+
+There are $O(\sqrt X\log X)$ proper prime powers in the
+coordinate range. Fixing any one coordinate leaves at most
+$X^2$ choices for the other three in the linear equation.
+Removing proper prime powers from (7) therefore costs
+$O(X^{5/2}(\log X)^5)$ in the weighted sum.
+For a coordinate at most $X/(\log X)^6$, the same count
+gives an unweighted cost $O(X^3/(\log X)^6)$ and a
+weighted cost $O(X^3/(\log X)^2)$. On the remainder,
+every coordinate is a prime with logarithm
+$\log X+O(\log\log X)$, so the product of the four weights
+is $(\log X)^4(1+O(\log\log X/\log X))$.
+These estimates are uniform in $d$, and also apply to the
+bounded shift weights and plane exclusions in the preceding
+argument.
 
 ## Diagonal terms at secondary scale
 

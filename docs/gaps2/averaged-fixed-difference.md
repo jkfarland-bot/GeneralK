@@ -10,7 +10,8 @@ absolute $C$.
 The same expansion with the moving coefficient holds uniformly for every
 fixed polynomial range of $d$, with a power saving in the complete model.
 The [large-displacement argument](#large-displacements) also gives a
-superpolynomial range.
+superpolynomial range. The [primorial construction](primorial-difference-obstruction.md)
+gives a complementary obstruction at larger differences.
 
 $$
 \mathbb E_k F_{k+d,k}(H)
@@ -751,6 +752,83 @@ $O(J_K^2(\log J_K)^C f(h)f(h-d))$ per shift. Since
 $f(h-d)\le H^{2\cdot10^{-4}\log2+o(1)}$ and
 $\sum_{0<|h|<H}f(h)\ll HJ(\log J)^C$, division by $K$
 gives the stated sampling error.
+
+## Direct comparison with the shared-gap model at primorial multiples
+
+For any fixed $0\le s\le3$, there are nonzero even differences
+$d=d(H)$ with
+
+$$
+\log d\asymp \frac{H}{(\log H)^s}
+$$
+
+for which the displayed two-anchor expansion has an error of
+order $(\log H)^2$ in the complete model. The large-displacement
+range therefore cannot include all differences on these scales.
+
+Put $Y=H/(\log H)^s$ when $s<3$, and
+$Y=C_0H/(\log H)^3$ when $s=3$, with $C_0$ a sufficiently
+large fixed constant. Set $P_Y=\prod_{p\le Y}p$ and take
+$d=P_Ym$ with $1\le m\le\lfloor Y^3\rfloor$.
+In this family $\log d\asymp Y$, and the complete factors
+through $Y$ coincide with the complete shared-gap model.
+Write $R_p^{\mathrm{sh}}(h)$ for the latter factors. At primes
+$p>Y$, the explicit local tables give, uniformly for
+$0<|h|<H$,
+
+$$
+\left|\log\frac{R_p(h)}{R_p^{\mathrm{sh}}(h)}\right|
+\ll \frac1{p^2}+
+\frac{\mathbf1_{p\mid h}+\mathbf1_{p\mid d-h}}{p}.
+$$
+
+When $p\mid d$, the ratio is one. Otherwise the baseline
+difference is $O(p^{-2})$, and membership in either collision
+class can increase the bound by $O(p^{-1})$.
+For each $h$ the sum of the right-hand sides is
+$O(1/\log Y)$, since a nonzero $n$ has at most
+$\log |n|/\log Y$ prime divisors above $Y$, and
+$\log |d-h|\ll Y$. Exponentiating the bound thus gives a
+relative error of the same order as the sum itself.
+
+Now average over $m$. For $Y<p\le Y^2$, $P_Y$ is invertible
+modulo $p$ and the probability of $p\mid d-h$ is at most
+$1/p+1/\lfloor Y^3\rfloor$. For $p>Y^2$, the contribution
+per $h$ is at most $O(\log |d-h|/(Y^2\log Y))$.
+The elementary prime counting upper bound gives
+$\sum_{p>Y}p^{-2}\ll 1/(Y\log Y)$ by dyadic summation.
+To sum the comparisons with their weights, write the shared
+product at $h=2j\ne0$ as $2A_*\sum_{r\mid j}u(r)$,
+where $u$ is nonnegative, squarefree supported and
+$\sum_r u(r)/r<\infty$. Its sum over $0<|h|<H$ is $O(H)$.
+On the additional restriction $p\mid h$ for odd $p$, the
+sum is $O(H/p)$, since it is bounded by
+$O((H/p)\sum_r u(r)(r,p)/r)$ and the change in the local
+Euler factor is bounded. This controls the contribution
+from $\mathbf1_{p\mid h}/p$ by $O(H/(Y\log Y))$.
+Odd $h$ have zero factor at $2$ in both models.
+
+Consequently there is an $m$ for which the complete-model
+centered tent sum differs from the shared-gap sum by at most
+$O(H/(Y\log Y))$. For $s<3$ this is $o((\log H)^2)$.
+For $s=3$ it is $O((\log H)^2/C_0)$, which can be made
+smaller than half the absolute shared-gap quadratic term.
+The shared-gap sum has a strictly negative coefficient of
+$(\log H)^2$.
+[Shared-gap expansion](averaged-far-gaps.md)
+
+On the other hand, the formulas for $\lambda_p$ give
+$\kappa_d\asymp\log Y$ and $\mathcal L_d/\kappa_d=\log Y+O(1)$.
+At $p\le Y$, the odd factors are $1+1/p+O(p^{-2})$,
+and their logarithmic summands are $(\log p)/p+
+O((\log p)/p^2)$. Mertens' prime estimates give the two
+claims. The multiplier $m$ adds at most three prime
+divisors above $Y$, so these extra factors have negligible
+effect. At the constructed $d$, $W=1$ and $I(d/H)=O(H/d)$.
+The expression predicted by the two-anchor expansion is
+therefore $\kappa_d(\log Y-\log H+O(1))+1$.
+Its size is $O_s(\log H\log\log H)$, which leaves the
+shared-gap quadratic term as the discrepancy.
 
 ## A finite-sample check
 
