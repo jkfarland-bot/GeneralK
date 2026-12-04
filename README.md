@@ -4,6 +4,8 @@
 
 Cite as: Joseph S. Farland, *GeneralK*, Zenodo, doi:10.5281/zenodo.24777454 (all versions); v1.0: doi:10.5281/zenodo.24777455.
 
+Preprint: Joseph S. Farland, *Second-order asymptotics for sums of singular series over translates of a prime pair*, Zenodo, doi:10.5281/zenodo.24810502 (v1.0; all versions doi:10.5281/zenodo.24810501). Source in `paper/`.
+
 Theorem T*: the secondary (log H) term in the mean of the pair-correlation sum for prime pairs (p, p+k), for every even k.
 The proof adapts Merdy's method (Zenodo 24741964, k = 2) to general k. The written proof is in `docs/proof_outline.md`.
 
