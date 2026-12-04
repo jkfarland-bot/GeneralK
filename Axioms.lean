@@ -2,6 +2,7 @@ module
 
 public import HypT
 public import GS
+public import Model
 
 open HypT
 #print axioms z_eq
@@ -18,3 +19,6 @@ open HypT
 #print axioms averaged_degenerate_local
 #print axioms sector_weight
 #print axioms GS.fejerSum_add_log_tendsto
+#print axioms MS.modelSum_one
+#print axioms MS.modelSum_two
+#print axioms MS.modelSum_two_leading

@@ -40,3 +40,12 @@ where $\mathfrak S(h)$ is the Hardy–Littlewood singular series of $\{0,h\}$. T
 Proof route (files in `GS/`): exact reduction `F(H) = 2C₂ Σ_d h(d) U(H/2d) − (H−1)` (`Reduce`, `Phi`); `U(Y) = ζ(2)Y − log Y + 1 − γ − log 2π + o(1)` via a Riemann sum for `∫₀¹ ψ(1/u) du = 2 − log 2π` and Stirling (`Riemann`, `Psi`, `M1`, `Tail`, `U`); Euler products for `Σh`, `Σh/d`, `Σh·log d` (`H`, `Summ`, `Euler`, `Log`); Tannery's theorem (`Main`).
 
 Submission to Palomar is at https://submit.palomar-registry.org/ with the full commit SHA, after CI passes.
+
+## Lean: Merdy's model sums for one and two zeta poles
+
+`Model/` proves, with no `sorry` and only the standard axioms, the engine behind every main term in Merdy's method and in Theorem A (T*). With `J₀(t) = Σ_{j∈ℤ}(1 − t|j|)₊ − 1/t − 1` (Merdy's lattice discrepancy at `s = 0`, minus 1) and `E(s) = Σ_d g(d) d^{−1−s}`:
+
+- one pole, `f = g ⋆ (1/n)`: `Σ_q f(q) J₀(q/X) = −E(0)(log X + γ + log 2π − 1) − E′(0) + o(1)` (`MS.modelSum_one`, Merdy's Prop. 3.4 with `j = 1`);
+- two poles, `f = g ⋆ (τ(n)/n)`: `Σ_q f(q) J₀(q/X) = −½E(0) log²X − (E(0)(2γ + log 2π − 1) + E′(0)) log X + o(log X)` (`MS.modelSum_two`; leading term `MS.modelSum_two_leading`).
+
+Hypotheses: `Σ|g(d)|(1 + log d)^j/d < ∞`. `ModelChallenge.lean`, `ModelSolution.lean` and `comparator-model.json` package the two statements for `lake comparator` (CI runs it). Route: `J₀(t) = tψ(1/t) − 1` (`J0`), Dirichlet-convolution interchange (`Conv`), `V(Y) = Σ_m J₀(m/Y)/m = U(Y) − ζ(2)Y` reusing the GS asymptotic (`V`, `One`), `W(Y) = Σ_n V(Y/n)/n = −½log²Y + (1 − 2γ − log 2π) log Y + o(log Y)` via `Σ_{n<N} log n/n = ½log²N + O(1)` and a Cesàro step (`LogSum`, `W`), Tannery (`Two`). The large-moduli estimates that turn these model sums into T* itself (Merdy's sectors and transition range, which use the Weil bound) are not formalised.
