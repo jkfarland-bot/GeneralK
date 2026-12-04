@@ -31,8 +31,7 @@ this covers correlations of Goldbach representations of $N$ at shifts $|h|<H$ wi
 (iv)~For two different gaps $k_1\ne k_2$ the $\log^2H$ term disappears and the sum is $-\alpha\log H+\beta+o(1)$ with both
 constants in closed form; the constant rests on the identity $\int_0^\infty D(T,s)\,dT/T=-\log|2\sin\pi s|$ for Merdy's
 lattice discrepancy. High-precision computations confirm every main term, and the exact algebraic identities of the
-single-gap argument are formalised in Lean~4. The proofs are sketches at the level of Merdy's preprint and have been read by an independent
-second reader, but they have not been refereed, and some steps of (iv) are not yet written out. We also explain why the available bounds for Kloosterman fractions stop
+single-gap argument are formalised in Lean~4. The unequal-gap proof includes the four sectors and the transition estimate. The single-gap extensions include proof sketches. We also explain why the available bounds for Kloosterman fractions stop
 at $k\le H^{1+\delta}$ for a small $\delta$.
 \end{abstract}
 
@@ -96,7 +95,7 @@ for $N\le\Theta H$. In the range $N\ge H$ the sector term and the $T_N\log H$ te
 $k_1,k_2$ as $H\to\infty$, i.e.\ the range $H\gg N_1,N_2$.
 
 \begin{theorem}[two different gaps]\label{thm:gaps2}
-Let $k_1\ne k_2$ be fixed even integers, $d=k_1-k_2$, $E=\{0,d,k_1,-k_2\}$,
+Let $k_1\ne k_2$ be fixed positive even integers, $d=k_1-k_2$, $E=\{0,d,k_1,-k_2\}$,
 \[
 \rho(h)=\frac{\Sg(\{0,k_1,h,h+k_2\})}{\Sg(k_1)\Sg(k_2)},\qquad F_{k_1,k_2}(H)=\sum_{\substack{0<|h|<H\\h\notin E}}\Bigl(1-\frac{|h|}{H}\Bigr)(\rho(h)-1).
 \]
@@ -105,15 +104,10 @@ $\kappa_c=\prod_p(1-1/p)\,r_p(c)$, and $\beta_{k_1,k_2}$ given by~\eqref{eq:beta
 \end{theorem}
 
 \subsection{Status of the proofs}
-Theorems~\ref{thm:A}--\ref{thm:gaps2} are proved here at the level of rigour of Merdy's preprint~\cite{Merdy}, on whose
-Propositions~3.4, 4.2, 4.3, 5.1--5.3 and Appendix~A we rely. That preprint is itself not yet refereed. Each of our
-extensions was read by a second reader (a different AI model). The readers found errors (two wrong unit conversions) and
-gaps (notably the transition range for two gaps); all are corrected below. For Theorem~\ref{thm:gaps2} three routine steps
-are not yet written out: a $v$-weighted version of Merdy's Proposition~4.1 uniform in the modulus $6m$, the small-moduli
-proposition for each of the four classes, and the disjointness of the four sectors.
-We write ``proof sketch'' where an argument is given by its changes to Merdy's. Every main term has been checked
-numerically to $10^{-3}$--$10^{-2}$. The exact identities listed in Section~\ref{sec:lean} are formalised in Lean~4 with
-Mathlib, with no \texttt{sorry} and standard axioms only; the analytic estimates are not formalised.
+The single-gap arguments use Merdy's preprint~\cite{Merdy} and are given by their changes to his proof.
+Section~\ref{sec:gaps2} gives the unequal-gap argument in full, using Merdy's one-pole model sum and
+the inverse-sum estimate of Dartyge and Martin~\cite[Lemma~8]{DM}. Every main term has been checked
+numerically to $10^{-3}$--$10^{-2}$. Section~\ref{sec:lean} describes the scope of the Lean formalisation.
 
 \section{Merdy's framework}\label{sec:framework}
 \subsection{Lattice and local factors}
@@ -329,77 +323,274 @@ This part is a sketch: it was read by the second reader, but the margins were re
 The divisor sums over $Li\pm k$ in the outer moduli are short-interval sums, which is why the range is $k\le\Theta H$ with
 $\Theta$ fixed; Shiu's theorem and the quantitative Step~4 would extend it to $k\le H(\log H)^A$.
 
-\section{Two different gaps: Theorem~\ref{thm:gaps2}}\label{sec:gaps2}
-\subsection{Structure}
-At a generic prime ($p\ge5$, $p\nmid k_1k_2d(k_1+k_2)$) the four collision classes $0,d,k_1,-k_2$ are distinct, each with
-weight $v(p)=1/(p-4)$. In Merdy's four-variable decomposition $(a_1,a_2,b,c)$ the variables $a_1,a_2$ now carry different
-roots $0$ and $d$. For $k_1=k_2$ they merge into one variable of weight $2/(p-4)$, the source of $\log^2H$; for $k_1\ne k_2$
-every class has a simple zeta pole, so the leading term is a single logarithm. At the finitely many special primes two or
-more classes coincide; those primes are kept as explicit finite factors in the bounded part of the modulus.
-Merdy's general-pattern theorem~\cite{Merdy2} needs $\sqrt{kl}<r+1$, which fails here ($k=l=2$, $r=1$), so even the leading
-term is new.
+\section{Two different gaps: proof of Theorem~\ref{thm:gaps2}}\label{sec:gaps2}
+\subsection{Local factors and the exact reduction}
+In this section $r_p(h)$ denotes the local ratio with the two distinct gaps $k_1,k_2$ and with four labelled offsets in the
+normalisation. Its mean over $h\bmod p$ is one: for independent uniform $n,h\bmod p$ the residues $n$ and $n-h$ are
+independent, so the two exclusions for the prime pairs have the product of their separate densities. Put
+\[
+L=\operatorname{rad}\bigl(6 k_1k_2|k_1-k_2|(k_1+k_2)\bigr),\qquad
+K_L(l)=\prod_{p\mid L}r_p(l),\qquad C_L=\prod_{p\nmid L}r_p^{\rm gen},
+\]
+where $r_p^{\rm gen}$ is the local ratio away from the collision residues. The gaps are positive and distinct, so $L$ is a
+fixed positive squarefree integer. At $p\nmid L$ the four collision residues are distinct and each multiplies $r_p^{\rm gen}$
+by $1+v(p)$, where $v(p)=1/(p-4)$. Extend $v$ multiplicatively with squarefree support coprime to $L$. This places every
+coincidence modulo a bad prime in the finite factor $K_L$.
 
-Write $r_p(x)=1+e_p(x)$, $C=\prod_{p\ge5}r_p^{\rm gen}$, $K(l)=r_2(l)r_3(l)$ for the mod-$6$ lattice weight,
-$v_c(p)=r_p(c)/r_p^{\rm gen}-1$, $E_c(s)=\sum_qv_c(q)q^{-s}/\zeta(1+s)$, so that $\kappa_c=CK(c)E_c(0)$, and
-$V_c(p)=\sum_{x\ne c}v_p(x)$ over the other collision residues modulo $p$. Let $E_{\rm on}=\{c\in E:K(c)\ne0\}$. Then
-\begin{multline}\label{eq:beta12}
-\beta_{k_1,k_2}=|E|+\sum_{c\in E_{\rm on}}\kappa_c\Bigl[\log6-\gamma-\log2\pi+1-\frac{E_c'}{E_c}(0)
--\sum_{p\ge5}\frac{V_c(p)}{1+v_c(p)}\frac{\log p}{p-1}\Bigr]\\
--\sum_{c\in E}\ \sum_{\substack{l\bmod 6\\ n'=6/(l-c,6)\text{ prime}}}C\,K(l)\,E_c(0)\frac{\log n'}{n'-1}.
-\end{multline}
+Write $\mathbf x=(x_c)_{c\in E}$, $q=\prod_c x_c$, and $V(\mathbf x)=\prod_c v(x_c)$. The sums below range over pairwise
+coprime $x_c$ and $l\bmod L$. The root $R\bmod Lq$ satisfies $R\equiv l\bmod L$ and $R\equiv c\bmod x_c$ for all $c$.
+Expanding the good Euler factors at $h\notin E$ and applying the lattice identity gives
+\begin{align}
+F_{k_1,k_2}(H)
+={}&\sum_{e\in E} w_H(e)-D(1/H,0) \notag\\
+&+C_L\sum_{l,\mathbf x}K_L(l)V(\mathbf x)
+ \left[D\left(\frac{Lq}{H},\frac{R}{Lq}\right)
+       -\sum_{\substack{e\in E\\e\equiv R\;(\mathrm{mod}\,Lq)}}w_H(e)\right].
+\label{eq:mixed-exact}
+\end{align}
+Indeed, at an included $h$ each $x_c$ divides the nonzero integer $h-c$, so the observed expansion is finite.
+The mean series is absolutely convergent, with $C_L L^{-1}\sum_l K_L(l)\prod_{p\nmid L}(1+4v(p)/p)=1$ by the local
+mean-one identity. Finally $\sum_h w_H(h)=H+D(1/H,0)$, which also accounts for nonintegral $H$.
 
-\subsection{Two identities}
+For $q>1$, a term in the sum over excluded points occurs exactly when all $x_e=1$ except $x_c=q$ for one $c$ and
+$l\equiv c\bmod L$. On these terms the bracket is
+$D(Lq/H,c/(Lq))-w_H(c)=J_0(Lq/H)+O_E(1/H)$, by the Lipschitz bound in the second argument of $D$.
+The difference is zero for $Lq>H+\max_{c\in E}|c|$, since then only $c$ can contribute to its lattice sum.
+The Lipschitz bound follows from
+\[
+ D(T,s)=T\bigl(\tfrac12\psi(s-1/T)+\tfrac12\psi(s+1/T)-\psi(s)\bigr),
+ \qquad \psi(u)=\{u\}(1-\{u\}).
+\]
+At $q=1$ we can subtract one copy of the model for each excluded point. Both $-w_H(c)$ and $J_0(L/H)$
+equal $-1+O_E(H^{-1})$, and $D(L/H,s)=O_L(H^{-1})$, so this costs $O_{L,E}(H^{-1})$.
+Thus \eqref{eq:mixed-exact} equals
+\begin{equation}\label{eq:mixed-split}
+ |E|+C_L\sum_{c\in E}K_L(c)\sum_{x\ge1}v(x)J_0(Lx/H)+C_L\,\mathcal R(H)+o(1),
+\end{equation}
+where $\mathcal R$ contains the terms $K_L(l)V(\mathbf x)D(Lq/H,R/(Lq))$ with $q>1$ whose progressions contain
+none of $E$. The error $O_{L,E}(H^{-1}\log(2H))$ in replacing the excluded terms follows from the dyadic mass bound below.
+
+\subsection{The weighted progression estimate and outer moduli}
+Let $a(n)=1/n$ and write $v=a*g$ with Dirichlet convolution. At $p\nmid L$ we have $g(p)=v(p)-1/p$,
+$g(p^2)=-v(p)/p$, and $g(p^j)=0$ for $j\ge3$. At $p\mid L$ only $g(p)=-1/p$ is nonzero among positive powers.
+Consequently $\sum_n|g(n)|n^{1/3}<\infty$. The convolution and the harmonic sum on a dyadic interval give
+$\sum_{X\le x<2X}v(x)\ll_L 1$. We will also use
+$\sum_{X\le x<2X}3^{\omega(x)}v(x)\ll_L(1+\log X)^2$. To see this, convolve $a*a*a$ with the multiplicative
+weight whose local series is $(1+3v(p)t)(1-t/p)^3$. The absolute sum of that weight is finite, and the harmonic
+mass of $\tau_3(n)/n$ on a dyadic interval is $O((1+\log X)^2)$ by the elementary divisor-sum bound.
+
+For any modulus $b$, reduced residue $u\bmod b$, and interval $I\subset[X,2X)$ with $X\ge1$,
+\begin{equation}\label{eq:mixed-equidist}
+ \sum_{x\in I}v(x)
+ \left(\mathbf1_{x\equiv u\;(\mathrm{mod}\,b)}
+       -\frac{\mathbf1_{(x,b)=1}}{\varphi(b)}\right)
+ \ll_L X^{-1/3}.
+\end{equation}
+In the convolution only $(d,b)=1$ can contribute. Write $x=dz$. On every subinterval the count in the reduced
+class $u\overline d$ differs from the average over all reduced classes by at most one. Partial summation with $1/z$
+bounds its weighted discrepancy by $O(d/X)$. Summing over $d\le 2X$ gives \eqref{eq:mixed-equidist} from the
+absolute $1/3$ moment of $g$. The estimate is uniform in $b$ and holds for every subinterval needed below.
+
+The total mass of $V(\mathbf x)$ on $Q\le q<2Q$ is $O_L((1+\log Q)^3)$: partition each variable into dyadic
+intervals, and for any three scale indices there are $O(1)$ choices for the fourth. Write $J_H=\log(2H)$. To form
+the central range, choose dyadic endpoints $Q_-,Q_+$ with $Q_-\asymp H/J_H^4$ and $Q_+\asymp HJ_H^{70}$.
+In $\mathcal R$, moduli $q<Q_-$ contribute $O_L(J_H^{-1})$ by $|D(Lq/H,s)|\ll Lq/H$ and the dyadic mass bound.
+For $q\ge Q_+$ the mean part contributes $O_L(H(1+\log Q_+)^3/Q_+)$. For the observed part use
+$\mathbf1_{q\ge Q_+}\le q/Q_+$ and expand the lattice sum at each nonexcluded $h$. Then the contribution is at most
+\[
+ \frac{O_L(1)}{Q_+}\sum_{\substack{|h|<H\\h\notin E}}
+       \prod_{c\in E}\sum_{d\mid h-c}d\,v(d).
+\]
+Each divisor sum is $O_L((18/7)^{\omega(|h-c|)})$, since the factors at $5,7$ are bounded and for $p\ge11$
+we have $1+pv(p)\le18/7$. H\"older with exponent four and $(18/7)^4<44$ give a bound of
+$O_L(HJ_H^{43}/Q_+)$ using $44^{\omega(n)}\le\tau_{44}(n)$ and the elementary bound for its summatory function.
+The two outer estimates apply to each class of terms by restriction. It remains to evaluate the dyadic bands
+$[Q,2Q)$ between $Q_-$ and $Q_+$.
+
+\subsection{The four sectors}
+For a class $c$ put $x=x_c$, $m=q/x$, and $b=Lm$. In a band $[Q,2Q)$ define the sector for $c$ by $b\le Q^{1/5}$.
+Two sectors would imply $q\le(q/x_c)(q/x_{c'})\le Q^{2/5}/L^2$, since $x_c x_{c'}$ divides $q$. Thus the sectors
+are disjoint. Let $R_m\bmod b$ denote the root specified by $l$ and by the three fixed variables. The CRT gives
+\begin{equation}\label{eq:mixed-sector-phase}
+ \frac{R}{Lq}\equiv \frac{(R_m-c)\overline x}{b}+\frac{c}{Lq}\pmod1.
+\end{equation}
+Indeed $R-c=xt$ and $t\equiv(R_m-c)\overline x\bmod b$. The denominator of the first fraction after reduction is
+$n=mL/\gcd(L,l-c)$, because at every $p\mid m$ the assigned collision class differs from $c\bmod p$.
+The difference from omitting $c/(Lq)$ in $D$ is $O_E(H^{-1})$ by the Lipschitz bound, so summing over the central
+range costs $O_{L,E}(J_H^4/H)$. In $\mathcal R$ one always has $n>1$ in a sector, since $n=1$ forces $m=1$ and
+$l=c\bmod L$, the terms already accounted for in \eqref{eq:mixed-split}.
+
+On averaging over $x\bmod b$ in the reduced classes, the first fraction of \eqref{eq:mixed-sector-phase}
+ranges uniformly over the fractions with reduced denominator $n$. Thus the average of $D(T,\cdot)$ is
+\[
+ U_n(T)=\frac1{\varphi(n)}\sum_{u\bmod n}^{*}D(T,u/n)
+       =\frac1{\varphi(n)}\sum_{d\mid n}\mu(d)D(Td/n,0),
+\]
+where the last equality follows by inclusion--exclusion and the lattice identity
+$\sum_{u\bmod n}D(T,u/n)=D(T/n,0)$. For $x$ in its sector interval the scale is $X=Q/m\gg Q^{4/5}$.
+The variation in $T$ of $D(T,s)$ on an octave, plus its supremum, is $O(1+T)$ on that octave, uniformly in $s$.
+This follows from the formula with $\psi$, since the derivative away from the break points is $O(1+T^{-1})$.
+Apply partial summation and \eqref{eq:mixed-equidist} to the $\varphi(b)$ classes. As $T=Lq/H\ll_L J_H^{70}$,
+replacing the sector by its averaged version costs $O_L((1+J_H^{70})bX^{-1/3})$ for the inner sum.
+Here $bX^{-1/3}\ll_L Q^{-1/15}$. The three outer weights have total mass $O_L((1+\log Q)^3)$, and the
+number of bands is $O(\log J_H)$, so the total replacement error is $o(1)$.
+
 \begin{lemma}\label{lem:int}
-For $s\in\mathbb R\setminus\mathbb Z$, $\displaystyle\int_0^\infty D(T,s)\frac{dT}T=-\log|2\sin\pi s|$. Hence for $n\ge2$,
+For $s\notin\mathbb Z$ and $n>1$,
 \[
-\frac1{\varphi(n)}\sum_{u\in(\mathbb Z/n)^\times}\int_0^\infty D\Bigl(T,\frac un\Bigr)\frac{dT}T=-\frac{\Lambda(n)}{\varphi(n)}.
+ \int_0^\infty D(T,s)\frac{dT}{T}=-\log|2\sin\pi s|,
+ \qquad \int_0^\infty U_n(T)\frac{dT}{T}=-\frac{\Lambda(n)}{\varphi(n)}.
 \]
 \end{lemma}
 \begin{proof}
-From $D=\sum_{h\ne0}c_h(1/T)\e(hs)$ and $\int_0^\infty c_h(1/T)\,dT/T=1/(2|h|)$ we get
-$\sum_{h\ge1}\cos(2\pi hs)/h=-\log|2\sin\pi s|$. Since $\sum_h1/(2|h|)$
-diverges, the interchange needs a word: integrate over $T\in[T_0^{-1},T_0]$ first, where the Fourier series converges
-uniformly, and let $T_0\to\infty$ using Abel summation in $h$ (the partial sums of $\e(hs)/h$ are bounded for $s\notin\mathbb Z$)
-together with $D(T,s)=O(T)$ as $T\to0$ and $D(T,s)=-1/T$ for large $T$ when $s\notin\mathbb Z$ is fixed. For the average, $\prod_u|1-\e(u/n)|=\Phi_n(1)$ and
-$\log\Phi_n(1)=\Lambda(n)$ for every $n\ge2$.
-\end{proof}
-
-\begin{lemma}[phase lemma]\label{lem:phase}
-Let $q=x\,y_1\cdots y_r$ with pairwise coprime squarefree factors, and let $R$ be the CRT root with $R\equiv c_x\ (x)$ and
-$R\equiv c_j\ (y_j)$. Put $m=q/x$, $\bar x=x^{-1}\bmod m$, $M_j=m/y_j$. Then
+By periodicity assume $0<s<1$ and integrate first over $T\ge1/N$ with $N$ a positive integer. Only the $2N$
+distances $j+s,j+1-s$ for $0\le j<N$ can contribute a nonzero tent term. Their sum is $N^2$. Direct integration
+of each tent and of $-1/T$ in $D$ gives
 \[
-\frac Rq\equiv\frac{C\bar x}m+\frac{c_x}q\pmod1,\qquad C=\sum_j(c_j-c_x)M_j\,(M_j^{-1}\bmod y_j).
+ 2N(\log N-1)-\log\frac{\Gamma(N+s)\Gamma(N+1-s)}{\Gamma(s)\Gamma(1-s)}.
 \]
-\end{lemma}
-\begin{proof}
-$R-c_x$ vanishes modulo $x$, so $R-c_x=xT$ with $T\equiv(c_j-c_x)\bar x\pmod{y_j}$ for each $j$; by CRT $T\equiv C\bar x\pmod m$,
-and $R/q=c_x/q+T/m$. (Checked in exact rational arithmetic on 3000 random four-factor configurations: no mismatch.)
+The omitted interval contributes $O(1/N)$ since $D(T,s)=O(T)$ near zero. Stirling's formula and the gamma
+reflection identity give the stated limit. For the average use
+$\prod_{u\bmod n}^{*}|1-\e(u/n)|=\Phi_n(1)$ and $\log\Phi_n(1)=\Lambda(n)$.
 \end{proof}
 
-\subsection{Proof sketch}
-\emph{Single-class terms give the logarithm.} If only one variable is nontrivial (class $c$), the root is $c$ exactly and
-the term is $CK(c)\sum_qv_c(q)J_0(6q/H)+O(|c|\log H/H)$; by~\eqref{eq:model1} its $\log H$ coefficient is
-$-CK(c)E_c(0)=-\kappa_c$.
+To pass to the sector limit, subtract $D(T/n,0)$ in the divisor formula for $U_n$ since $\sum_{d\mid n}\mu(d)=0$.
+For any $d\mid n$, with $U=T/n$, the difference $D(dU,0)-D(U,0)$ is $O(dU)$ for $U\le1/d$, $O(1)$ for
+$1/d<U<1$, and $O(U^{-1})$ for $U\ge1$ (where $D(U,0)=1-1/U$). The dyadic mass estimate for $v(x)$
+therefore gives
+\[
+ \sum_{x\ge1} v(x)|U_n(Lmx/H)|
+ \ll_L \frac{\tau(n)(1+\log n)}{\varphi(n)}.
+\]
+This dominates the sector sums uniformly in $H$. There are $3^{\omega(m)}$ assignments of the primes of $m$
+to the three other classes, each with weight $v(m)$. Since $n/m$ divides the fixed $L$, the majorant summed
+over $m$ is finite, by the local bound $6v(p)/(p-1)=O(p^{-2})$ and its log-weighted version.
 
-\emph{The constant.} As $H\to\infty$ the mass sits where one class variable $q_c$ is large and the rest (the residue $l$
-modulo $6$, a bounded $m$ and residues $x_p\ne c$ for $p\mid m$) is bounded. By Lemma~\ref{lem:phase},
-$R/(6q)=t/(6m)+c/(6q)$ with $t=(R_m-c)\bar q_c\bmod6m$, and $\bar q_c$ equidistributes over the units modulo $6m$. Pure
-on-lattice classes ($m=1$, $l\equiv c$) give the Mellin constant of~\eqref{eq:model1} at scale $H/6$. Every other
-configuration contributes its density $CK(l)E_c(0)\prod_{p\mid m}v_p(x_p)/(1+v_c(p))$ times the unit average of
-Lemma~\ref{lem:int}, so, since the residual moduli are squarefree, only prime $n'$ survive: the lattice moduli $n'\in\{2,3\}$ and single extra primes.
-Merdy's sector constant $-AE_v(0)\log3$ is the case $n'=3$. This yields~\eqref{eq:beta12}.
+For fixed $m$ and $l$, set
+\[
+ \mathcal E(s)=\zeta(1+s)^{-1}\prod_{p\nmid L}(1+v(p)p^{-s}),\qquad
+ \mathcal E_m(s)=\mathcal E(s)\prod_{p\mid m}(1+v(p)p^{-s})^{-1}.
+\]
+The weight $v(x)\mathbf1_{(x,m)=1}$ has summatory function
+$\mathcal E_m(0)\log X+B_m+O_{L,m}(X^{-1/3})$ for a constant $B_m$. This follows by applying the same
+convolution argument to this weight and using $\sum_{j\le Y}1/j=\log Y+\gamma+O(1/Y)$.
+Every compact interval of $T>0$ lies in the sector range for sufficiently large $H$ when $m$ is fixed.
+Partial summation gives the integral against $\mathcal E_m(0)dT/T$ there. The tails tend uniformly to zero as
+the compact interval expands, since $U_n(T)=O(T)$ near zero and equals $-1/T$ for $T>n$, with $n$ fixed.
+The sector limit for this assignment is therefore $-K_L(l)v(m)\mathcal E_m(0)\Lambda(n)/\varphi(n)$ by
+Lemma~\ref{lem:int}. Summation over assignments is justified by the preceding majorant.
 
-\emph{Changes to Merdy's argument.} Small and outer moduli carry over. The sectors become four, one per class, each handled
-by Merdy's Steps~2--3 with $n'\le Q^{1/5}$; the majorant is $\prod_{p\mid m}3v(p)\tau(p)(1+\log p)/\varphi(p)$, summable.
-The transition range does not carry over verbatim: with four distinct roots, summing one variable leaves the other three
-in the phase modulus, of size about $M^3$. For boxes with four near-maximal variables, call a fixed variable
-\emph{strongly good} if it has a prime factor in $[J^B,M^{1/2}/J^B]$. If two fixed variables $y_2,y_3$ are strongly good,
-apply~\cite[Lemma~8]{DM} with $q_3=y_3/p_{y_3}$, $q_2=y_2/p_{y_2}$, $q_1=y_1p_{y_2}p_{y_3}$; then $q_1\ge J^{2B}$ gives
-$q_1^{-1/8}\le J^{-B/4}$, the factor $3^{\omega(q_1)}$ is averaged over $y_1$, and with threshold $J^{2000}$, $B=20000$ every term
-saves $J^{-100}$. The complementary mass is $O(B\log J/J)$ per variable (three classes of the excluded part: $1$, one prime,
-two primes), and a partition of unity over the three fixed variables leaves either two strongly good variables or two bad
-ones, the latter bounded absolutely by $O((B\log J/J)^2)$. Over all boxes and bands the total is $O((\log J)^7/J)$.
-Boxes with three near-maximal variables use Merdy's Type~E2 argument unchanged; boxes with at most two are regular. \qed
+\subsection{Cancellation outside the sectors}\label{sec:mixed-transition}
+Let $J=\log(2Q)$. Use the Fourier expansion of $D$ and truncate at $|\nu|\le J_H^{80}$. The discarded part is
+$O(Lq/(HJ_H^{80}))=O_L(J_H^{-10})$ per term. For $T=Lq/H$ on the band, the supremum plus total variation
+of $c_\nu(1/T)$ is $O(1/|\nu|)$. This follows by differentiating $T\sin^2(\pi\nu/T)/(\pi^2\nu^2)$ and using
+$|\sin u|\le\min(|u|,1)$. Partial summation thus costs $O(\log J)$ per band. We bound the partial sums of
+$V(\mathbf x)\e(\nu R/(Lq))$ over $Q\le q\le Y<2Q$ outside the sectors, uniformly in $Y$ and $\nu$.
+It suffices to fix $l$.
+
+Partition the four variables into dyadic boxes, with largest scale $M$, and always sum a variable $x=x_c$
+of scale $M$. Thus $M\gg Q^{1/4}$. For large $Q$ every progression containing a point of $E$ lies in that
+point's sector, since its other three variables equal one. With the other variables fixed, the band and sector exclusions cut
+$x$ to an interval: the exclusion for $c$ depends only on $m$, and each other exclusion is a lower bound on $x$.
+By \eqref{eq:mixed-sector-phase} we can discard the twist in the exponential at total cost
+$O_{L,E}(|\nu|J^3/Q)$ per band. Write $\xi(n)=ng(n)$, so $xv(x)=\sum_{d\mid x}\xi(d)$. Truncating at
+$d\le J^{40}$ costs $O_L(J^{-10})$ per box, since the omitted mass in the summed variable is at most
+$2\sum_{d>J^{40}}|g(d)|$. Only $(d,Lm)=1$ contributes.
+Set $b_0=L\prod_{p\mid m,\,p\mid \nu}p$ and $n_g=Lm/b_0$, so $b_0\le L|\nu|$.
+After writing $x=dz$, split $z$ into reduced classes modulo $b_0$. The $b_0$ part of the phase is constant,
+and in the $n_g$ part the numerator is a unit by the calculation of $n$ above. Writing $z=z_0+b_0 t$ and
+translating $t$ modulo $n_g$ leaves an inverse sum over a consecutive interval. Its length is at most
+$N=\lceil 2M/(db_0)\rceil\gg_L M/J^{121}$. Partial summation removes $1/x$ at cost $O(1/M)$. A bound
+$\epsilon N$ for every such interval gives $O_L(\epsilon)$ in the weighted sum over $x$, because
+$b_0N\ll M/d$ and $\sum_d|\xi(d)|/d<\infty$.
+
+For a squarefree factorisation $n_g=q_1q_2q_3$ and a unit numerator, Dartyge--Martin~\cite[Lemma~8]{DM}
+bounds the inverse sum divided by $N$ by a constant times
+\begin{equation}\label{eq:mixed-dm}
+ (q_3/N)^{1/2}+(q_2/N)^{1/4}
+ +3^{\omega(q_1)}\left(q_1^{-1/8}+
+                  \left(\frac{\sqrt{q_1}\log(2q_1)}{N}\right)^{1/4}\right).
+\end{equation}
+The estimate may be evaluated at the upper length $N$, since its unnormalised bound is nondecreasing in the
+length. The good part of a fixed variable means the factor remaining after deleting the primes dividing $\nu$.
+These three good parts are pairwise coprime and multiply to $n_g$.
+
+Call a box regular if at most two scales, including $M$, are at least $M/J^{2000}$. In a regular box let $q_1$
+be the largest of the three good parts and let $q_2,q_3$ be the other two. These can be chosen so that
+$q_2,q_3\le 2M/J^{2000}$, since at most one fixed variable exceeds that bound. If $q_1<Q^{1/20}$, then
+$Lm=b_0n_g\ll_L J^{80}Q^{3/20}<Q^{1/5}$, contradicting the sector exclusion. Otherwise $q_1\le2M$,
+so \eqref{eq:mixed-dm} saves $J^{-100}$ apart from $3^{\omega(q_1)}$.
+
+For the other boxes call a fixed variable good if it has a prime factor in
+$[J^{20000},\sqrt M/J^{20000}]$. On a scale at least $M/J^{4000}$, the $v$-mass of the complement is
+$O_L(\log J/J)$. To verify this, write a complementary variable as a product of a $J^{20000}$-smooth part and
+zero, one, or two primes above $\sqrt M/J^{20000}$. Three such primes exceed $2M$. The entirely smooth part
+has dyadic mass $O_L(J^{-100})$ by Rankin's trick with exponent $1/(20000\log J)$ and the Euler product over
+primes below $J^{20000}$. For one large prime, after fixing the smooth part the dyadic prime mass is $O(1/J)$
+by Chebyshev's bound, and the total smooth mass is $O_L(\log J)$ by the Euler product. With two large primes,
+the first lies between $\sqrt M/J^{20000}$ and $2\sqrt M J^{20000}$ and has total reciprocal mass
+$O(\log J/J)$ by the same dyadic estimate. The second again has mass $O(1/J)$ after the first and the smooth
+part are fixed. This proves the complementary bound.
+
+If the smallest scale is less than $M/J^{4000}$, two fixed variables have scales at least $M/J^{2000}$.
+Partition by the first of these that is good, or by both being complementary. In the first case extract a
+witness prime $p$ from the good variable, take $q_2=p$, take $q_3$ to be the good part of the smallest variable,
+and put the rest of $n_g$ in $q_1$. Here $q_1\le 4M^2/J^{20000}$. Its lower bound is
+$\gg_L \sqrt M/J^{2080}$, because the scale of the variable supplying $p$ is at least $M/J^{2000}$,
+$p\le\sqrt M$, and the removed part divides $|\nu|$. These bounds and $q_3\le2M/J^{4000}$ give the same
+saving in \eqref{eq:mixed-dm}. In the remaining case the two complementary masses give
+$O_L((\log J/J)^2)$.
+
+If the smallest scale is at least $M/J^{4000}$, partition according to the first pair of fixed variables that
+are both good, or according to the absence of such a pair. For the pair extract primes $p,p'$ and assign
+the good parts of their respective variables divided by $p,p'$ to $q_2,q_3$. Put the two primes and the
+remaining good part in $q_1$. All witness primes survive the removal of primes dividing $\nu$. Now
+$q_2,q_3\le2M/J^{20000}$ and $J^{40000}\le q_1\le 2M^2/J^{40000}$, which again suffice in
+\eqref{eq:mixed-dm}. In the absence of a good pair, at least two of the three fixed variables are
+complementary, with the same absolute mass bound as before. All these partitions constrain only the fixed
+variables, leaving the summed variable on its interval.
+
+In the applications of \eqref{eq:mixed-dm}, $3^{\omega(q_1)}$ is bounded by the product of
+$3^{\omega(y)}$ over the three fixed variables $y$, at dyadic mass cost $O_L(J^6)$. Each box where the
+exponential estimate applies therefore costs $O_L(J^{-10})$, including the weight truncation.
+There are $O(J^3)$ boxes in total and $O(J(\log J)^2)$ with at least three scales within $J^{2000}$ of the
+largest: two scale indices differ from the largest by $O(\log J)$ and the band fixes the fourth up to $O(1)$.
+It follows that the partial sums are $O_L((\log J)^4/J)$ uniformly. Summing the Fourier variation and the
+$O(\log J_H)$ bands gives $o(1)$ for the portion of $\mathcal R(H)$ outside the sectors.
+
+\subsection{Assembling the constant}
+The one-pole model \eqref{eq:model1} applied to \eqref{eq:mixed-split} gives coefficient
+$-C_L K_L(c)\mathcal E(0)=-\kappa_c$ for $\log H$ and constant
+$\kappa_c(\log L+1-\gamma-\log(2\pi)-\mathcal E'(0)/\mathcal E(0))$ for class $c$.
+In the sector limit the reduced denominator $n$ is squarefree, so only prime $n$ contribute.
+If $n=p\mid L$, then $m=1$ and $l$ differs from $c$ at $p$ alone. If $n=p\nmid L$, then $m=p$,
+$l\equiv c\bmod L$, and there are three other classes to which $p$ can be assigned.
+
+Put $\lambda_{p,c}=(1-1/p)r_p(c)$. The constant can be written without dividing by a local factor:
+\begin{equation}\label{eq:beta12}
+ \beta_{k_1,k_2}
+ = |E| +(1-\gamma-\log(2\pi))\sum_{c\in E}\kappa_c
+    +\sum_{c\in E}\sum_p
+       (\lambda_{p,c}-1)\log p\prod_{\ell\ne p}\lambda_{\ell,c}.
+\end{equation}
+To see this at $p\mid L$, the term of $\log L-\mathcal E'(0)/\mathcal E(0)$ is
+$(1-1/(p-1))\log p$. The sector contributes
+\[
+ -C_L\mathcal E(0)\prod_{\substack{\ell\mid L\\\ell\ne p}}r_\ell(c)
+        \frac{p-r_p(c)}{p-1}\log p ,
+\]
+where the mean-one identity supplies $p-r_p(c)$ after summing over $l\bmod p$ with $l\ne c$.
+Adding these gives the $p$ term of \eqref{eq:beta12}, also when $r_p(c)=0$.
+For $p\nmid L$, the combined model and three sector terms, divided by $\kappa_c$ if it is nonzero, have
+coefficient
+\[
+ \frac{v(p)}{1+v(p)}-\frac1{p-1}
+        -\frac{3v(p)}{(1+v(p))(p-1)}
+ =\frac{\lambda_{p,c}-1}{\lambda_{p,c}},
+\]
+using the mean-one identity $r_p^{\rm gen}(1+4v(p)/p)=1$.
+Here $\lambda_{p,c}=1-1/(p-2)^2$, so the prime sum converges absolutely. This completes the proof of
+Theorem~\ref{thm:gaps2}.
 
 \section{Numerical evidence}\label{sec:num}
 All computations use exact sieved local factors: Merdy's program generalised to arbitrary $k$ (lattice $L$, the factors at
@@ -469,9 +660,9 @@ $(10,14)$ & $3.84282$ & $-1.89491$ & $-1.8852$ & $-1.8886$\\\bottomrule
 \end{tabular}
 \caption{$F_{k_1,k_2}(H)+\alpha\log H$ for two gaps. Values fluctuate by about $10^{-2}$ in $H$; the largest miss is
 $(4,10)$ at $H=10^7$ ($1.6\cdot10^{-2}$; $-2.462$ at $H=3\cdot10^6$). A longer sieve to $H=5\cdot10^8$ (400 values of $H$) for $(2,8)$,
-$(12,30)$, $(2,4)$, $(10,14)$ gives residuals with means $3.2$, $3.2$, $0.7$, $1.3\cdot10^{-3}$ over $[2\cdot10^8,5\cdot10^8]$,
-and $-0.1$, $2.3$, $0.7$, $0.7\cdot10^{-3}$ at $H=4.9\cdot10^8$, still falling: there is no common offset above
-$2.5\cdot10^{-3}$. The predicted $\beta$ is stable to eight digits when the prime sums are extended from $3\cdot10^5$ to $10^6$.}
+$(12,30)$, $(2,4)$, $(10,14)$ gives mean residuals of $(2.15,2.91,0.47,1.27)\cdot10^{-3}$ over
+$2\cdot10^8\le H<5\cdot10^8$. At the last sampled value $H=492291774$ the residuals are
+$(-0.12,2.34,0.74,0.82)\cdot10^{-3}$ in the same order.}
 \end{table}
 
 \section{Formalisation}\label{sec:lean}
@@ -482,8 +673,9 @@ identities at generic primes and at $p\mid k$; the coefficient $\log p/(p-1)$ at
 coefficient; the local $T_k$ identities; the second logarithmic derivatives used in $\beta_k$; the averaged degenerate
 local identity; the sector weight $(u+v)/(1+v)=3/(p-3)$; the reciprocity law and the general-$k$ phase
 formula~\eqref{eq:phase}; the unit-average bijection; the shape of $J_0$; and the degenerate identity~\eqref{eq:deg}
-(under the hypothesis $k\le2H$). Lemmas~\ref{lem:int} and~\ref{lem:phase} and the two-gap identities are not formalised.
-The analytic estimates (model sums, Weil and Dartyge--Martin bounds, the transition range) are not formalised.
+(under the hypothesis $k\le2H$). The repository also formalises the one-pole model-sum asymptotic used in
+Section~\ref{sec:gaps2}. The unequal-gap lattice integral (Lemma~\ref{lem:int}), reduction, and transition estimate
+remain to be formalised.
 
 \section{Goldbach pairs}\label{sec:goldbach}
 Correlating the Goldbach representations of an even $N$ at shift $h$ means counting $n$ with $n$, $N-n$, $n+h$ and $N-n-h$
@@ -495,7 +687,7 @@ Goldbach conjecture itself.
 
 \section{Limits of the method and outlook}\label{sec:outlook}
 \paragraph{$k$ far beyond $H$.} In the transition range the phase after summing a variable $x$ with the others fixed is
-$hC\bar x/m+hc_x/q$ (Lemma~\ref{lem:phase}). For an $a$-variable ($c_x=0$) there is no twist, and the Weil and
+$hC\bar x/m+hc_x/q$ (cf.~\eqref{eq:mixed-sector-phase}). For an $a$-variable ($c_x=0$) there is no twist, and the Weil and
 Dartyge--Martin bounds are uniform in the numerator, hence in $k$. For a $b$- or $c$-variable ($c_x=\pm k$) the whole phase is
 the Kloosterman fraction $hk\bar m/x$ with the summed variable as modulus and numerator $hk$, against moduli of size about
 $H$; the numerator is $k/H$ times the modulus. Abel summation (Section~\ref{sec:theta}) handles the twist up to $k\le H^{1+o(1)}$, but the theorem we prove is
