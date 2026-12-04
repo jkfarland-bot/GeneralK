@@ -20,3 +20,4 @@ public import Model.Equi
 public import Model.Small
 public import Model.Outer
 public import Model.OuterQ
+public import Model.Moment

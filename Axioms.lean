@@ -50,3 +50,7 @@ open HypT
 #print axioms MS.prop43
 #print axioms MS.weighted_mass
 #print axioms MS.outer_small
+#print axioms MS.tauj_moment
+#print axioms MS.Fdiv_cube_le
+#print axioms MS.triple_moment
+#print axioms MS.weighted_tail
