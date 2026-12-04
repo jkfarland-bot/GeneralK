@@ -406,9 +406,10 @@ of the even parameter. The probability is $O_{a,b,u,v}(1/q)$
 when $q$ can divide $k_i=O(X)$, and it is zero otherwise.
 Expanding the finite product for $T_i^2$ shows
 $\mathbb E(T_i^2-1)=O_{a,b,u,v}(1/P)$.
-Since $(T_i-1)^2\le T_i^2-1$, Cauchy–Schwarz gives
-$\mathbb E|1-(1+O(1/P))T_1T_2|=O_{a,b,u,v}(P^{-1/2})$.
-Thus removing the truncation costs $O(X^3P^{-1/2})$.
+Since $T_i\ge1$, the inequality
+$0\le T_1T_2-1\le((T_1^2-1)+(T_2^2-1))/2$
+gives $\mathbb E|1-(1+O(1/P))T_1T_2|=O_{a,b,u,v}(1/P)$.
+Thus removing the truncation costs $O(X^3/P)$.
 Letting $X$ tend to infinity and then $P$ tend to infinity
 gives the displayed normalized asymptotic.
 The same removal of prime powers and short initial intervals

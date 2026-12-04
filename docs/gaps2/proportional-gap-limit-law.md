@@ -145,6 +145,10 @@ $\mathbb E(A^2+B^2)=377/96$, and $\mathbb E(AB)=117/64$.
 The Euler products give $M_2\approx1.491110003$ and
 $M_{+-}\approx0.550395650$, for a limiting variance
 of approximately $0.305597334$.
+For this example, a finite calculation of the two Euler coefficients
+over 65,536 sampled pairs at $H=10^6$ gives mean $2.751461$
+and variance $0.303879$ for their weighted combination. Its sample
+standard error for the mean is $0.002153$.
 
 For intervals inside $(0,1)$ the tent limit has a bounded density.
 Indeed, the factors at $p=3$ make at least one of $Z_+,Z_-$
@@ -158,6 +162,88 @@ on the slope give a bounded density. Its support is unbounded
 above. For any fixed $Y$, the local outcome $(b_p,g_p)$ at all
 odd primes through $Y$ has positive probability, and then
 $Z_+\ge \prod_{2<p\le Y} b_p\prod_{p>Y}g_p\to\infty$ as $Y$ grows.
+
+## The joint law of the logarithmic coefficient and constant
+
+In the independent-prime model define
+
+$$
+L_\pm=\sum_{p>2}(L_{p,\pm}-1)\log p\prod_{\substack{q>2\\q\ne p}}L_{q,\pm}.
+$$
+
+This formula includes a zero factor at $3$ without division.
+Let $\theta_c$ run through $0,U_1-U_2,U_1,-U_2$.
+Use $\sigma(c)=+$ for the first two positions and $\sigma(c)=-$
+for the last two. If $C_H$ is the logarithmic coefficient of
+the actual sampled gaps, then the pair
+$(C_H,F_{k_1,k_2}(H)+C_H\log H)$ converges in distribution
+and moments to
+
+$$
+\left(AZ_++BZ_-,\
+\sum_c\left[w(\theta_c)(1-\gamma Z_{\sigma(c)}+L_{\sigma(c)})
+                     +Z_{\sigma(c)}I(\theta_c)\right]\right),
+$$
+
+where $I$ is the [moving tent integral](proportional.md#the-expansion).
+
+To control the logarithmic Euler coefficients in the cutoff
+argument, their absolute prime tails multiplied by the
+remaining products are bounded by a constant times
+$M_C(D_\sigma) A_Y(D_\sigma)$, where
+
+$$
+A_Y(D)=\sum_{p>Y}\frac{\log p}{p}\mathbf1_{p\mid D}
+                  +\sum_{p>Y}\frac{\log p}{p^2}.
+$$
+
+By the congruence bound, the $L^r$ norm of $A_Y$ is
+$O_r(\sum_{p>Y}(\log p)/p^{1+1/r})$ for every finite
+$r\ge1$. It tends to zero uniformly in the sampled gaps.
+Hölder's inequality with $2r$ in the two factors gives
+uniform convergence of the logarithmic coefficients after truncation. For the terms
+with $p\le Y$, the product above $Y$ tends to one by the
+previous tail argument. The same estimates apply to the
+independent-prime model. The uniformly valid constant term
+in the moving-gap expansion now gives the joint law.
+
+The mean of $F_{k_1,k_2}(H)$ consequently has both terms
+
+$$
+\mathbb E F_{k_1,k_2}(H)
+=-\mathbb E(A+B)\log H
++\mathbb E\sum_c\bigl[(1-\gamma)w(\theta_c)+I(\theta_c)\bigr]+o(1).
+$$
+
+For this statement, the mean logarithmic coefficient needs a
+rate. At $p\ge5$, divide each local factor by $g_p$ and
+write it as $1$ plus a nonnegative weight $O(p^{-2})$
+at a collapse and a nonnegative weight $O(p^{-1})$
+at a nonzero equality in the respective lane.
+Expanding the product gives squarefree moduli $q=q_1q_2$,
+with the equality primes assigned to $q_2$ and thus
+$q_2\mid D_\sigma$. Since $\Pr(q_2\mid D_\sigma)\ll1/q_2$,
+the expected absolute $q^{1/2}$-moment of the expansion
+is bounded by a convergent Euler product with local
+increments $O(p^{-3/2})$. The same bound holds for the
+complete residue mean.
+
+Discard $q>H^{1/2}$ at cost $O(H^{-1/4})$ in the mean.
+For the remaining moduli, CRT and Riemann summation of
+the bounded Lipschitz positional weight have error
+$O(q/H)$ times the complete mean of the nonnegative
+local weight. The factor at $3$ is handled in this same
+CRT modulus. Removing equal integer gaps, if the intervals
+overlap, costs at most $H^{-1}(\log(2H))^C$ here, since the
+absolute truncated product is at most a fixed power of
+$\log(2H)$. Thus $\mathbb E C_H=\mathbb E(A+B)+O(H^{-1/4})$.
+Also $\mathbb E L_\pm=0$, by independence and
+$\mathbb E L_{p,\pm}=1$, with absolute integrability
+justified by the logarithmic tail bound. These facts give the
+stated average.
+For the intervals $[1/2,3/4]$ and $[1/8,3/8]$, the constant
+term in this mean is approximately $-2.447836332$, from
+integrating the four tent contributions over the two intervals.
 
 ## Compactly supported weights
 
