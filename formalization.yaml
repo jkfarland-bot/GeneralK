@@ -21,8 +21,10 @@ project:
     - E'(0) + o(1) for f = g ⋆ (1/n), and = -½E(0) log² X
     - (E(0)(2γ + log 2π - 1) + E'(0)) log X + o(log X) for f = g ⋆ (τ(n)/n).
     The two-pole sum carries the leading -½ log² H term of the GeneralK
-    Theorem A (T*). The repository also contains exact local identities from
-    the GeneralK project.
+    Theorem A (T*). The library also proves the finite two-pole remainder
+    after subtracting the quadratic and linear logarithmic terms. It
+    formalizes the unequal-gap Euler-product reduction and its weighted
+    Chinese remainder theorem decomposition into lattice sums.
   authors:
     - "Farland, Joseph S."
   license: "Apache-2.0"
@@ -56,9 +58,11 @@ sources:
     location: "Zenodo record 24741964 (v24.4, 2 December 2026)"
     relationship: "formalizes"
     note: >-
-      Proposition 3.4 (model sums sum_q f(q) J₀(q/X) for weights with zeta(1+s)^j E(s)):
-      we prove j = 1 to o(1) and j = 2 to o(log X), under the hypothesis
-      sum |g(d)| (1 + log d)^j / d < ∞.
+      Model sums sum_q f(q) J₀(q/X) for weights with zeta(1+s)^j E(s).
+      The comparator checks the one-pole formula to o(1) and the two-pole
+      formula to o(log X), under the hypothesis sum |g(d)| (1 + log d)^j / d < ∞.
+      MS.modelSum_two_finite gives the finite two-pole remainder under the same
+      summability hypothesis.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "On Hardy and Littlewood's contribution to the Goldbach conjecture"
@@ -84,17 +88,21 @@ related_formalizations: []
 
 status:
   scope: >-
-    Fully formalized: the limit statement GS.fejerSum_asymptotic for the
+    The comparator checks the limit statement GS.fejerSum_asymptotic for the
     Fejér-weighted sum over 0 < |h| < H, H → ∞ through the natural numbers.
-    Also fully formalized: MS.model_sum_one_pole and MS.model_sum_two_poles
-    (Merdy's Prop. 3.4, j = 1 and j = 2). Not formalized: an explicit error
-    term, the unweighted sum, the k ≥ 3 cases of Montgomery–Soundararajan,
-    the constant term of the j = 2 model sum, and the large-moduli estimates
-    (Weil bound) that connect the model sums to the GeneralK Theorem A. The HypT library contains only
-    exact local identities from the GeneralK note, not its asymptotic theorems.
+    It also checks MS.model_sum_one_pole through its constant term and
+    MS.model_sum_two_poles through its quadratic and linear logarithmic terms.
+    The library proves the finite two-pole remainder in MS.modelSum_two_finite and
+    formalizes the exact unequal-gap reductions, local residue averages,
+    progression estimates, and moving lattice identities. The manuscript
+    and proof notes give the large-moduli transition estimates used in the
+    global GeneralK asymptotic expansions.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
 
 automation:
   methods:
@@ -107,11 +115,15 @@ automation:
         spend_usd: "subscription-based"
         hardware: "API-only"
       prompting_notes: "The human chose the target theorem; the agent planned the proof route, checked the reduction numerically, then formalized it module by module."
+    - method: "agent"
+      framework: "Codex (OpenAI)"
+      tool_setup: "Lean 4 and pinned Mathlib builds and axiom audits for the moving-gap and unequal-gap development."
   spend_usd: "subscription-based"
   notes: >-
-    J. S. Farland selected the target and directs the project; the proof route,
-    numerical checks and Lean code were produced by Claude Code and checked by
-    Lean's kernel.
+    J. S. Farland selected the target and directs the project. Claude Code
+    developed the original proof route, numerical checks, and Lean code.
+    Codex developed the extensions on growing gaps and weights and the
+    associated Lean results. Lean's kernel checks the formal proofs.
 
 fidelity:
   divergences: >-
@@ -119,7 +131,9 @@ fidelity:
     formalization proves the same main term with an unquantified o(1) error.
     For Merdy's Prop. 3.4 we write the weight as f = g ⋆ (1/n) or g ⋆ (τ(n)/n)
     with an explicit summability hypothesis on g instead of analytic
-    conditions on E(s), and for j = 2 we prove the log² and log terms only.
+    conditions on E(s). The two-pole comparator statement gives the log² and
+    log terms. MS.modelSum_two_finite gives the finite remainder limit using
+    an integral expression for the kernel constant.
 
 review:
   status: "self-assessed"
@@ -139,7 +153,7 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Proof in GS.Main as GS.fejerSum_add_log_tendsto; Solution.lean restates it."
-    - source: "Merdy, Zenodo 24741964, Prop. 3.4 (j = 1)"
+    - source: "One-pole analogue of Merdy's model sum"
       lean: "MS.model_sum_one_pole"
       module: "Challenge"
       status: "proved"
@@ -148,7 +162,12 @@ alignment:
       lean: "MS.model_sum_two_poles"
       module: "Challenge"
       status: "proved"
-      note: "Proof in Model.Two as MS.modelSum_two; the constant term is not stated."
+      note: "Proof in Model.Two as MS.modelSum_two."
+    - source: "Two-pole model sum (j = 2), finite remainder limit"
+      lean: "MS.modelSum_two_finite"
+      module: "Model.WConstant"
+      status: "proved"
+      note: "The limit after subtracting the quadratic and linear logarithmic terms is given in terms of doublePoleKernelConstant."
 
 acknowledgements: >-
   Mathlib (Euler products, Stirling's formula, harmonic numbers, Tannery's
