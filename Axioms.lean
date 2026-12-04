@@ -152,3 +152,7 @@ open HypT
 #print axioms MS.proportionalPair_reflection
 #print axioms MS.proportionalPair_at_a
 #print axioms MS.proportionalAnchor_other_count
+#print axioms MS.card_goldbachLocalPairs
+#print axioms MS.card_goldbachLocalQuadruples_eq_sum
+#print axioms MS.card_goldbachLocalQuadruples_real
+#print axioms MS.goldbachLocalCorrelation_factor
