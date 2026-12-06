@@ -43,7 +43,8 @@ where $\mathfrak S(h)$ is the Hardy–Littlewood singular series of $\{0,h\}$. T
 
 Proof route (files in `GS/`): exact reduction `F(H) = 2C₂ Σ_d h(d) U(H/2d) − (H−1)` (`Reduce`, `Phi`); `U(Y) = ζ(2)Y − log Y + 1 − γ − log 2π + o(1)` via a Riemann sum for `∫₀¹ ψ(1/u) du = 2 − log 2π` and Stirling (`Riemann`, `Psi`, `M1`, `Tail`, `U`); Euler products for `Σh`, `Σh/d`, `Σh·log d` (`H`, `Summ`, `Euler`, `Log`); Tannery's theorem (`Main`).
 
-Submission to Palomar is at https://submit.palomar-registry.org/ with the full commit SHA, after CI passes.
+The three Comparator statements are registered as [PALOMAR-2026-12-05-000001 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000001&version=1).
+A version update uses that entry ID and the full commit SHA in the [Palomar submission form](https://submit.palomar-registry.org/), after the full mechanical preflight passes.
 
 ## Lean: model sums for one and two zeta poles
 

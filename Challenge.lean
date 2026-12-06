@@ -50,10 +50,10 @@ end GS
 # Model sums for one and two zeta poles
 
 K. L. Merdy's lattice discrepancy at `s = 0` is `D(t, 0) = ∑_{j ∈ ℤ} (1 - t|j|)₊ - 1/t`, and
-`J₀(t) = D(t, 0) - 1` (Merdy, Zenodo 24741964, Section 2). His Proposition 3.4 evaluates the
-two-pole model sum `∑_q f(q) J₀(q/X)` for his weights `u` and `z`, whose Dirichlet series are
-`ζ(1+s)² E_f(s)`. The `j = 2` statement below is a general-weight form of it (through the `log X`
-term), and the `j = 1` statement is the one-pole analogue, which Merdy does not state.
+`J₀(t) = D(t, 0) - 1` (Merdy, Zenodo 24741964, Section 2). Proposition 3.4 evaluates the
+two-pole model sum `∑_q f(q) J₀(q/X)` for the weights `u` and `z`. The `j = 2` statement
+below adapts that result to a general convolution weight and retains the quadratic and linear
+logarithmic terms. The `j = 1` statement is the one-pole analogue through its constant term.
 
 We write `E(s) = ∑_d g(d) d^{-1-s}`, so `E(0) = ∑ g(d)/d` and `-E'(0) = ∑ g(d) log d / d`.
 

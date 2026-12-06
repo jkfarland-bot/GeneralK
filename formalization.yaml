@@ -15,8 +15,8 @@ project:
     variance of primes in short intervals. The proof is elementary: an exact
     finite reduction to a one-variable sum, Euler products for the constants,
     a Riemann-sum evaluation of ∫₀¹ ψ(1/u) du via Stirling's formula, and
-    Tannery's theorem. The entry also proves a general-weight form of
-    K. L. Merdy's two-pole model sum and its one-pole analogue: with J₀(t) = ∑_j (1 - t|j|)₊ - 1/t - 1 and
+    Tannery's theorem. The entry also proves an adaptation of K. L. Merdy's
+    two-pole model sum and a one-pole analogue. With J₀(t) = ∑_j (1 - t|j|)₊ - 1/t - 1 and
     E(s) = ∑ g(d) d^{-1-s}, ∑_q f(q) J₀(q/X) = -E(0)(log X + γ + log 2π - 1)
     - E'(0) + o(1) for f = (g/n) ⋆ (1/n), i.e. f(q) = q⁻¹ ∑_{d∣q} g(d), and = -½E(0) log² X
     - (E(0)(2γ + log 2π - 1) + E'(0)) log X + o(log X) for f = (g/n) ⋆ (τ(n)/n), i.e. f(q) = q⁻¹ ∑_{d∣q} g(d) τ(q/d).
@@ -41,7 +41,7 @@ sources:
       - "Montgomery, Hugh L."
       - "Soundararajan, Kannan"
     id: "doi:10.1007/s00220-004-1222-4"
-    type: "article"
+    type: "paper"
     location: "Comm. Math. Phys. 252 (2004), 589–617; arXiv:math/0409258"
     relationship: "independently-proves"
     note: >-
@@ -54,18 +54,18 @@ sources:
     authors:
       - "Merdy, K. L."
     id: "doi:10.5281/zenodo.24741964"
-    type: "preprint"
+    type: "paper"
     location: "Zenodo record 24741964 (v24.4, 2 December 2026)"
     relationship: "adapts"
     note: >-
       Merdy's Proposition 3.4 evaluates the two-pole model sum
       sum_q f(q) J₀(q/X) for his two weights u and z (Dirichlet series
       zeta(1+s)^2 E_f(s)), through the constant term with a power saving.
-      The two-pole statement here takes a general weight f = (g/n) ⋆ (τ(n)/n)
-      and keeps the quadratic and linear logarithmic terms; the one-pole
-      statement (f = (g/n) ⋆ (1/n), zeta(1+s) E(s)) is an analogue that
-      Merdy does not state. The comparator checks the one-pole formula to o(1) and the two-pole
-      formula to o(log X), under the hypothesis sum |g(d)| (1 + log d)^j / d < ∞.
+      The selected two-pole statement adapts it to a general weight
+      f = (g/n) ⋆ (τ(n)/n) and retains the quadratic and linear logarithmic terms
+      with an o(log X) remainder. The one-pole analogue for f = (g/n) ⋆ (1/n)
+      gives the constant term with an o(1) remainder. Both statements use
+      the hypothesis sum |g(d)| (1 + log d)^j / d < ∞.
       MS.modelSum_two_finite gives the finite two-pole remainder under the same
       summability hypothesis.
     license: "unknown"
@@ -73,7 +73,7 @@ sources:
   - title: "On Hardy and Littlewood's contribution to the Goldbach conjecture"
     authors:
       - "Goldston, Daniel A."
-    type: "article"
+    type: "paper"
     location: "Proceedings of the Amalfi Conference on Analytic Number Theory (Maiori, 1989), Univ. Salerno, 1992"
     relationship: "independently-proves"
     note: "First proof of the second-order asymptotic of the pair singular-series average."
@@ -82,7 +82,7 @@ sources:
   - title: "On the distribution of primes in short intervals"
     authors:
       - "Gallagher, Patrick X."
-    type: "article"
+    type: "paper"
     location: "Mathematika 23 (1976), 4–9"
     relationship: "background"
     note: "First-order average of singular series."
@@ -99,9 +99,11 @@ status:
     MS.model_sum_two_poles through its quadratic and linear logarithmic terms.
     The library proves the finite two-pole remainder in MS.modelSum_two_finite and
     formalizes the exact unequal-gap reductions, local residue averages,
-    progression estimates, and moving lattice identities. The manuscript
-    and proof notes give the large-moduli transition estimates used in the
-    global GeneralK asymptotic expansions.
+    progression estimates, and moving lattice identities. The library also
+    proves finite Goldbach convolution identities, the prime-power correction,
+    and the von Mangoldt squared-error bound for genuine Goldbach exceptions.
+    The manuscript and proof notes give the analytic arguments for the large-moduli
+    transitions and the first-order Goldbach correlation on short target intervals.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -121,26 +123,27 @@ automation:
         hardware: "API-only"
       prompting_notes: "The human chose the target theorem; the agent planned the proof route, checked the reduction numerically, then formalized it module by module."
     - method: "agent"
+      models: ["GPT-6.2 Sol"]
       framework: "Codex (OpenAI)"
-      tool_setup: "Lean 4 and pinned Mathlib builds and axiom audits for the moving-gap and unequal-gap development."
+      tool_setup: "Lean 4 and pinned Mathlib builds and axiom audits, with Python checks for the Goldbach correlations."
+      prompting_notes: "GPT-6.2 Sol was used for the Goldbach extensions and this submission refresh under the maintainer's direction."
   spend_usd: "subscription-based"
   notes: >-
     J. S. Farland selected the target and directs the project. Claude Code
     developed the original proof route, numerical checks, and Lean code.
     Codex developed the extensions on growing gaps and weights and the
-    associated Lean results. Lean's kernel checks the formal proofs.
+    Goldbach results. Lean's kernel checks the formal proofs.
 
 fidelity:
   divergences: >-
     The sources give an explicit error term (O(H^{1/2+ε}) in R_2); this
     formalization proves the same main term with an unquantified o(1) error.
     Merdy's Prop. 3.4 is stated for his two-pole weights u and z only, with
-    an explicit power-saving error. We prove it for a general two-pole weight
-    f = (g/n) ⋆ (τ(n)/n), and the one-pole analogue for f = (g/n) ⋆ (1/n),
-    under an explicit summability hypothesis on g instead of analytic
-    conditions on E(s), with unquantified o(log X) and o(1) errors. The two-pole comparator statement gives the log² and
-    log terms. MS.modelSum_two_finite gives the finite remainder limit using
-    an integral expression for the kernel constant.
+    an explicit power-saving error. The selected adaptation gives the log² and
+    log terms for f = (g/n) ⋆ (τ(n)/n) with an o(log X) remainder. The one-pole
+    analogue for f = (g/n) ⋆ (1/n) gives the constant term with an o(1) remainder.
+    Both use an explicit summability hypothesis on g. MS.modelSum_two_finite gives
+    the finite remainder limit using an integral expression for the kernel constant.
 
 review:
   status: "self-assessed"
@@ -149,8 +152,8 @@ review:
   notes: >-
     Statement checked against Montgomery–Soundararajan (2004) and against exact
     numerics (sum + log H = -0.41505 at H = 10^5 vs 2 - γ - log 2π = -0.41509).
-    C₂ is proved to be a genuine convergent product (positive, HasProd), not a
-    junk tprod value.
+    The library proves that the product defining C₂ converges and is positive.
+    AI models performed the second readings.
 
 alignment:
   namespace: "GS"
@@ -165,7 +168,7 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Proof in Model.One as MS.modelSum_one."
-    - source: "General-weight form of Merdy's Prop. 3.4 (Zenodo 24741964), quadratic and linear logarithmic terms"
+    - source: "Adaptation of Merdy's Prop. 3.4 (Zenodo 24741964), quadratic and linear logarithmic terms"
       lean: "MS.model_sum_two_poles"
       module: "Challenge"
       status: "proved"
