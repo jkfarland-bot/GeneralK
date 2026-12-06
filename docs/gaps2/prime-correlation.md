@@ -239,6 +239,48 @@ A positive uniform margin $2C_2X-B(2X)$ gives the corresponding exception-count 
 The checker brackets the omitted twin-prime product tail. Its exception ceilings are
 numerical estimates because the convolutions and arithmetic use floating point.
 
+## Convolution convention in the public Goldbach project
+
+The public project's `Conjectures.Goldbach.ConvolutionBasics_aux.conv` sums
+`u a * v (N - a)` over `Finset.range (N + 1)`. GeneralK's representation sums
+use `Finset.Ioo 0 N`. At the two endpoints the product has a weight evaluated
+at zero. Both von Mangoldt and prime-supported logarithmic weights vanish
+there, so the sums coincide for every natural target, including zero.
+[Upstream convolution definition](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/81c933c15be15a8ff8c0decc4e31a00ea194cf40/lean/Conjectures/Goldbach/ConvolutionBasics.lean#L3-L7)
+
+`MS.sum_range_mangoldt_eq_goldbachMangoldtWeight` and
+`MS.sum_range_primeLog_eq_goldbachPrimeWeight` are the pointwise Lean rewrites.
+`MS.goldbachRange_primePowerCorrection` combines them with GeneralK's proper
+prime-power count. For $N\ge 2$, it bounds the inclusive von Mangoldt convolution
+minus the inclusive prime-only convolution between $0$ and
+$(4/\log 2)\sqrt N(\log N)^3$.
+[GeneralK proofs](../../Model/GoldbachRepresentations.lean) · [Upstream correction statement](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/81c933c15be15a8ff8c0decc4e31a00ea194cf40/lean/Conjectures/Goldbach/ProperPowerCorrection.lean#L6-L18)
+
+### The fixed-target B22 reduction
+
+The upstream B22 theorem fixes one target $n$ and retains ordered prime pairs
+$p,q>\sqrt n$ with $|p-q|>\lfloor n^{1/4}\rfloor$. The two inverse residues
+$a=[np^{-1}]_q$ and $b=[nq^{-1}]_p$ determine the weights. Each cofactor lies in
+$(\lfloor n^{1/4}\rfloor,\lfloor n^{1/3}\rfloor]$ for a nonzero term, with
+$ap,bq\le n$, so the active inverse moduli $p,q$ are below $n^{3/4}$.
+The row at $p,a$ carries $\log p$ times the signed Möbius divisor
+sum over $d\mid a$ with $d>\lfloor n^{1/16}\rfloor$. The subtraction uses the
+same prime pairs on wide arcs of denominator $r\le\lfloor n^{1/3}\rfloor$
+and radius $256\lfloor n^{1/3}\rfloor\lfloor\log_2(n+2)\rfloor^2/(rn)$.
+The verified $O(n^{125/128})$ error controls the reduction to this difference.
+The pointwise $o(n)$ estimate for the difference is the remaining analytic input.
+[Upstream B22 theorem](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/81c933c15be15a8ff8c0decc4e31a00ea194cf40/lean/Conjectures/Goldbach/Type2FixedTargetReciprocalError.lean#L2549-L2572)
+
+GeneralK's proportional-gap calculation expands its harmonic divisor weight,
+separates residue classes, and completes an inverse sum over an integer
+interval with a fixed squarefree modulus and unit numerator. In the
+fixed-difference central range the reduced modulus is $O(X)$ and the interval
+length is $X/(\log H)^{O(1)}$, where $X$ is the scale of the summed coordinate.
+A B22 transfer
+would need cancellation for the prime-supported sum with both residue-selected
+Möbius weights and the matching wide-arc integral, at the same target $n$.
+[Proportional gaps](proportional.md#uniform-cancellation-outside-the-sectors) · [Fixed gap difference](averaged-fixed-difference.md)
+
 ## Source for the first-order comparison
 
 Ben Green and Terence Tao, [Linear equations in primes](https://arxiv.org/abs/math/0606088), Theorem 1.8.

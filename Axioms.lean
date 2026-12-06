@@ -157,6 +157,9 @@ open HypT
 #print axioms MS.card_goldbachLocalQuadruples_eq_sum
 #print axioms MS.card_goldbachLocalQuadruples_real
 #print axioms MS.goldbachLocalCorrelation_factor
+#print axioms MS.sum_range_mangoldt_eq_goldbachMangoldtWeight
+#print axioms MS.sum_range_primeLog_eq_goldbachPrimeWeight
+#print axioms MS.goldbachRange_primePowerCorrection
 #print axioms MS.goldbachPrimeWeight_eq_zero_iff
 #print axioms MS.goldbachMangoldtWeight_sub_primeWeight_nonneg
 #print axioms MS.goldbachMangoldtWeight_sub_primeWeight_le

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 public import Mathlib.Order.Interval.Finset.Nat
 
@@ -20,6 +21,41 @@ noncomputable def goldbachPrimeWeight (N : ℕ) : ℝ :=
 /-- The ordered Goldbach count with von Mangoldt weights. -/
 noncomputable def goldbachMangoldtWeight (N : ℕ) : ℝ :=
   ∑ a ∈ Finset.Ioo 0 N, Λ a * Λ (N - a)
+
+private theorem sum_goldbachRange_eq_Ioo (N : ℕ) (f : ℕ → ℝ)
+    (hzero : f 0 = 0) (hN : f N = 0) :
+    (∑ a ∈ Finset.range (N + 1), f a) = ∑ a ∈ Finset.Ioo 0 N, f a := by
+  symm
+  refine Finset.sum_subset ?_ ?_
+  · intro a ha
+    exact Finset.mem_range.mpr (Nat.lt_succ_of_lt (Finset.mem_Ioo.mp ha).2)
+  · intro a ha hnot
+    simp only [Finset.mem_range] at ha
+    simp only [Finset.mem_Ioo] at hnot
+    have hend : a = 0 ∨ a = N := by omega
+    rcases hend with rfl | rfl
+    · exact hzero
+    · exact hN
+
+/-- The von Mangoldt convolution over the inclusive summand range used by the
+public Goldbach project equals GeneralK's representation sum. -/
+theorem sum_range_mangoldt_eq_goldbachMangoldtWeight (N : ℕ) :
+    (∑ a ∈ Finset.range (N + 1), Λ a * Λ (N - a)) = goldbachMangoldtWeight N := by
+  rw [goldbachMangoldtWeight]
+  exact sum_goldbachRange_eq_Ioo N _ (by simp) (by simp)
+
+/-- The prime-supported logarithmic convolution uses the same ordered
+representations as GeneralK's prime-only sum. -/
+theorem sum_range_primeLog_eq_goldbachPrimeWeight (N : ℕ) :
+    let w : ℕ → ℝ := fun a => if a.Prime then Real.log a else 0
+    (∑ a ∈ Finset.range (N + 1), w a * w (N - a)) = goldbachPrimeWeight N := by
+  let w : ℕ → ℝ := fun a => if a.Prime then Real.log a else 0
+  change (∑ a ∈ Finset.range (N + 1), w a * w (N - a)) = goldbachPrimeWeight N
+  rw [sum_goldbachRange_eq_Ioo N (fun a => w a * w (N - a))
+    (by simp [w]) (by simp [w]), goldbachPrimeWeight]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  by_cases ha : a.Prime <;> by_cases hb : (N - a).Prime <;>
+    simp [w, goldbachPrimePairWeight, ha, hb]
 
 /-- The proper prime powers in the positive summand range for target `N`. -/
 noncomputable def properPrimePowersBelow (N : ℕ) : Finset ℕ := by
@@ -226,5 +262,43 @@ theorem exists_prime_pair_of_goldbachMangoldtWeight_gt_explicit (N : ℕ)
   apply exists_prime_pair_of_goldbachMangoldtWeight_gt N
   exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left hcard (by norm_num)) (sq_nonneg _)) h
+
+/-- The public Goldbach project's prime-power correction in its inclusive
+convolution convention, with an explicit absolute constant. -/
+theorem goldbachRange_primePowerCorrection (N : ℕ) (hN : 2 ≤ N) :
+    let w : ℕ → ℝ := fun a => if a.Prime then Real.log a else 0
+    let D := (∑ a ∈ Finset.range (N + 1), Λ a * Λ (N - a)) -
+      ∑ a ∈ Finset.range (N + 1), w a * w (N - a)
+    0 ≤ D ∧ D ≤ (4 / Real.log 2) * Real.sqrt N * (Real.log N) ^ 3 := by
+  dsimp only
+  rw [sum_range_mangoldt_eq_goldbachMangoldtWeight, sum_range_primeLog_eq_goldbachPrimeWeight]
+  refine ⟨goldbachMangoldtWeight_sub_primeWeight_nonneg N, ?_⟩
+  have hlogTwo : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hlogN : Real.log 2 ≤ Real.log N :=
+    Real.log_le_log (by norm_num) (by exact_mod_cast hN)
+  have hpow : (2 : ℝ) ^ Nat.log 2 N ≤ N := by
+    exact_mod_cast Nat.pow_log_le_self 2 (by omega : N ≠ 0)
+  have hlogBound : (Nat.log 2 N : ℝ) * Real.log 2 ≤ Real.log N := by
+    rw [← Real.log_pow]
+    exact Real.log_le_log (by positivity) hpow
+  have hexponent : (Nat.log 2 N : ℝ) + 1 ≤ 2 * Real.log N / Real.log 2 := by
+    apply (le_div_iff₀ hlogTwo).mpr
+    rw [add_mul, one_mul]
+    linarith only [hlogN, hlogBound]
+  have hsqrt : (Nat.sqrt N : ℝ) ≤ Real.sqrt N := by
+    apply (Real.le_sqrt (Nat.cast_nonneg _) (Nat.cast_nonneg _)).mpr
+    exact_mod_cast Nat.sqrt_le' N
+  have hcard : ((properPrimePowersBelow N).card : ℝ) ≤
+      Real.sqrt N * (2 * Real.log N / Real.log 2) := by
+    calc
+      _ ≤ (Nat.sqrt N : ℝ) * ((Nat.log 2 N : ℝ) + 1) := by
+        exact_mod_cast card_properPrimePowersBelow_le N
+      _ ≤ _ := mul_le_mul hsqrt hexponent (by positivity) (Real.sqrt_nonneg _)
+  calc
+    _ ≤ 2 * (properPrimePowersBelow N).card * (Real.log N) ^ 2 :=
+      goldbachMangoldtWeight_sub_primeWeight_le N
+    _ ≤ 2 * (Real.sqrt N * (2 * Real.log N / Real.log 2)) * (Real.log N) ^ 2 :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hcard (by norm_num)) (sq_nonneg _)
+    _ = _ := by ring
 
 end MS
