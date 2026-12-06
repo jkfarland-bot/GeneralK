@@ -6,6 +6,8 @@ Cite as: Joseph S. Farland, *GeneralK*, Zenodo, doi:10.5281/zenodo.24777454 (all
 
 Preprint: Joseph S. Farland, *Second-order asymptotics for sums of singular series over translates of a prime pair*, Zenodo, doi:10.5281/zenodo.24810502 (v1.0; all versions doi:10.5281/zenodo.24810501). Source in `paper/`.
 
+**Status and credit.** The method is K. L. Merdy's (Zenodo 10.5281/zenodo.24741964), which this project extends to general gaps. The Lean files have no `sorry` (apart from the Palomar statement stubs in `Challenge.lean`) and use only the standard axioms, but they cover the exact algebra, local identities and model sums, not the global analytic estimates. Those are proved or sketched in the paper and in `docs/`, at the level of rigour of Merdy's preprint, which is itself not yet refereed. None of the proofs has been refereed, and no external human reviewer has checked the mathematics or the Lean statements. The extensions, computations, Lean code and manuscript were developed with the AI assistants Claude (Anthropic) and Codex (OpenAI) under the direction of Joseph S. Farland, who is responsible for the content. The second readings of the paper were done by AI models.
+
 Theorem T*: the secondary (log H) term in the mean of the pair-correlation sum for prime pairs (p, p+k), for every even k.
 The proof adapts Merdy's method (Zenodo 24741964, k = 2) to general k. The written proof is in `docs/proof_outline.md`.
 
