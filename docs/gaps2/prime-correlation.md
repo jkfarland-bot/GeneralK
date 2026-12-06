@@ -274,10 +274,10 @@ The pointwise $o(n)$ estimate for the difference is the remaining analytic input
 GeneralK's proportional-gap calculation expands its harmonic divisor weight,
 separates residue classes, and completes an inverse sum over an integer
 interval with a fixed squarefree modulus and unit numerator. In the
-fixed-difference central range the reduced modulus is $O(X)$ and the interval
-length is $X/(\log H)^{O(1)}$, where $X$ is the scale of the summed coordinate.
-A B22 transfer
-would need cancellation for the prime-supported sum with both residue-selected
+fixed-difference central range, the modulus bounds depend on which anchor is
+summed. The completion takes a length bound $N\ge X/H^{o(1)}$, where $X$ is the
+scale of the summed coordinate. A B22 transfer would need cancellation for the
+prime-supported sum with both residue-selected
 Möbius weights and the matching wide-arc integral, at the same target $n$.
 [Proportional gaps](proportional.md#uniform-cancellation-outside-the-sectors) · [Fixed gap difference](averaged-fixed-difference.md)
 
