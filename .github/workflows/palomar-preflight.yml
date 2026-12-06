@@ -1,0 +1,22 @@
+name: Palomar full preflight
+run-name: Palomar version refresh preflight for 6a35235
+
+on:
+  push:
+    branches: [codex/palomar-v2-preflight]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: jkfarland-bot/GeneralK
+      commit: 6a35235ca2bb69dc59a053dad8b31e7de53e8681
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: generalkv201
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","existing_id":"PALOMAR-2026-12-05-000001","authorization_relationship":"I have approval from a responsible author or maintainer"}'
