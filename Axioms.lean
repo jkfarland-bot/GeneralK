@@ -94,6 +94,7 @@ open HypT
 #print axioms MS.same_gap_localFactor_mean
 #print axioms MS.same_gap_localFactor_shift_balance
 #print axioms MS.finite_goldbach_autocorrelation
+#print axioms MS.finiteAutocorrelation_error_le
 #print axioms MS.finiteCorrelation_tent_window
 #print axioms GS.abs_harmonic_ceil_sub_le
 #print axioms GS.abs_rU_le_sqrt
@@ -156,6 +157,9 @@ open HypT
 #print axioms MS.card_goldbachLocalQuadruples_eq_sum
 #print axioms MS.card_goldbachLocalQuadruples_real
 #print axioms MS.goldbachLocalCorrelation_factor
+#print axioms MS.sum_range_mangoldt_eq_goldbachMangoldtWeight
+#print axioms MS.sum_range_primeLog_eq_goldbachPrimeWeight
+#print axioms MS.goldbachRange_primePowerCorrection
 #print axioms MS.goldbachPrimeWeight_eq_zero_iff
 #print axioms MS.goldbachMangoldtWeight_sub_primeWeight_nonneg
 #print axioms MS.goldbachMangoldtWeight_sub_primeWeight_le
@@ -164,3 +168,7 @@ open HypT
 #print axioms MS.goldbachMainTerm_lower_bound
 #print axioms MS.mem_binaryGoldbachExceptions
 #print axioms MS.binaryGoldbachExceptions_card_le_squareError
+#print axioms MS.goldbachPrimePowerCorrection_le_of_le
+#print axioms MS.binaryGoldbachExceptions_sum_margin_sq_le
+#print axioms MS.binaryGoldbachExceptions_card_mul_mangoldtMargin_sq_le
+#print axioms MS.binaryGoldbachExceptions_card_le_mangoldtSquareError
