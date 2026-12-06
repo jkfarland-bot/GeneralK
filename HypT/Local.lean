@@ -39,7 +39,7 @@ lemma w_eq : w p = 2 / ((p - 4) * (p - 1)) := by
   have h1 : p - 1 ≠ 0 := by linarith
   unfold w u; field_simp
 
-/-- Merdy, Prop. 3.2: `z(p) = 2/(p-3)`. -/
+/-- Merdy, Prop. 3.1: `z(p) = 2/(p-3)`. -/
 theorem z_eq : z p = 2 / (p - 3) := by
   have h4 : p - 4 ≠ 0 := by linarith
   have h1 : p - 1 ≠ 0 := by linarith
@@ -146,7 +146,7 @@ theorem dividing_logderiv_coeff :
 
 end dividing
 
-/-- Generic primes: the same coefficient for `z = 2/(p-3)` vanishes (Merdy, Lemma 3.3). -/
+/-- Generic primes: the same coefficient for `z = 2/(p-3)` vanishes (Merdy, Lemma 3.2). -/
 theorem generic_logderiv_coeff (p : ℝ) (hp : 5 ≤ p) :
     -(2 / (p - 3)) / (1 + 2 / (p - 3)) + 2 * (1 / p) / (1 - 1 / p) = 0 := by
   have h3 : p - 3 ≠ 0 := by linarith

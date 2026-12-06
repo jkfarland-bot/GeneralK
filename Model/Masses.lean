@@ -5,7 +5,7 @@ public import Model.Weights
 @[expose] public section
 
 /-!
-# Weight masses (Merdy, Lemma 2.5), via the Euler decomposition
+# Weight masses (Merdy, Lemma 2.4), via the Euler decomposition
 
 For `F = (1/n)^{*j} * e` with `Σ |e(d)| = S < ∞`:
 `|Σ_{n ≤ B} F(n)| ≤ S (1 + log B)^j` and, on a dyadic block `(A, B]` with `B ≤ 2A + 1`,
@@ -214,7 +214,7 @@ lemma gv_eq (k : ℤ) (n : ℕ) : gv k n = (sζ ^ 1 * e1 (fun p => HypT.v p) (6 
 lemma ga_eq (k : ℤ) (n : ℕ) : ga k n = (sζ ^ 2 * e2 (fun p => HypT.u p) (6 * k.natAbs)) n := by
   rw [pow_two, W_eq_two_poles]; rfl
 
-/-- **Merdy, Lemma 2.5 (general `k`).** `Σ_{n ≤ B} v(n) ≪ log B`, `Σ_{A<n≤B} v(n) = O(1)`,
+/-- **Merdy, Lemma 2.4 (general `k`).** `Σ_{n ≤ B} v(n) ≪ log B`, `Σ_{A<n≤B} v(n) = O(1)`,
 `Σ_{n ≤ B} u(n) ≪ log² B`, `Σ_{A<n≤B} u(n) ≪ log B` (dyadic `B ≤ 2A + 1`), constants depending on `k`. -/
 theorem mass_v_partial {k : ℤ} (hk : k ≠ 0) (B : ℕ) :
     |∑ n ∈ Ioc 0 B, gv k n| ≤ (∑' d, |e1 (fun p => HypT.v p) (6 * k.natAbs) d|) * (1 + Real.log B) := by

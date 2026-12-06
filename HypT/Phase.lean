@@ -76,7 +76,7 @@ theorem unit_bijection (m : ℕ) (t : (ZMod m)ˣ) :
     Function.Bijective (fun x : (ZMod m)ˣ => t * x) :=
   (Equiv.mulLeft t).bijective
 
-/-- Shape of `J_0` (Merdy Lemma 2.3(iii)): for `x = 1/t ≥ 1` with `n = ⌊x⌋`, `f = x - n`,
+/-- Shape of `J_0` (Merdy Lemma 2.2(iii)): for `x = 1/t ≥ 1` with `n = ⌊x⌋`, `f = x - n`,
 `J_0 + 1 = (f - f²)/x` with `J_0 = 1 + 2 Σ_{j=1}^{n} (1 - j/x) - x - 1`, i.e. `J_0(t) + 1 = t {1/t} (1 - {1/t})`. -/
 theorem J0_shape (x : ℝ) (hx : 1 ≤ x) :
     let n := ⌊x⌋₊

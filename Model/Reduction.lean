@@ -6,7 +6,7 @@ public import Model.Lattice
 @[expose] public section
 
 /-!
-# Merdy's exact reduction (Lemma 2.4), general `k`
+# Merdy's exact reduction (Lemma 2.3), general `k`
 
 `Σ_{0<|h|<H, h≠±k} (1-|h|/H) ρ_k(h)` becomes a finite sum over squarefree `d, a, b, c` and a class
 `r mod 6`, each weighted by `u'(d) u(a) v(b) v(c)` times a lattice sum over one residue class.
@@ -111,7 +111,7 @@ lemma pointwise {k : ℤ} (hk : k ≠ 0) {H : ℕ} {h : ℤ} (hh : h ∈ Sset k 
     simp only [p1, p2, p3, p4, p5, p6, and_self, and_true, true_and, and_false, false_and,
       if_true, if_false, ite_true, ite_false, mul_zero, zero_mul] <;> ring
 
-/-- **Exact reduction (Merdy, Lemma 2.4, general `k`).** The weighted sum of `ρ_k` over
+/-- **Exact reduction (Merdy, Lemma 2.3, general `k`).** The weighted sum of `ρ_k` over
 `0 < |h| < H`, `h ≠ ±k`, is a finite sum over squarefree `d ∣ k`, `a, b, c` coprime to `6k` and a
 class `r mod 6`, each term a tent sum over one class of `h`. -/
 theorem exact_reduction {k : ℤ} (hk : k ≠ 0) (H : ℕ) :
