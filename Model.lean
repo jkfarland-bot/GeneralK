@@ -30,6 +30,8 @@ public import Model.AveragedGapLocal
 public import Model.FixedDifferenceLocal
 public import Model.FiniteCorrelation
 public import Model.GoldbachGeometry
+public import Model.GoldbachRepresentations
+public import Model.GoldbachExceptions
 public import Model.PrimeCorrelationLocal
 public import Model.FiniteResidueMean
 public import Model.CRTResidueMean

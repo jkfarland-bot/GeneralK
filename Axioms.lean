@@ -156,3 +156,11 @@ open HypT
 #print axioms MS.card_goldbachLocalQuadruples_eq_sum
 #print axioms MS.card_goldbachLocalQuadruples_real
 #print axioms MS.goldbachLocalCorrelation_factor
+#print axioms MS.goldbachPrimeWeight_eq_zero_iff
+#print axioms MS.goldbachMangoldtWeight_sub_primeWeight_nonneg
+#print axioms MS.goldbachMangoldtWeight_sub_primeWeight_le
+#print axioms MS.card_properPrimePowersBelow_le
+#print axioms MS.exists_prime_pair_of_goldbachMangoldtWeight_gt_explicit
+#print axioms MS.goldbachMainTerm_lower_bound
+#print axioms MS.mem_binaryGoldbachExceptions
+#print axioms MS.binaryGoldbachExceptions_card_le_squareError
