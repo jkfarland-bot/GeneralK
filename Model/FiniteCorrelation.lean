@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Finsupp.Indicator
 public import Mathlib.Data.Int.Interval
@@ -81,6 +82,28 @@ theorem finite_goldbach_autocorrelation (f : ℤ →₀ ℝ) (d : ℤ) :
     (∑ N ∈ (finiteConvolution f f).support, finiteConvolution f f N * finiteConvolution f f (N + d)) =
       ∑ h ∈ (finiteCorrelation f f).support, finiteCorrelation f f h * finiteCorrelation f f (d - h) := by
   rw [← finiteCorrelation_apply, ← finiteConvolution_apply, finiteCorrelation_convolution]
+
+/-- Cauchy–Schwarz bounds the error from replacing both factors in a shifted autocorrelation. -/
+theorem finiteAutocorrelation_error_le (s : Finset ℤ) (P M : ℤ → ℝ) (d : ℤ) :
+    |(∑ n ∈ s, P n * P (n + d)) - (∑ n ∈ s, M n * M (n + d))| ≤
+      Real.sqrt (∑ n ∈ s, (P n - M n) ^ 2) * Real.sqrt (∑ n ∈ s, P (n + d) ^ 2) +
+        Real.sqrt (∑ n ∈ s, M n ^ 2) *
+          Real.sqrt (∑ n ∈ s, (P (n + d) - M (n + d)) ^ 2) := by
+  have hCS (f g : ℤ → ℝ) : |∑ n ∈ s, f n * g n| ≤
+      Real.sqrt (∑ n ∈ s, f n ^ 2) * Real.sqrt (∑ n ∈ s, g n ^ 2) := by
+    calc
+      _ ≤ ∑ n ∈ s, |f n| * |g n| := by
+        simpa only [abs_mul] using Finset.abs_sum_le_sum_abs (fun n => f n * g n) s
+      _ ≤ _ := by
+        simpa only [sq_abs] using Real.sum_mul_le_sqrt_mul_sqrt s (fun n => |f n|) (fun n => |g n|)
+  have hsplit : (∑ n ∈ s, P n * P (n + d)) - (∑ n ∈ s, M n * M (n + d)) =
+      (∑ n ∈ s, (P n - M n) * P (n + d)) +
+        (∑ n ∈ s, M n * (P (n + d) - M (n + d))) := by
+    rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun n _ => by rw [sub_mul, mul_sub, sub_add_sub_cancel]
+  rw [hsplit]
+  exact (abs_add_le _ _).trans (add_le_add (hCS (fun n => P n - M n) (fun n => P (n + d)))
+    (hCS M (fun n => P (n + d) - M (n + d))))
 
 /-- The indicator of the integer interval `[0,H)`. -/
 noncomputable def discreteWindow (H : ℕ) : ℤ →₀ ℝ :=

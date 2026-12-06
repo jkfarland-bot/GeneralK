@@ -113,6 +113,11 @@ For each $t$ the region is convex, and the error in Green–Tao is uniform in th
 Removing any fixed number of collision planes costs $O(X^2(\log X)^4)$ by counting points and bounding the four weights.
 The resulting averaged prime theorem has scale $X^3$. The secondary terms of the centered average need a finer error estimate.
 
+The [short target interval theorem](short-target-correlation.md) gives the same
+Euler product when the targets are restricted to a bulk interval of length
+$X/(\log X)^B$. It uses a quantitative mean-square estimate for the fixed-cutoff
+Goldbach convolution.
+
 ## Ordered prime representations without weights
 
 Let $r_X(N)$ count ordered pairs of primes $a,b\le X$ with

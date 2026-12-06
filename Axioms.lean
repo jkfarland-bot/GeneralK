@@ -94,6 +94,7 @@ open HypT
 #print axioms MS.same_gap_localFactor_mean
 #print axioms MS.same_gap_localFactor_shift_balance
 #print axioms MS.finite_goldbach_autocorrelation
+#print axioms MS.finiteAutocorrelation_error_le
 #print axioms MS.finiteCorrelation_tent_window
 #print axioms GS.abs_harmonic_ceil_sub_le
 #print axioms GS.abs_rU_le_sqrt
