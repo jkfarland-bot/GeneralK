@@ -215,6 +215,25 @@ Running it at $X=10{,}000$, $40{,}000$, $160{,}000$, and $640{,}000$ tests fixed
 | 6 | 1.491514388 | 1.492715646 | −0.001201258 |
 | 320,000 | 0.910619794 | 0.911605348 | −0.000985553 |
 
+## Centered errors in a dyadic target window
+
+```sh
+python docs/gaps2/check_prime_correlation.py --centered --cutoffs 10000 40000 160000 640000
+```
+
+This mode computes both ordered logarithmic prime counts and von Mangoldt counts for even
+targets in $[X,2X]$, with both summands allowed up to $2X$. It compares them to
+$M(N)=N\mathfrak S_2(N)$. With $D=R_\Lambda-R_{\mathrm{prime}}$ and
+$E_{\mathrm{prime}}=R_{\mathrm{prime}}-M$, the change in squared error is
+$\sum_N D(N)^2+2\sum_N E_{\mathrm{prime}}(N)D(N)$.
+
+On a target with no prime representation, the von Mangoldt count is at most
+$B(N)=2Q(N)(\log N)^2$, where $Q(N)$ counts proper prime powers below $N$.
+The Lean transfer charges such a target at least $(M(N)-B(N))_+^2$ in squared error.
+A positive uniform margin $2C_2X-B(2X)$ gives the corresponding exception-count bound.
+The checker brackets the omitted twin-prime product tail. Its exception ceilings are
+numerical estimates because the convolutions and arithmetic use floating point.
+
 ## Source for the first-order comparison
 
 Ben Green and Terence Tao, [Linear equations in primes](https://arxiv.org/abs/math/0606088), Theorem 1.8.

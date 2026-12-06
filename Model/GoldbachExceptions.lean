@@ -10,6 +10,7 @@ public import Model.GoldbachRepresentations
 
 Each even zero of a representation statistic in `[X, 2X]` contributes at
 least `(2 C₂ X)^2` to its squared error against the pair singular-series model.
+For von Mangoldt weights, the prime-power correction reduces this lower bound.
 -/
 namespace MS
 
@@ -100,5 +101,86 @@ theorem binaryGoldbachExceptions_card_le_squareError (X : ℕ) (hX : 1 ≤ X) :
         (goldbachPrimeWeight N - goldbachMainTerm N) ^ 2) /
         (2 * GS.twinPrimeConstant * (X : ℝ)) ^ 2 :=
   goldbachExceptionalTargets_card_le_squareError X goldbachPrimeWeight hX
+
+/-- The upper bound for the contribution of proper prime powers at a target. -/
+noncomputable def goldbachPrimePowerCorrection (N : ℕ) : ℝ :=
+  2 * (properPrimePowersBelow N).card * (Real.log N) ^ 2
+
+theorem goldbachPrimePowerCorrection_le_of_le {N Y : ℕ} (hN : 1 ≤ N) (hNY : N ≤ Y) :
+    goldbachPrimePowerCorrection N ≤ goldbachPrimePowerCorrection Y := by
+  have hsubset : properPrimePowersBelow N ⊆ properPrimePowersBelow Y := by
+    intro a ha
+    obtain ⟨haRange, haPower, haNotPrime⟩ := mem_properPrimePowersBelow.mp ha
+    obtain ⟨haPos, haN⟩ := Finset.mem_Ioo.mp haRange
+    exact mem_properPrimePowersBelow.mpr
+      ⟨Finset.mem_Ioo.mpr ⟨haPos, haN.trans_le hNY⟩, haPower, haNotPrime⟩
+  have hcard : ((properPrimePowersBelow N).card : ℝ) ≤ (properPrimePowersBelow Y).card := by
+    exact_mod_cast Finset.card_le_card hsubset
+  have hN' : (1 : ℝ) ≤ N := by exact_mod_cast hN
+  have hlog : Real.log N ≤ Real.log Y :=
+    Real.log_le_log (zero_lt_one.trans_le hN') (by exact_mod_cast hNY)
+  unfold goldbachPrimePowerCorrection
+  exact mul_le_mul (mul_le_mul_of_nonneg_left hcard (by norm_num))
+    (pow_le_pow_left₀ (Real.log_nonneg hN') hlog 2) (sq_nonneg _) (by positivity)
+
+/-- On each exception, the positive part of the main term minus the prime-power
+correction contributes its square to the von Mangoldt squared error. -/
+theorem binaryGoldbachExceptions_sum_margin_sq_le (X : ℕ) :
+    (∑ N ∈ binaryGoldbachExceptions X,
+      (max 0 (goldbachMainTerm N - goldbachPrimePowerCorrection N)) ^ 2) ≤
+      ∑ N ∈ (Finset.Icc X (2 * X)).filter Even,
+        (goldbachMangoldtWeight N - goldbachMainTerm N) ^ 2 := by
+  calc
+    _ ≤ ∑ N ∈ binaryGoldbachExceptions X,
+        (goldbachMangoldtWeight N - goldbachMainTerm N) ^ 2 := by
+      refine Finset.sum_le_sum fun N hN => ?_
+      obtain ⟨_, _, _, hNoPair⟩ := mem_binaryGoldbachExceptions.mp hN
+      have hZero := (goldbachPrimeWeight_eq_zero_iff N).mpr hNoPair
+      have hMangoldt : goldbachMangoldtWeight N ≤ goldbachPrimePowerCorrection N := by
+        simpa only [hZero, sub_zero, goldbachPrimePowerCorrection] using
+          goldbachMangoldtWeight_sub_primeWeight_le N
+      have hmargin : max 0 (goldbachMainTerm N - goldbachPrimePowerCorrection N) ≤
+          |goldbachMangoldtWeight N - goldbachMainTerm N| := by
+        refine max_le (abs_nonneg _) ?_
+        calc
+          _ ≤ goldbachMainTerm N - goldbachMangoldtWeight N := sub_le_sub_left hMangoldt _
+          _ ≤ |goldbachMainTerm N - goldbachMangoldtWeight N| := le_abs_self _
+          _ = _ := abs_sub_comm _ _
+      simpa only [sq_abs] using pow_le_pow_left₀ (le_max_left _ _) hmargin 2
+    _ ≤ _ := by
+      refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun _ _ _ => sq_nonneg _)
+      intro N hN
+      obtain ⟨hXN, hNX, hEven, _⟩ := mem_binaryGoldbachExceptions.mp hN
+      exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hXN, hNX⟩, hEven⟩
+
+/-- Using the correction at `2X` gives a single margin for every exception in the window. -/
+theorem binaryGoldbachExceptions_card_mul_mangoldtMargin_sq_le (X : ℕ) (hX : 1 ≤ X) :
+    ((binaryGoldbachExceptions X).card : ℝ) *
+        (max 0 (2 * GS.twinPrimeConstant * (X : ℝ) - goldbachPrimePowerCorrection (2 * X))) ^ 2 ≤
+      ∑ N ∈ (Finset.Icc X (2 * X)).filter Even,
+        (goldbachMangoldtWeight N - goldbachMainTerm N) ^ 2 := by
+  calc
+    _ = ∑ _N ∈ binaryGoldbachExceptions X,
+        (max 0 (2 * GS.twinPrimeConstant * (X : ℝ) - goldbachPrimePowerCorrection (2 * X))) ^ 2 := by
+      rw [Finset.sum_const, nsmul_eq_mul]
+    _ ≤ ∑ N ∈ binaryGoldbachExceptions X,
+        (max 0 (goldbachMainTerm N - goldbachPrimePowerCorrection N)) ^ 2 := by
+      refine Finset.sum_le_sum fun N hN => ?_
+      obtain ⟨hXN, hNX, hEven, _⟩ := mem_binaryGoldbachExceptions.mp hN
+      have hMain := goldbachMainTerm_lower_bound hX hXN hEven
+      have hCorrection := goldbachPrimePowerCorrection_le_of_le (hX.trans hXN) hNX
+      exact pow_le_pow_left₀ (le_max_left _ _) (max_le_max le_rfl (sub_le_sub hMain hCorrection)) 2
+    _ ≤ _ := binaryGoldbachExceptions_sum_margin_sq_le X
+
+/-- A positive uniform margin converts the von Mangoldt squared error to an exception count. -/
+theorem binaryGoldbachExceptions_card_le_mangoldtSquareError (X : ℕ) (hX : 1 ≤ X)
+    (hMargin : goldbachPrimePowerCorrection (2 * X) < 2 * GS.twinPrimeConstant * (X : ℝ)) :
+    ((binaryGoldbachExceptions X).card : ℝ) ≤
+      (∑ N ∈ (Finset.Icc X (2 * X)).filter Even,
+        (goldbachMangoldtWeight N - goldbachMainTerm N) ^ 2) /
+        (2 * GS.twinPrimeConstant * (X : ℝ) - goldbachPrimePowerCorrection (2 * X)) ^ 2 := by
+  apply (le_div_iff₀ (pow_pos (sub_pos.mpr hMargin) 2)).mpr
+  simpa only [max_eq_right (sub_nonneg.mpr hMargin.le)] using
+    binaryGoldbachExceptions_card_mul_mangoldtMargin_sq_le X hX
 
 end MS

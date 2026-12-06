@@ -164,3 +164,7 @@ open HypT
 #print axioms MS.goldbachMainTerm_lower_bound
 #print axioms MS.mem_binaryGoldbachExceptions
 #print axioms MS.binaryGoldbachExceptions_card_le_squareError
+#print axioms MS.goldbachPrimePowerCorrection_le_of_le
+#print axioms MS.binaryGoldbachExceptions_sum_margin_sq_le
+#print axioms MS.binaryGoldbachExceptions_card_mul_mangoldtMargin_sq_le
+#print axioms MS.binaryGoldbachExceptions_card_le_mangoldtSquareError
