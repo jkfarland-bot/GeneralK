@@ -104,7 +104,7 @@ $\kappa_c=\prod_p(1-1/p)\,r_p(c)$, and $\beta_{k_1,k_2}$ given by~\eqref{eq:beta
 \subsection{Status of the proofs}
 All results are proved at the level of rigour of Merdy's preprint~\cite{Merdy}, on which we rely and which is itself not yet
 refereed; none of our proofs has been refereed. The single-gap arguments are given by their changes to Merdy's proof
-(``proof sketch''). Section~\ref{sec:gaps2} writes out the unequal-gap argument, using Merdy's one-pole model sum and
+(``proof sketch''). Section~\ref{sec:gaps2} writes out the unequal-gap argument, using the one-pole analogue~\eqref{eq:model1} of Merdy's model sum and
 the inverse-sum estimate of Dartyge and Martin~\cite[Lemma~8]{DM}, and Section~\ref{sec:gaps2-moving} gives the uniform refinement.
 Theorem~\ref{thm:theta} beyond $k\le\Theta H$ (the logarithmic and subexponential ranges) is a proof sketch resting on
 Merdy's transition-range appendix; its details are in the note \texttt{docs/phase3/logarithmic-range.md}.
@@ -157,7 +157,7 @@ interpolation remark). Below, arguments such as $J_0(q/H)$ refer to the lattice 
 Merdy's small-modulus estimate uses the companion modulus $m=bc\le H^{1/4}$ (Proposition~4.2). The other parts are
 the averaged model (unit averages of $D$,
 Proposition~4.3 and the master identity), outer moduli (Proposition~5.1), two asymmetric sectors handled by reciprocity
-(Proposition~5.2), and a transition range of boxes in which three or four variables are comparable (Proposition~5.3,
+(Proposition~5.2), and a transition range of boxes in which three or four variables are comparable (Proposition~6.4,
 Appendix~A). His Proposition~3.4 treats the two-pole model sum $\sum_q f(q)J_0(q/X)$ for the weights $u,z$.
 The one-pole analogue used here, for $\sum_q f(q)q^{-s}=\zeta(1+s)E_f(s)$, is
 \begin{equation}\label{eq:model1}
@@ -169,9 +169,9 @@ We list the changes to Merdy's argument.
 
 \paragraph{Model sum and the source of $A^*(k)$.}
 In Merdy's master identity the averaged weight is $z(p)=2/(p-3)$ at generic primes and $z(p)=1/(p-2)$ at $p\mid k$.
-At a generic prime the Euler factor of $E_z$ has vanishing logarithmic derivative at $s=0$ (his Lemma~3.3). At $p\mid k$
+At a generic prime the Euler factor of $E_z$ has vanishing logarithmic derivative at $s=0$ (his Lemma~3.2). At $p\mid k$
 the factor is $(1+p^{-s}/(p-2))(1-p^{-1-s})^2$, whose logarithmic derivative at $0$ is $\log p/(p-1)$. Hence
-$E_z'/E_z(0)=\log12+A^*(k)$ for $L=6$ and $2\log2+A^*(k)$ for $L=2$, and his Proposition~3.4 gives the $\log H$ coefficient
+$E_z'/E_z(0)=\log12+A^*(k)$ for $L=6$ and $2\log2+A^*(k)$ for $L=2$, and the argument of his Proposition~3.4, applied to this weight, gives the $\log H$ coefficient
 $b_k$ for both lattices after $H=LH'$.
 
 \paragraph{Degenerate translates ($3\mid k$).}
@@ -235,7 +235,7 @@ In the units of Theorem~\ref{thm:A}, $\beta^h_k=\Sg(k)(L\beta_k-3)+(b_k+T_k)\log
 \end{theorem}
 For $k=2$ this is Merdy's constant.
 \begin{proof}[Proof sketch]
-The model piece $M_k$ is Merdy's Proposition~3.4 with the $k$-modified Euler factors. For $3\nmid k$ the sector constant
+The model piece $M_k$ is Merdy's Proposition~3.4 (stated for $u,z$) applied to the $k$-modified weight; its proof carries over unchanged. For $3\nmid k$ the sector constant
 comes from $n'=3$: $-\frac{\log3}3\prod_{p\ge5,p\nmid k}(1-(p-2)^{-2})$. For $3\mid k$:
 the baseline is $3=1+2w(k/2)$ plus the $b=1$ correction; $\mathrm{Dg}_k$ is the Mellin evaluation~\eqref{eq:model1} of the
 degenerate families, with $E_v'/E_v(0)=\log2+A^*(k)-\sum_{p}2\log p/((p-1)(p-3))$ and the $u'$-average of $\log a_k$;

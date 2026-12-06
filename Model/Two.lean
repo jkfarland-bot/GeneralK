@@ -219,7 +219,7 @@ lemma abs_ρW_div_le {X : ℝ} (hX : Real.exp 1 ≤ X) {d : ℕ} (hd : 1 ≤ d) 
       le_mul_of_one_le_right (by positivity) hl
     linarith
 
-/-- **Merdy's model sum, double pole** (Prop. 3.4, `j = 2`): if `f = (g/n) ⋆ (τ(n)/n)`, i.e.
+/-- **Model sum, double pole**: Merdy's Prop. 3.4 for a general weight (he states it for `u`, `z`): if `f = (g/n) ⋆ (τ(n)/n)`, i.e.
 `∑ f(q) q^{-s} = ζ(1+s)² E(s)` with `E(s) = ∑ g(d) d^{-1-s}`, and `∑ |g(d)| (1 + log d)²/d < ∞`, then
 `∑_q f(q) J₀(q/X) = -½ E(0) log² X - (E(0)(2γ + log 2π - 1) + E'(0)) log X + o(log X)`,
 where `E(0) = ∑ g(d)/d` and `-E'(0) = ∑ g(d) log d / d`. -/

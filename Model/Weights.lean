@@ -206,7 +206,7 @@ lemma five_le_of_not_dvd {k : ℤ} {p : ℕ} (hp : p.Prime) (h : ¬ p ∣ 6 * k.
   have := hp.two_le
   exact_mod_cast (show 5 ≤ p by omega)
 
-/-- **Merdy, Lemma 3.2, one pole (general `k`).** For `v = 1/(p-4)` on squarefree `n` coprime to `6k`,
+/-- **One-pole analogue of Merdy, Lemma 3.2 (general `k`).** For `v = 1/(p-4)` on squarefree `n` coprime to `6k`,
 `v = (1/n) * e₁` with `Σ |e₁(n)| n^δ < ∞` for `0 ≤ δ < 1/2`. -/
 theorem summable_e1_v {k : ℤ} (hk : k ≠ 0) {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ < 1 / 2) :
     Summable fun n : ℕ => |e1 (fun p => HypT.v p) (6 * k.natAbs) n| * (n : ℝ) ^ δ := by

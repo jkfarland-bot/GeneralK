@@ -15,8 +15,8 @@ project:
     variance of primes in short intervals. The proof is elementary: an exact
     finite reduction to a one-variable sum, Euler products for the constants,
     a Riemann-sum evaluation of ∫₀¹ ψ(1/u) du via Stirling's formula, and
-    Tannery's theorem. The entry also proves K. L. Merdy's model sums for one
-    and two zeta poles: with J₀(t) = ∑_j (1 - t|j|)₊ - 1/t - 1 and
+    Tannery's theorem. The entry also proves a general-weight form of
+    K. L. Merdy's two-pole model sum and its one-pole analogue: with J₀(t) = ∑_j (1 - t|j|)₊ - 1/t - 1 and
     E(s) = ∑ g(d) d^{-1-s}, ∑_q f(q) J₀(q/X) = -E(0)(log X + γ + log 2π - 1)
     - E'(0) + o(1) for f = (g/n) ⋆ (1/n), i.e. f(q) = q⁻¹ ∑_{d∣q} g(d), and = -½E(0) log² X
     - (E(0)(2γ + log 2π - 1) + E'(0)) log X + o(log X) for f = (g/n) ⋆ (τ(n)/n), i.e. f(q) = q⁻¹ ∑_{d∣q} g(d) τ(q/d).
@@ -56,10 +56,15 @@ sources:
     id: "doi:10.5281/zenodo.24741964"
     type: "preprint"
     location: "Zenodo record 24741964 (v24.4, 2 December 2026)"
-    relationship: "formalizes"
+    relationship: "adapts"
     note: >-
-      Model sums sum_q f(q) J₀(q/X) for weights with zeta(1+s)^j E(s).
-      The comparator checks the one-pole formula to o(1) and the two-pole
+      Merdy's Proposition 3.4 evaluates the two-pole model sum
+      sum_q f(q) J₀(q/X) for his two weights u and z (Dirichlet series
+      zeta(1+s)^2 E_f(s)), through the constant term with a power saving.
+      The two-pole statement here takes a general weight f = (g/n) ⋆ (τ(n)/n)
+      and keeps the quadratic and linear logarithmic terms; the one-pole
+      statement (f = (g/n) ⋆ (1/n), zeta(1+s) E(s)) is an analogue that
+      Merdy does not state. The comparator checks the one-pole formula to o(1) and the two-pole
       formula to o(log X), under the hypothesis sum |g(d)| (1 + log d)^j / d < ∞.
       MS.modelSum_two_finite gives the finite two-pole remainder under the same
       summability hypothesis.
@@ -129,9 +134,11 @@ fidelity:
   divergences: >-
     The sources give an explicit error term (O(H^{1/2+ε}) in R_2); this
     formalization proves the same main term with an unquantified o(1) error.
-    For Merdy's Prop. 3.4 we write the weight as f = (g/n) ⋆ (1/n) or (g/n) ⋆ (τ(n)/n)
-    with an explicit summability hypothesis on g instead of analytic
-    conditions on E(s). The two-pole comparator statement gives the log² and
+    Merdy's Prop. 3.4 is stated for his two-pole weights u and z only, with
+    an explicit power-saving error. We prove it for a general two-pole weight
+    f = (g/n) ⋆ (τ(n)/n), and the one-pole analogue for f = (g/n) ⋆ (1/n),
+    under an explicit summability hypothesis on g instead of analytic
+    conditions on E(s), with unquantified o(log X) and o(1) errors. The two-pole comparator statement gives the log² and
     log terms. MS.modelSum_two_finite gives the finite remainder limit using
     an integral expression for the kernel constant.
 
@@ -158,7 +165,7 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Proof in Model.One as MS.modelSum_one."
-    - source: "Merdy, Zenodo 24741964, Prop. 3.4 (j = 2), main and log terms"
+    - source: "General-weight form of Merdy's Prop. 3.4 (Zenodo 24741964), quadratic and linear logarithmic terms"
       lean: "MS.model_sum_two_poles"
       module: "Challenge"
       status: "proved"
