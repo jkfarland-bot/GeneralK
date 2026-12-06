@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "GeneralK: the secondary term in sums of singular series over translates of a prime pair, for every even gap (Lean formalisation and note)"
+type: software
+authors:
+  - family-names: Farland
+    given-names: Joseph S.
+    orcid: "https://orcid.org/0009-0007-6809-804X"
+version: v1.6.1
+doi: 10.5281/zenodo.24777454
+repository-code: "https://github.com/jkfarland-bot/GeneralK"
+license: Apache-2.0
+keywords:
+  - singular series
+  - twin primes
+  - prime pairs
+  - Goldbach
+  - Lean 4
+  - Mathlib
+preferred-citation:
+  type: article
+  title: "Second-order asymptotics for sums of singular series over translates of a prime pair: every even gap, moving windows, and two different gaps"
+  authors:
+    - family-names: Farland
+      given-names: Joseph S.
+      orcid: "https://orcid.org/0009-0007-6809-804X"
+  doi: 10.5281/zenodo.24810501
+  publisher:
+    name: Zenodo
+  year: 2026
+  notes: "Preprint, not refereed."

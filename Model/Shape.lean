@@ -8,7 +8,7 @@ public import Model.Reduction
 # Shape of Merdy's lattice discrepancy `D(t, s)`
 
 Exact closed form `D(t,s) = t (ψ(s - 1/t)/2 + ψ(s + 1/t)/2 - ψ(s))` with `ψ(x) = {x}(1 - {x})`
-(Merdy, Lemma 2.3 (i), written with `ψ = 1/6 - B̃₂`), and its consequences: `|D(t,s)| ≤ t/4`,
+(Merdy, Lemma 2.2 (i), written with `ψ = 1/6 - B̃₂`), and its consequences: `|D(t,s)| ≤ t/4`,
 `|D(t,s) - D(t,s')| ≤ 2t|s - s'|`, and `|D(t,s) - D(t',s)| ≤ 2|t - t'|/t`.
 The method is K. L. Merdy's (Zenodo 24741964).
 -/
@@ -154,7 +154,7 @@ lemma Dlat_fract (t s : ℝ) : HypT.Dlat t s = HypT.Dlat t (Int.fract s) := by
   simp only [Equiv.coe_addRight, Int.cast_add]
   rw [show (j : ℝ) + ⌊s⌋ + Int.fract s = j + s by rw [add_assoc, Int.floor_add_fract]]
 
-/-- **Merdy, Lemma 2.3 (i).** `D(t,s) = t (ψ(s - 1/t)/2 + ψ(s + 1/t)/2 - ψ(s))`. -/
+/-- **Merdy, Lemma 2.2 (i).** `D(t,s) = t (ψ(s - 1/t)/2 + ψ(s + 1/t)/2 - ψ(s))`. -/
 theorem Dlat_formula {t : ℝ} (ht : 0 < t) (s : ℝ) :
     HypT.Dlat t s = t * (psiP (s - 1 / t) / 2 + psiP (s + 1 / t) / 2 - psiP s) := by
   rw [Dlat_fract, Dlat_formula_aux ht (Int.fract_nonneg s) (Int.fract_lt_one s)]
@@ -169,7 +169,7 @@ theorem Dlat_formula {t : ℝ} (ht : 0 < t) (s : ℝ) :
     rw [sub_eq_add_neg, sub_eq_add_neg s, e]
   rw [em, e, e0]
 
-/-- **Merdy, Lemma 2.3 (ii)**, with an explicit constant: `|D(t,s)| ≤ t/4`. -/
+/-- **Merdy, Lemma 2.2 (ii)**, with an explicit constant: `|D(t,s)| ≤ t/4`. -/
 theorem Dlat_abs_le {t : ℝ} (ht : 0 < t) (s : ℝ) : |HypT.Dlat t s| ≤ t / 4 := by
   rw [Dlat_formula ht, abs_mul, abs_of_pos ht]
   have a := psiP_nonneg (s - 1 / t); have b := psiP_nonneg (s + 1 / t); have c := psiP_nonneg s
@@ -178,7 +178,7 @@ theorem Dlat_abs_le {t : ℝ} (ht : 0 < t) (s : ℝ) : |HypT.Dlat t s| ≤ t / 4
     rw [abs_le]; constructor <;> linarith
   nlinarith
 
-/-- **Merdy, Lemma 2.3 (v).** `|D(t,s) - D(t,s')| ≤ 2t|s - s'|`. -/
+/-- **Merdy, Lemma 2.2 (v).** `|D(t,s) - D(t,s')| ≤ 2t|s - s'|`. -/
 theorem Dlat_lip_s {t : ℝ} (ht : 0 < t) (s s' : ℝ) :
     |HypT.Dlat t s - HypT.Dlat t s'| ≤ 2 * t * |s - s'| := by
   rw [Dlat_formula ht, Dlat_formula ht, ← mul_sub, abs_mul, abs_of_pos ht]
@@ -230,7 +230,7 @@ lemma Gs_lip (s M M' : ℝ) : |Gs s M - Gs s M'| ≤ |M - M'| := by
         rw [abs_div, abs_div, abs_two]
     _ ≤ |M - M'| := by linarith
 
-/-- Variation in `t` (replaces Merdy's Lemma 2.3 (iv)): `|D(t,s) - D(t',s)| ≤ 2|t - t'|/t`. -/
+/-- Variation in `t` (replaces Merdy's Lemma 2.2 (iv)): `|D(t,s) - D(t',s)| ≤ 2|t - t'|/t`. -/
 theorem Dlat_lip_t {t t' : ℝ} (ht : 0 < t) (ht' : 0 < t') (s : ℝ) :
     |HypT.Dlat t s - HypT.Dlat t' s| ≤ 2 * |t - t'| / t := by
   rw [Dlat_formula ht, Dlat_formula ht']

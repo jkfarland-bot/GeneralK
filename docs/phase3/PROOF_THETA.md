@@ -42,7 +42,7 @@ The phase is kappa bbar/n' + s, with s = k/(Lq) = theta_L/t, t = q/H_i and theta
 ## 5. Degenerate families (3 | k)
 Each family is A_k sum over a_k of u'(a_k) sum over b of v(b) g(a_k b/H_i), with g(t) = D(t, theta/t) - (1-theta)_+ 1_{t>1}.
 - g is O(t) near 0, and -1/t + O(1/t^2) at infinity for theta >= 1.
-- The Mellin argument (Merdy Prop 3.4 with f = v, a single zeta pole) gives -(1-theta)_+ E_v(0) log H plus the constant E_v(0) int g dt/t plus the Phase 1 pieces scaled by (1-theta)_+. The b-sum is discrete, but D(t, theta/t) has bounded variation on dyadic t-ranges (Lemma D(iv) with Lipschitz s), so Euler-Maclaurin applies.
+- The Mellin argument (the one-pole analogue of Merdy Prop 3.4, which he states for the two-pole weights u, z only, with f = v) gives -(1-theta)_+ E_v(0) log H plus the constant E_v(0) int g dt/t plus the Phase 1 pieces scaled by (1-theta)_+. The b-sum is discrete, but D(t, theta/t) has bounded variation on dyadic t-ranges (Lemma D(iv) with Lipschitz s), so Euler-Maclaurin applies.
 - The diagonal term 2w(k/2) = 2(1-theta)_+.
 - Verified on the VM to about 3e-3.
 

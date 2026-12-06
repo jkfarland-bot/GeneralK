@@ -114,7 +114,7 @@ lemma modelSum_eq_V (g : ℕ → ℝ) (hg : Summable fun d : ℕ => |g d| * (1 +
   refine tsum_congr (fun e => ?_)
   congr 2; push_cast; field_simp
 
-/-- **Merdy's model sum, one pole** (Prop. 3.4, `j = 1`): if `f = (g/n) ⋆ (1/n)` with
+/-- **Model sum, one pole**: the one-pole analogue of Merdy's Prop. 3.4 (which treats two poles): if `f = (g/n) ⋆ (1/n)` with
 `∑ |g(d)| (1 + log d)/d < ∞`, `E = ∑ g(d)/d` and `L = ∑ g(d) log d / d = -E'(0)`, then
 `∑_q f(q) J₀(q/X) = -E (log X + γ + log 2π - 1) + L + o(1)`. -/
 theorem modelSum_one (g : ℕ → ℝ) (hg : Summable fun d : ℕ => |g d| * (1 + Real.log d) / d)

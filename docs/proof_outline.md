@@ -45,7 +45,7 @@ the log H coefficient 2 gamma + log 4 pi - 1 + A*(k) in both cases.
 ## 3. Degenerate roots (3 | k only) -- PROVED
 The families Dg+- of sec 2 contain i = +-k/2 for every b: their root is r = k/2, so the phase does not equidistribute.
 Removed whole (sec 2), their actual sum is sum_b v(b)[J_0(a_k b/H) + O(k/H)] (b <= 2H/a_k) plus -H/q terms (q > H + k); by
-Merdy's Prop 3.4 with f = v (single zeta pole) this is -E_v(0)·(restricted) log H + O_k(1) per family, total
+the one-pole analogue of Merdy's Prop 3.4 (he states it for the two-pole weights u, z only) with f = v this is -E_v(0)·(restricted) log H + O_k(1) per family, total
 log coefficient -T_k/S(k), by the prime-by-prime identity 4 A_gen prod_{p | k odd} p/(p-1) E_v(0) = 2 S({0,k,2k})/S(k)^2
 (checked locally: generic (p-3)(p-1)/(p-2)^2, p | k: 1, p = 2: 2; numerically equal to 1e-10). This is the T_k log H term.
 For L = 6 there is no degenerate family (the phase is nontrivial modulo 3); for k = 2 this is Merdy's 1/3, 2/3 sector.

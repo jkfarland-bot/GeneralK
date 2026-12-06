@@ -6,6 +6,8 @@ Cite as: Joseph S. Farland, *GeneralK*, Zenodo, doi:10.5281/zenodo.24777454 (all
 
 Preprint: Joseph S. Farland, *Second-order asymptotics for sums of singular series over translates of a prime pair*, Zenodo, doi:10.5281/zenodo.24810502 (v1.0; all versions doi:10.5281/zenodo.24810501). Source in `paper/`.
 
+**Status and credit.** The method is K. L. Merdy's (Zenodo 10.5281/zenodo.24741964), which this project extends to general gaps. The Lean files have no `sorry` (apart from the Palomar statement stubs in `Challenge.lean`) and use only the standard axioms, but they cover the exact algebra, local identities and model sums, not the global analytic estimates. Those are proved or sketched in the paper and in `docs/`, at the level of rigour of Merdy's preprint, which is itself not yet refereed. None of the proofs has been refereed, and no external human reviewer has checked the mathematics or the Lean statements. The extensions, computations, Lean code and manuscript were developed with the AI assistants Claude (Anthropic) and Codex (OpenAI) under the direction of Joseph S. Farland, who is responsible for the content. The second readings of the paper were done by AI models.
+
 Theorem T*: the secondary (log H) term in the mean of the pair-correlation sum for prime pairs (p, p+k), for every even k.
 The proof adapts Merdy's method (Zenodo 24741964, k = 2) to general k. The written proof is in `docs/proof_outline.md`.
 
@@ -43,12 +45,12 @@ Proof route (files in `GS/`): exact reduction `F(H) = 2C₂ Σ_d h(d) U(H/2d) �
 
 Submission to Palomar is at https://submit.palomar-registry.org/ with the full commit SHA, after CI passes.
 
-## Lean: Merdy's model sums for one and two zeta poles
+## Lean: model sums for one and two zeta poles
 
 `Model/` proves, with no `sorry` and only the standard axioms, the engine behind every main term in Merdy's method and in Theorem A (T*). With `J₀(t) = Σ_{j∈ℤ}(1 − t|j|)₊ − 1/t − 1` (Merdy's lattice discrepancy at `s = 0`, minus 1) and `E(s) = Σ_d g(d) d^{−1−s}`:
 
-- one pole, `f = (g/n) ⋆ (1/n)`, i.e. `f(q) = q⁻¹ Σ_{d∣q} g(d)`: `Σ_q f(q) J₀(q/X) = −E(0)(log X + γ + log 2π − 1) − E′(0) + o(1)` (`MS.modelSum_one`, Merdy's Prop. 3.4 with `j = 1`);
-- two poles, `f = (g/n) ⋆ (τ(n)/n)`, i.e. `f(q) = q⁻¹ Σ_{d∣q} g(d) τ(q/d)`: `Σ_q f(q) J₀(q/X) = −½E(0) log²X − (E(0)(2γ + log 2π − 1) + E′(0)) log X + o(log X)` (`MS.modelSum_two`; leading term `MS.modelSum_two_leading`).
+- one pole, `f = (g/n) ⋆ (1/n)`, i.e. `f(q) = q⁻¹ Σ_{d∣q} g(d)`: `Σ_q f(q) J₀(q/X) = −E(0)(log X + γ + log 2π − 1) − E′(0) + o(1)` (`MS.modelSum_one`; the one-pole analogue of Merdy's Prop. 3.4, which he does not state);
+- two poles, `f = (g/n) ⋆ (τ(n)/n)`, i.e. `f(q) = q⁻¹ Σ_{d∣q} g(d) τ(q/d)`: `Σ_q f(q) J₀(q/X) = −½E(0) log²X − (E(0)(2γ + log 2π − 1) + E′(0)) log X + o(log X)` (`MS.modelSum_two`; leading term `MS.modelSum_two_leading`). Merdy's Prop. 3.4 states this for his two weights `u`, `z` with a power-saving error; here the weight is general and the error is `o(log X)`.
 
 Hypotheses: `Σ|g(d)|(1 + log d)^j/d < ∞`. Both statements are part of the Palomar entry: `Challenge.lean` states them (as `MS.model_sum_one_pole`, `MS.model_sum_two_poles`) next to the pair-sum theorem, and `comparator.json` checks all three. Route: `J₀(t) = tψ(1/t) − 1` (`J0`), Dirichlet-convolution interchange (`Conv`), `V(Y) = Σ_m J₀(m/Y)/m = U(Y) − ζ(2)Y` reusing the GS asymptotic (`V`, `One`), `W(Y) = Σ_n V(Y/n)/n = −½log²Y + (1 − 2γ − log 2π) log Y + o(log Y)` via `Σ_{n<N} log n/n = ½log²N + O(1)` and a Cesàro step (`LogSum`, `W`), Tannery (`Two`). The large-moduli estimates that turn these model sums into T* itself (Merdy's sectors and transition range, which use the Weil bound) are not formalised.
 
@@ -63,7 +65,7 @@ Hypotheses: `Σ|g(d)|(1 + log d)^j/d < ∞`. Both statements are part of the Pal
   - `a`, `b`, `c` are squarefree and coprime to `6k`.
   - `u = 2/(p−4)`, `v = 1/(p−4)`, `u′ = 1/(p−2)`.
   - `F₂₃` is the local factor at 2, and at 3 when `3 ∤ k`.
-- Exact reduction (Merdy's Lemma 2.4, general `k`; `MS.exact_reduction`): `Σ_{0<|h|<H, h≠±k} (1−|h|/H) ρ_k(h)` equals `G_k Σ_{d,a,b,c,r mod 6} u′(d)u(a)v(b)v(c) F₂₃(r)` times a tent sum over one class of `h`.
+- Exact reduction (Merdy's Lemma 2.3, general `k`; `MS.exact_reduction`): `Σ_{0<|h|<H, h≠±k} (1−|h|/H) ρ_k(h)` equals `G_k Σ_{d,a,b,c,r mod 6} u′(d)u(a)v(b)v(c) F₂₃(r)` times a tent sum over one class of `h`.
 - Each class is a single residue class modulo `M = lcm(d,a,b,c,6)`, or it is empty (`MS.cond_iff`). Its tent sum is `H/M + D(M/H, h₀/M)` minus the excluded points `0, ±k` (`MS.class_sum`, `MS.sum_Sset_filter`).
 
 The method is K. L. Merdy's (Zenodo 24741964). These theorems are not part of the Palomar entry.
@@ -139,9 +141,9 @@ the full Euler correlation on each exceptional residue class.
 
 `Model/Shape`, `Mult`, `Weights`, `Masses`, `Equi`, `Small`, `Outer` prove, with no `sorry` and only the standard axioms, the analytic inputs of Merdy's Sections 2–4 for every `k ≠ 0`. Constants are explicit.
 
-- Shape of `D` (Merdy's Lemma 2.3): the closed form `D(t,s) = t(ψ(s−1/t)/2 + ψ(s+1/t)/2 − ψ(s))` with `ψ(x) = {x}(1−{x})` (`MS.Dlat_formula`). Also `|D| ≤ t/4`, `|D| ≤ 1`, Lipschitz in `s` and in `t` (`MS.Dlat_abs_le`, `MS.Dlat_abs_le_one`, `MS.Dlat_lip_s`, `MS.Dlat_lip_t`).
-- Euler normalisations (Lemma 3.2): `v = (1/n) * e₁` and `u = (1/n) * (1/n) * e₂` with `Σ |e(d)| d^δ < ∞` for `0 ≤ δ < 1/2` (`MS.summable_e1_v`, `MS.summable_e2_u`).
-- Weight masses (Lemma 2.5): `Σ_{A<n≤B} v(n) = O(1)` and `Σ_{A<n≤B} u(n) = O(log B)` on dyadic blocks (`MS.mass_v_dyadic`, `MS.mass_u_dyadic`).
+- Shape of `D` (Merdy's Lemma 2.2): the closed form `D(t,s) = t(ψ(s−1/t)/2 + ψ(s+1/t)/2 − ψ(s))` with `ψ(x) = {x}(1−{x})` (`MS.Dlat_formula`). Also `|D| ≤ t/4`, `|D| ≤ 1`, Lipschitz in `s` and in `t` (`MS.Dlat_abs_le`, `MS.Dlat_abs_le_one`, `MS.Dlat_lip_s`, `MS.Dlat_lip_t`).
+- Euler normalisations (Lemma 3.2, stated by Merdy for `u` and `z`; the one-pole `v` case is the analogue): `v = (1/n) * e₁` and `u = (1/n) * (1/n) * e₂` with `Σ |e(d)| d^δ < ∞` for `0 ≤ δ < 1/2` (`MS.summable_e1_v`, `MS.summable_e2_u`).
+- Weight masses (Lemma 2.4): `Σ_{A<n≤B} v(n) = O(1)` and `Σ_{A<n≤B} u(n) = O(log B)` on dyadic blocks (`MS.mass_v_dyadic`, `MS.mass_u_dyadic`).
 - Prop. 4.1, uniform residue distribution: for `c` coprime to `m` and `B ≤ 2A+1`, `|Σ_{A<n≤B} ([n ≡ c] − [(n,m)=1]/φ(m)) u(n)| ≤ 48 A^{−δ} Σ |e₂(d)| d^δ`, uniformly in `m` and `c` (`MS.prop41`). The proof uses the hyperbola method for `τ(n)/n` in a class (`MS.tau_class_bound`).
 - Prop. 4.2, small moduli, for one modulus `m` and any split point `Y` (`MS.small_modulus`): the class model minus its unit average is at most `φ(m) · 144 E_δ Y^{−δ}/(1−2^{−δ}) + (Yτ/2) Σ_{a≤Y} |u(a)|`, where `τ = m/H`. Merdy's choice of `Y` gives his `H^{−δ/(1+δ)}` saving.
 - Prop. 4.3 reduction: `Σ_{c mod n} D(t, c/n) = D(t/n, 0)` and `Σ_{(c,m)=1} D(t, c/m) = Σ_{d∣m} μ(d) D(td/m, 0)` (`MS.Dlat_dist`, `MS.Dlat_units`). So the averaged model at modulus `m` is a Möbius combination of model sums (`MS.averaged_model`).
