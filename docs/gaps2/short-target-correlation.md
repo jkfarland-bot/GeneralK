@@ -1,5 +1,9 @@
 # Goldbach correlations on short target intervals
 
+The paper (Section "Short intervals of targets", Lemmas on the cutoff mean square and the model average)
+now gives the complete proof below in theorem-lemma form, with the classical inputs (Siegel–Walfisz and
+Vaughan's minor-arc bound) quoted from Davenport, *Multiplicative Number Theory*, Chapters 22 and 25.
+
 Use the common summand cutoff from [the averaged correlation theorem](prime-correlation.md).
 For an integer $X\ge 2$, let
 $$
