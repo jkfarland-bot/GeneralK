@@ -31,7 +31,7 @@ this covers the singular-series model for correlations of Goldbach representatio
 (iv)~For two different gaps $k_1\ne k_2$ the $\log^2H$ term disappears and the sum is $-\alpha\log H+\beta+o(1)$ with both
 constants in closed form. The expansion is uniform for different gaps up to $H\exp(J^{1/4}/(\log J)^B)$ for fixed $B>5/4$, with a tent factor on each collision. The lattice constant uses the identity $\int_0^\infty D(T,s)\,dT/T=-\log|2\sin\pi s|$ for Merdy's
 lattice discrepancy. Numerical calculations test the displayed terms, and the exact algebraic identities and several finite estimates are
-formalised in Lean~4; the global analytic estimates are not formalised. The unequal-gap proof is written out, including the four sectors and the transition estimate; the extended range in~(iii) is a proof sketch. We also state gap-averaged expansions when the gaps grow beyond the pointwise range, whose proofs are in the accompanying notes. For fixed summand cutoffs, we outline how the classical circle-method mean-square estimate gives a first-order Goldbach target correlation on bulk intervals of length at least $X/(\log X)^B$. A Lean-verified inequality transfers squared error in von Mangoldt counts to a bound on genuine Goldbach exceptions. All proofs are at the level of rigour of Merdy's preprint, which is itself not yet refereed, and none of them has been refereed.
+formalised in Lean~4; the global analytic estimates are not formalised. The unequal-gap proof is written out, including the four sectors and the transition estimate; the extended range in~(iii) is a proof sketch. We also state gap-averaged expansions when the gaps grow beyond the pointwise range, whose proofs are in the accompanying notes. For fixed summand cutoffs, we prove from the classical circle-method mean-square estimate a first-order Goldbach target correlation on bulk intervals of length at least $X/(\log X)^B$. A Lean-verified inequality transfers squared error in von Mangoldt counts to a bound on genuine Goldbach exceptions. All proofs are at the level of rigour of Merdy's preprint, which is itself not yet refereed, and none of them has been refereed.
 \end{abstract}
 
 \tableofcontents
@@ -110,8 +110,9 @@ Theorem~\ref{thm:theta} beyond $k\le\Theta H$ (the logarithmic and subexponentia
 Merdy's transition-range appendix; its details are in the note \texttt{docs/phase3/logarithmic-range.md}.
 The results of Section~\ref{sec:far-averages} are stated here and proved only in the accompanying notes
 (\texttt{docs/gaps2}), at the level of a sketch.
-Theorem~\ref{thm:goldbach-short} is given by a proof outline; it is a direct consequence of the classical cutoff mean-square
-estimate~\eqref{eq:goldbach-cutoff-ms}, and its details are in the note \texttt{docs/gaps2/short-target-correlation.md}.
+Theorem~\ref{thm:goldbach-short} is proved in full from the classical cutoff mean-square estimate
+(Lemma~\ref{lem:goldbach-ms}, written out from Siegel--Walfisz and Vaughan's minor-arc bound) and an exact
+divisor-sum average of the model (Lemma~\ref{lem:goldbach-model}).
 Proposition~\ref{prop:goldbach-errors} is proved in full and its finite inequalities are verified in Lean.
 
 Version~1.0 of this paper (fixed gaps and $k\le\Theta H$) was read by an independent second reader (a different AI model),
@@ -1039,7 +1040,7 @@ as $T_X(N)=\max(0,\min(N-1,2X+1-N))$ and set
 \]
 Here $d$ shifts the target total, while $h$ above shifts an individual summand.
 
-\begin{theorem}[short target intervals; proof outlined]\label{thm:goldbach-short}
+\begin{theorem}[short target intervals]\label{thm:goldbach-short}
 For every fixed $A>0$, uniformly in integer intervals $I$ and shifts $d\in\mathbb Z$,
 \[
 \sum_{N\in I}R_X(N)R_X(N+d)
@@ -1052,33 +1053,157 @@ $|I|\ge X/(\log X)^B$, the relative error is $O_{B,C,\eta}((\log X)^{-C})$.
 For odd $d$ the Euler product vanishes.
 \end{theorem}
 
-\begin{proof}[Proof outline]
-Extend $\Sg(N)$ by zero on odd positive targets. The circle method gives the global estimate
-\begin{equation}\label{eq:goldbach-cutoff-ms}
-\sum_{2\le N\le 2X} |R_X(N)-T_X(N)\Sg(N)|^2
-\ll_A X^3(\log X)^{-A}.
-\end{equation}
-Take major arcs of common radius $2Q/X$ with reduced denominators at most
-$Q=\lfloor(\log X)^D\rfloor$, where $D$ is large in terms of $A$.
-Siegel--Walfisz gives the approximation to the prime exponential sum on each arc by
-$\mu(q)/\varphi(q)$ times the geometric sum. Completing the integral of the squared
-geometric sum recovers the exact coefficient $T_X(N)$. An $L^2$ estimate for the
-Ramanujan-series tail allows replacement of the truncated series by $\Sg(N)$.
-On the complementary arcs, the Vinogradov--Vaughan bound and Parseval give a total
-squared error of $O((X^3/Q+X^{13/5})(\log X)^9)$.
-We use the classical inputs in~\cite[Sections~4.1--4.3]{BG}.
+The proof combines two lemmas. The first is the classical circle-method mean-square estimate,
+written out for the cutoff convolution. The second is an exact divisor-sum average of the model.
+We use two classical inputs, quoted in the form of~\cite[Chapters~22 and~25]{Da}
+(see also~\cite[Sections~4.1--4.3]{BG}). Write $L=\log X$, $e(t)=e^{2\pi it}$,
+$S(\alpha)=\sum_{n\le X}\Lambda(n)e(n\alpha)$ and $V(\beta)=\sum_{n=1}^Xe(n\beta)$.
+\begin{itemize}[leftmargin=2em]
+\item[(SW)] Siegel--Walfisz: for each fixed $D'>0$ and $K'>0$, uniformly for $q\le(\log t)^{D'}$ and $(r,q)=1$,
+$\psi(t;q,r)=t/\varphi(q)+O_{D',K'}(t(\log t)^{-K'})$.
+\item[(V)] Vaughan: if $|\alpha-a/q|\le q^{-2}$ with $(a,q)=1$, then
+$S(\alpha)\ll(Xq^{-1/2}+X^{4/5}+X^{1/2}q^{1/2})L^4$.
+\end{itemize}
 
-For the model product, expand each even pair series over its odd squarefree divisors.
-A divisor pair $r\mid N$, $s\mid N+d$ for even $d$ specifies one class modulo
-$2\,\mathrm{lcm}(r,s)$ if $\gcd(r,s)\mid d$. Summing the class counts gives
-$|J|\mathfrak C(d)+O(\log^2(2X))$ on any interval $J$ in the common support.
-Partial summation inserts the weight $T_X(N)T_X(N+d)$, of size and total variation
-$O(X^2)$. Finally, Cauchy--Schwarz and~\eqref{eq:goldbach-cutoff-ms} replace both
-model factors by the actual counts. The details of the major-arc approximation,
-Ramanujan tail, and divisor sums are in the
-\href{https://github.com/jkfarland-bot/GeneralK/blob/v1.7/docs/gaps2/short-target-correlation.md}{short-target proof notes}.
-The constants obtained from Siegel--Walfisz are ineffective.
+\begin{lemma}[cutoff mean square]\label{lem:goldbach-ms}
+Extend $\Sg(N)$ by zero on odd $N$ and put $P_X(N)=T_X(N)\Sg(N)$. For every fixed $A>0$,
+\begin{equation}\label{eq:goldbach-cutoff-ms}
+\sum_{2\le N\le 2X} |R_X(N)-P_X(N)|^2\ll_A X^3L^{-A},\qquad \sum_N P_X(N)^2\ll X^3.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $Q=\lfloor L^D\rfloor$ with $D=A+10$. The coefficient of $e(N\alpha)$ in $S(\alpha)^2$ is $R_X(N)$.
+The major arcs $\mathfrak M$ are the sets $|\alpha-a/q|\le2Q/X$ with $q\le Q$ and $(a,q)=1$, one for each
+reduced fraction modulo~$1$. Two distinct fractions are at distance at least $Q^{-2}>4Q/X$ for large $X$,
+so the arcs are disjoint, and their total measure is at most $4Q^3/X$. Let $\mathfrak m$ be the complement.
+
+\emph{Minor arcs.} Let $\alpha\in\mathfrak m$ and $M=\lfloor X/Q\rfloor$. Dirichlet's theorem gives a reduced
+$a/q$ with $q\le M$ and $|\alpha-a/q|\le1/(qM)\le2Q/X$. Since $\alpha\notin\mathfrak M$, we have $q>Q$, and
+$|\alpha-a/q|\le q^{-2}$ because $q\le M$. By~(V) and $X^{1/2}q^{1/2}\le XQ^{-1/2}$,
+$\sup_{\mathfrak m}|S|\ll(XQ^{-1/2}+X^{4/5})L^4$. Parseval gives $\int_0^1|S|^2=\sum_{n\le X}\Lambda(n)^2\ll XL$.
+By Parseval applied to $S^2\mathbf 1_{\mathfrak m}$,
+\[
+\sum_N\Bigl|\int_{\mathfrak m}S(\alpha)^2e(-N\alpha)\,d\alpha\Bigr|^2=\int_{\mathfrak m}|S|^4
+\le\sup_{\mathfrak m}|S|^2\int_0^1|S|^2\ll(X^3Q^{-1}+X^{13/5})L^9.
+\]
+
+\emph{Major arcs.} Fix $K>0$. We show that, uniformly for $q\le Q$, $(a,q)=1$ and $|\beta|\le2Q/X$,
+\begin{equation}\label{eq:goldbach-major}
+S(a/q+\beta)=\frac{\mu(q)}{\varphi(q)}V(\beta)+O_{A,K}(XL^{-K}).
+\end{equation}
+Group $n\le t$ by residue class $r\bmod q$. The prime powers $p^j$ with $p\mid q$ contribute at most
+$\omega(q)L\ll L^2$. For $(r,q)=1$, (SW) with $D'=D+1$ applies for $\sqrt X\le t\le X$, because
+$(\log t)^{D+1}\ge(L/2)^{D+1}\ge Q$ for large $X$; the range $t<\sqrt X$ contributes $O(\sqrt X)$.
+Since $\sum_{(r,q)=1}e(ar/q)=\mu(q)$, the sum $\sum_{n\le t}\Lambda(n)e(an/q)$ equals
+$\mu(q)\lfloor t\rfloor/\varphi(q)+O(qXL^{-K'})$ for $t\le X$, replacing $t$ by $\lfloor t\rfloor$ at cost $O(1)$.
+Partial summation against $e(n\beta)$, whose total variation on $[1,X]$ is $O(1+X|\beta|)=O(Q)$, turns the
+main term into $\mu(q)V(\beta)/\varphi(q)$ and the error into $O(Q^2XL^{-K'})$. Taking $K'=K+2D$
+gives~\eqref{eq:goldbach-major}.
+
+Write $M(\alpha)=\mu(q)V(\beta)/\varphi(q)$ on the arc about $a/q$. Since $|S|,|M|\le X$ up to a factor
+$L$, \eqref{eq:goldbach-major} gives $|S^2-M^2|\ll X^2L^{1-K}$ on $\mathfrak M$, and by Parseval
+\[
+\sum_N\Bigl|\int_{\mathfrak M}(S^2-M^2)e(-N\alpha)\,d\alpha\Bigr|^2\le\int_{\mathfrak M}|S^2-M^2|^2
+\ll\frac{Q^3}X\,X^4L^{2-2K}.
+\]
+Because every arc has the same radius, the main term separates:
+\[
+\int_{\mathfrak M}M(\alpha)^2e(-N\alpha)\,d\alpha=\Sg_{\le Q}(N)\int_{|\beta|\le2Q/X}V(\beta)^2e(-N\beta)\,d\beta,
+\qquad \Sg_{\le Q}(N)=\sum_{q\le Q}\frac{\mu(q)^2}{\varphi(q)^2}c_q(N),
+\]
+with $c_q$ the Ramanujan sum. Over the whole circle the integral equals $T_X(N)$ by orthogonality, and
+$|V(\beta)|\le\min(X,1/(2\|\beta\|))$ bounds the omitted range by $O(X/Q)$.
+
+\emph{The singular series.} For $N\ge1$, multiplicativity and $c_p(N)=p\mathbf 1_{p\mid N}-1$ give
+$\Sg(N)=\sum_{q\ge1}\mu(q)^2c_q(N)/\varphi(q)^2$; the factor at $p=2$ is $2\cdot\mathbf 1_{2\mid N}$.
+Comparing Euler factors,
+\[
+\sum_{q\ge1}\frac{\mu(q)^2q^{1/2}|c_q(N)|}{\varphi(q)^2}\le
+\prod_{p\nmid N}\Bigl(1+\frac{\sqrt p}{(p-1)^2}\Bigr)\prod_{p\mid N}\Bigl(1+\frac{\sqrt p}{p-1}\Bigr)\ll F(N),
+\qquad F(N)=\prod_{p\mid N}\Bigl(1+\frac{\sqrt p}{p-1}\Bigr).
+\]
+Hence $|\Sg_{\le Q}(N)|\ll F(N)$ and $|\Sg(N)-\Sg_{\le Q}(N)|\ll Q^{-1/2}F(N)$.
+Write $F(N)^2=\sum_{u\mid N}\mu(u)^2h(u)$, where $h$ is multiplicative with
+$h(p)=(1+\sqrt p/(p-1))^2-1\ll p^{-1/2}$. Then
+\[
+\sum_{N\le2X}F(N)^2\le2X\prod_p\bigl(1+h(p)/p\bigr)\ll X.
+\]
+
+\emph{Assembly.} For $2\le N\le2X$ we have
+\begin{multline*}
+R_X(N)-P_X(N)=\int_{\mathfrak m}S^2e(-N\alpha)\,d\alpha+\int_{\mathfrak M}(S^2-M^2)e(-N\alpha)\,d\alpha\\
++\Sg_{\le Q}(N)\,O(X/Q)+T_X(N)\bigl(\Sg_{\le Q}(N)-\Sg(N)\bigr).
+\end{multline*}
+The four squared norms over $N\le2X$ are $O((X^3Q^{-1}+X^{13/5})L^9)$, $O(X^3Q^3L^{2-2K})$, $O(X^3Q^{-2})$ and
+$O(X^3Q^{-1})$. With $D=A+10$ and $K=2D+A$ each is $O(X^3L^{-A})$. Finally
+$\sum P_X^2\le X^2\sum_{N\le2X}\Sg(N)^2\ll X^2\sum_{N\le2X}F(N)^2\ll X^3$.
 \end{proof}
+
+\begin{lemma}[model average]\label{lem:goldbach-model}
+Let $Y\ge1$, $d\in\mathbb Z$, and let $J$ be an interval of integers with $N,N+d\in[1,Y]$ for $N\in J$. Then
+\[
+\sum_{N\in J}\Sg(N)\Sg(N+d)=|J|\,\mathfrak C(d)+O(\log^2(2Y))
+\]
+with an absolute implied constant.
+\end{lemma}
+
+\begin{proof}
+For odd $d$ one of $N,N+d$ is odd and both sides vanish. Let $d$ be even. Put $a(r)=\prod_{p\mid r}(p-2)^{-1}$
+for odd squarefree $r$ and $a(r)=0$ otherwise, so $\Sg(N)=2C_2\mathbf 1_{2\mid N}\sum_{r\mid N}a(r)$. Then
+\[
+\sum_{N\in J}\Sg(N)\Sg(N+d)=4C_2^2\sum_{r,s\le Y}a(r)a(s)\,\#\{N\in J:\ 2\mid N,\ r\mid N,\ s\mid N+d\}.
+\]
+The conditions are compatible exactly when $(r,s)\mid d$, and then they define one class modulo $2[r,s]$, so the
+count is $|J|/(2[r,s])+O(1)$. The $O(1)$ terms total at most $(\sum_{r\le Y}a(r))^2$.
+
+Put $b(r)=a(r)\prod_{p\mid r}(1+a(p))$, so $rb(r)=\sum_{u\mid r}c(u)$ with $c$ multiplicative on odd squarefree
+integers and $c(p)=pb(p)-1=(3p-4)/(p-2)^2$; then $\sum_uc(u)/u<\infty$. Factoring at each prime,
+$\sum_s a(s)/[r,s]=r^{-1}\prod_{p\mid r}(1+a(p))\prod_{p\nmid 2r}(1+a(p)/p)\ll b(r)/a(r)\cdot r^{-1}$. Therefore
+\[
+\sum_{r\le Y}a(r)\le\sum_{r\le Y}b(r)\le\sum_u\frac{c(u)}u\sum_{v\le Y/u}\frac1v\ll\log(2Y),
+\]
+and
+\[
+\sum_{r>Y}\frac{b(r)}r=\sum_u\frac{c(u)}{u^2}\sum_{v>Y/u}\frac1{v^2}\ll\frac1Y\sum_u\frac{c(u)}u\ll\frac1Y.
+\]
+So the count errors are $O(\log^2(2Y))$, and extending the main sum to all $r,s$ changes it by
+$O(|J|/Y)=O(1)$. The complete sum factors over odd primes. At $p$ the choices $p\nmid rs$, $p$ dividing exactly
+one of $r,s$, and $p\mid(r,s)$ (allowed only if $p\mid d$) give
+$1+2/(p(p-2))+\mathbf 1_{p\mid d}/(p(p-2)^2)$. Hence the density is
+\[
+2C_2^2\prod_{p>2}\Bigl(1+\frac2{p(p-2)}+\frac{\mathbf 1_{p\mid d}}{p(p-2)^2}\Bigr)
+=2\prod_{p>2}\Bigl(1+\frac{p\mathbf 1_{p\mid d}-1}{(p-1)^4}\Bigr)=\mathfrak C(d),
+\]
+since with $m=p-1$ the factor $(1-m^{-2})^2(1+2/(p(p-2)))$ equals $(m^4-1)/m^4$, and the extra term becomes
+$p/m^4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:goldbach-short}]
+Let $I'$ be the set of $N\in I$ with $N,N+d\in[2,2X]$; outside $I'$ every term vanishes. Put
+$w(N)=T_X(N)T_X(N+d)$ and $G(M)=\sum_{N\in I',N\le M}(\Sg(N)\Sg(N+d)-\mathfrak C(d))$. By
+Lemma~\ref{lem:goldbach-model} with $Y=2X$, applied to each initial segment of $I'$, $G(M)=O(\log^2X)$. Each
+$T_X(\cdot)$ is at most $X$ and has total variation at most $2X$, so $\sup w\le X^2$ and $w$ has total
+variation at most $4X^2$. Summation by parts gives
+\[
+\sum_{N\in I}P_X(N)P_X(N+d)=\mathfrak C(d)\sum_{N\in I}T_X(N)T_X(N+d)+O(X^2\log^2X).
+\]
+With $E_X=R_X-P_X$ we have $R_X(N)R_X(N+d)-P_X(N)P_X(N+d)=E_X(N)R_X(N+d)+P_X(N)E_X(N+d)$. By Cauchy--Schwarz over
+$I$ and translation invariance of the global norms, the sum of the difference over $I$ is at most
+$\|E_X\|_2(\|R_X\|_2+\|P_X\|_2)\le\|E_X\|_2(2\|P_X\|_2+\|E_X\|_2)$. Lemma~\ref{lem:goldbach-ms} with $2A$ in place
+of $A$ bounds this by $O_A(X^3L^{-A})$.
+
+For even $d$, $\mathfrak C(d)\ge2\prod_{p>2}(1-(p-1)^{-4})>0$. If $I,I+d\subset[\eta X,(2-\eta)X]$ then
+$T_X(N),T_X(N+d)\ge\eta X-1$, so the main term is $\gg_\eta|I|X^2$, and the relative error is
+$O(X^3L^{-A}/(|I|X^2))$; take $A=B+C$. The implied constants coming from (SW) are ineffective.
+\end{proof}
+
+Taking $I$ to be all targets recovers the full average of the previous paragraph with a saving of an arbitrary
+power of $\log X$ in place of $o(X^3)$, since $\sum_NT_X(N)T_X(N+d)=X^3G(d/X)+O(X^2)$.
+Lemma~\ref{lem:goldbach-ms} is classical in substance (compare~\cite[Section~4]{BG}); we include it because the
+cutoff form with the exact coefficient $T_X(N)$ is the one used here. A numerical check at $X=2\cdot10^5$, for
+$d\in\{0,2,6,30,210,1000\}$ and windows of lengths $4\,000$, $10\,000$ and the full range, gives ratios of the two
+sides between $0.9997$ and $1.0004$.
 
 The resulting first-order error is on the target-averaged scale.
 The normalized secondary expansion at a fixed target requires finer control.
@@ -1289,6 +1414,7 @@ Analysis Mathematica (2026). \href{https://arxiv.org/abs/2607.27282v2}{arXiv:260
 \bibitem{DM} C.~Dartyge and G.~Martin, \emph{Exponential sums with reducible polynomials}, Discrete Anal. 2019:15, 31~pp.; arXiv:1802.09090.
 \bibitem{DRZ} A.~Dong, N.~Robles and D.~Zeindler, \emph{Bilinear forms with Kloosterman fractions and applications}, preprint (2026), arXiv:2601.00292.
 \bibitem{Ga} P.~X.~Gallagher, \emph{On the distribution of primes in short intervals}, Mathematika 23 (1976), 4--9.
+\bibitem{Da} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H.~L.~Montgomery, Graduate Texts in Mathematics~74, Springer, 2000.
 \bibitem{GT} B.~Green and T.~Tao, \emph{Linear equations in primes}, Ann. of Math. 171 (2010), 1753--1850; arXiv:math/0606088.
 \bibitem{Henriot} K.~Henriot, \emph{Nair--Tenenbaum bounds uniform with respect to the discriminant}, arXiv:1102.1643 (2011).
 \bibitem{Ku1} V.~Kuperberg, \emph{Sums of singular series with large sets and the tail of the distribution of primes}, Q. J. Math. 74 (2023), 1457--1479; arXiv:2210.09775.
