@@ -15,7 +15,7 @@
 \title{Second-order asymptotics for sums of singular series over translates of a prime pair:\\
 every even gap, moving windows, and two different gaps}
 \author{Joseph S. Farland\\ \small ORCID: \href{https://orcid.org/0009-0007-6809-804X}{0009-0007-6809-804X}}
-\date{December 2026\\ \small Preprint version 1.2}
+\date{December 2026\\ \small Preprint version 1.2, revised (draft of the next version)}
 \begin{document}
 \maketitle
 
@@ -31,7 +31,7 @@ this covers the singular-series model for correlations of Goldbach representatio
 (iv)~For two different gaps $k_1\ne k_2$ the $\log^2H$ term disappears and the sum is $-\alpha\log H+\beta+o(1)$ with both
 constants in closed form. The expansion is uniform for different gaps up to $H\exp(J^{1/4}/(\log J)^B)$ for fixed $B>5/4$, with a tent factor on each collision. The lattice constant uses the identity $\int_0^\infty D(T,s)\,dT/T=-\log|2\sin\pi s|$ for Merdy's
 lattice discrepancy. Numerical calculations test the displayed terms, and the exact algebraic identities and several finite estimates are
-formalised in Lean~4; the global analytic estimates are not formalised. The unequal-gap proof is written out, including the four sectors and the transition estimate; the extended range in~(iii) is a proof sketch. We also state gap-averaged expansions when the gaps grow beyond the pointwise range, whose proofs are in the accompanying notes. For fixed summand cutoffs, a circle-method argument gives a first-order Goldbach target correlation on bulk intervals of length at least $X/(\log X)^B$. A Lean-verified inequality transfers squared error in von Mangoldt counts to a bound on genuine Goldbach exceptions. All proofs are at the level of rigour of Merdy's preprint, which is itself not yet refereed, and none of them has been refereed.
+formalised in Lean~4; the global analytic estimates are not formalised. The unequal-gap proof is written out, including the four sectors and the transition estimate; the extended range in~(iii) is a proof sketch. We also state gap-averaged expansions when the gaps grow beyond the pointwise range, whose proofs are in the accompanying notes. For fixed summand cutoffs, we outline how the classical circle-method mean-square estimate gives a first-order Goldbach target correlation on bulk intervals of length at least $X/(\log X)^B$. A Lean-verified inequality transfers squared error in von Mangoldt counts to a bound on genuine Goldbach exceptions. All proofs are at the level of rigour of Merdy's preprint, which is itself not yet refereed, and none of them has been refereed.
 \end{abstract}
 
 \tableofcontents
@@ -110,6 +110,9 @@ Theorem~\ref{thm:theta} beyond $k\le\Theta H$ (the logarithmic and subexponentia
 Merdy's transition-range appendix; its details are in the note \texttt{docs/phase3/logarithmic-range.md}.
 The results of Section~\ref{sec:far-averages} are stated here and proved only in the accompanying notes
 (\texttt{docs/gaps2}), at the level of a sketch.
+Theorem~\ref{thm:goldbach-short} is given by a proof outline; it is a direct consequence of the classical cutoff mean-square
+estimate~\eqref{eq:goldbach-cutoff-ms}, and its details are in the note \texttt{docs/gaps2/short-target-correlation.md}.
+Proposition~\ref{prop:goldbach-errors} is proved in full and its finite inequalities are verified in Lean.
 
 Version~1.0 of this paper (fixed gaps and $k\le\Theta H$) was read by an independent second reader (a different AI model),
 whose corrections are included. The later additions (the moving ranges, Sections~\ref{sec:gaps2-moving}
@@ -1036,7 +1039,7 @@ as $T_X(N)=\max(0,\min(N-1,2X+1-N))$ and set
 \]
 Here $d$ shifts the target total, while $h$ above shifts an individual summand.
 
-\begin{theorem}[short target intervals]\label{thm:goldbach-short}
+\begin{theorem}[short target intervals; proof outlined]\label{thm:goldbach-short}
 For every fixed $A>0$, uniformly in integer intervals $I$ and shifts $d\in\mathbb Z$,
 \[
 \sum_{N\in I}R_X(N)R_X(N+d)
