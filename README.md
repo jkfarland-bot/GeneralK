@@ -4,7 +4,7 @@
 
 Cite as: Joseph S. Farland, *GeneralK*, Zenodo, doi:10.5281/zenodo.24777454 (all versions); v1.0: doi:10.5281/zenodo.24777455.
 
-Preprint: Joseph S. Farland, *Second-order asymptotics for sums of singular series over translates of a prime pair: every even gap, moving windows, and two different gaps*, Zenodo, all versions doi:10.5281/zenodo.24810501 (latest: version 1.2; v1.0: doi:10.5281/zenodo.24810502). Source in `paper/`; it may be ahead of the latest Zenodo version.
+Preprint: Joseph S. Farland, *Second-order asymptotics for sums of singular series over translates of a prime pair: every even gap, moving windows, and two different gaps*, Zenodo, all versions doi:10.5281/zenodo.24810501 (v1.2: doi:10.5281/zenodo.24886202; v1.0: doi:10.5281/zenodo.24810502). Source in `paper/`; it may be ahead of the latest Zenodo version.
 
 Palomar: the pair-sum and model-sum statements are registered as PALOMAR-2026-12-05-000001, version 2.
 
