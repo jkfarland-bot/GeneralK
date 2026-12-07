@@ -15,7 +15,7 @@
 \title{Second-order asymptotics for sums of singular series over translates of a prime pair:\\
 every even gap, moving windows, and two different gaps}
 \author{Joseph S. Farland\\ \small ORCID: \href{https://orcid.org/0009-0007-6809-804X}{0009-0007-6809-804X}}
-\date{December 2026}
+\date{December 2026\\ \small Preprint version 1.2}
 \begin{document}
 \maketitle
 
@@ -31,7 +31,7 @@ this covers the singular-series model for correlations of Goldbach representatio
 (iv)~For two different gaps $k_1\ne k_2$ the $\log^2H$ term disappears and the sum is $-\alpha\log H+\beta+o(1)$ with both
 constants in closed form. The expansion is uniform for different gaps up to $H\exp(J^{1/4}/(\log J)^B)$ for fixed $B>5/4$, with a tent factor on each collision. The lattice constant uses the identity $\int_0^\infty D(T,s)\,dT/T=-\log|2\sin\pi s|$ for Merdy's
 lattice discrepancy. Numerical calculations test the displayed terms, and the exact algebraic identities and several finite estimates are
-formalised in Lean~4; the global analytic estimates are not formalised. The unequal-gap proof is written out, including the four sectors and the transition estimate; the extended range in~(iii) is a proof sketch. We also state gap-averaged expansions when the gaps grow beyond the pointwise range, whose proofs are in the accompanying notes. All proofs are at the level of rigour of Merdy's preprint, which is itself not yet refereed, and none of them has been refereed.
+formalised in Lean~4; the global analytic estimates are not formalised. The unequal-gap proof is written out, including the four sectors and the transition estimate; the extended range in~(iii) is a proof sketch. We also state gap-averaged expansions when the gaps grow beyond the pointwise range, whose proofs are in the accompanying notes. For fixed summand cutoffs, a circle-method argument gives a first-order Goldbach target correlation on bulk intervals of length at least $X/(\log X)^B$. A Lean-verified inequality transfers squared error in von Mangoldt counts to a bound on genuine Goldbach exceptions. All proofs are at the level of rigour of Merdy's preprint, which is itself not yet refereed, and none of them has been refereed.
 \end{abstract}
 
 \tableofcontents
@@ -985,12 +985,20 @@ expansion, CRT parametrisation of the selected residue classes, disjoint sectors
 the one-pole weight, and the lattice integrals with moving phases. The scalar one- and two-pole model
 asymptotics, the complete local means for the gap averages, and the finite-difference identity for rectangular
 widths are also formalised. The repository includes the complete shifted-tent decomposition and
-the local residue count for the averaged Goldbach representation correlation. The transition estimates used in the global asymptotics are not formalised; they are proved or sketched here
-and in the accompanying notes. (The file \texttt{Challenge.lean} states the comparator target with \texttt{sorry} by design;
-its proof is in \texttt{GS}.)
+the local residue count for the averaged Goldbach representation correlation. The Goldbach modules
+verify the inclusive convolution identities for prime-only and von Mangoldt weights, the prime-power
+correction, and the finite squared-error transfer in Proposition~\ref{prop:goldbach-errors}.
+They also verify the finite Cauchy--Schwarz comparison used to pass from squared errors
+to a shifted correlation. The short-target asymptotic and the global transition estimates are
+analytic arguments in the paper and its proof notes.
+The three Palomar Comparator statements are the pair Fej\'er asymptotic and the
+one- and two-pole model sums. Their statements appear in \texttt{Challenge.lean}
+and \texttt{Solution.lean} supplies proofs from \texttt{GS} and \texttt{Model}.
 
 \paragraph{Code and proof notes.} The Lean sources, proof notes, and numerical scripts are available in the
-\href{https://github.com/jkfarland-bot/GeneralK/releases/tag/v1.6.1}{GeneralK v1.6.1 release}.
+\href{https://github.com/jkfarland-bot/GeneralK/releases/tag/v1.7}{GeneralK v1.7 release}.
+The source ZIP for that tag is archived at
+\href{https://doi.org/10.5281/zenodo.24885916}{\nolinkurl{10.5281/zenodo.24885916}}.
 The \href{https://doi.org/10.5281/zenodo.24777454}{software DOI \nolinkurl{10.5281/zenodo.24777454}}
 identifies the archive across versions.
 
@@ -1016,10 +1024,120 @@ uniformly for $|d|\le 2X$, with
 $G(u)=\frac16\sum_{j=0}^4(-1)^j\binom4j(2+u-j)_+^3$.
 The equation $c+e-a-b=d$ gives four forms in three variables, and any three homogeneous parts are independent.
 The archimedean factor is the volume of the slice of the unit cube in three parameters. Each nonzero additive frequency
-in the local count contributes $(-1)^4=1$, giving the displayed Euler product. The normalized fixed-target
-secondary expansion for the prime counts would require a finer estimate for the errors in that model.
+in the local count contributes $(-1)^4=1$, giving the displayed Euler product.
 For unweighted ordered prime representations the same first-order constant applies at scale
 $X^3/(\log X)^4$, by removing proper prime powers and the short initial coordinate intervals.
+
+\subsection{Short intervals of targets}\label{sec:goldbach-short}
+Keep the common summand cutoff $X$. Write the exact ordered-pair count without weights
+as $T_X(N)=\max(0,\min(N-1,2X+1-N))$ and set
+\[
+\mathfrak C(d)=\prod_p\left(1+\frac{p\mathbf1_{p\mid d}-1}{(p-1)^4}\right).
+\]
+Here $d$ shifts the target total, while $h$ above shifts an individual summand.
+
+\begin{theorem}[short target intervals]\label{thm:goldbach-short}
+For every fixed $A>0$, uniformly in integer intervals $I$ and shifts $d\in\mathbb Z$,
+\[
+\sum_{N\in I}R_X(N)R_X(N+d)
+=\mathfrak C(d)\sum_{N\in I}T_X(N)T_X(N+d)
++O_A\left(\frac{X^3}{(\log X)^A}\right).
+\]
+If $d$ is even and $I,I+d$ both lie in $[\eta X,(2-\eta)X]$ for fixed $0<\eta<1$,
+the main term has order $|I|X^2$. For fixed $B,C>0$ and
+$|I|\ge X/(\log X)^B$, the relative error is $O_{B,C,\eta}((\log X)^{-C})$.
+For odd $d$ the Euler product vanishes.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Extend $\Sg(N)$ by zero on odd positive targets. The circle method gives the global estimate
+\begin{equation}\label{eq:goldbach-cutoff-ms}
+\sum_{2\le N\le 2X} |R_X(N)-T_X(N)\Sg(N)|^2
+\ll_A X^3(\log X)^{-A}.
+\end{equation}
+Take major arcs of common radius $2Q/X$ with reduced denominators at most
+$Q=\lfloor(\log X)^D\rfloor$, where $D$ is large in terms of $A$.
+Siegel--Walfisz gives the approximation to the prime exponential sum on each arc by
+$\mu(q)/\varphi(q)$ times the geometric sum. Completing the integral of the squared
+geometric sum recovers the exact coefficient $T_X(N)$. An $L^2$ estimate for the
+Ramanujan-series tail allows replacement of the truncated series by $\Sg(N)$.
+On the complementary arcs, the Vinogradov--Vaughan bound and Parseval give a total
+squared error of $O((X^3/Q+X^{13/5})(\log X)^9)$.
+We use the classical inputs in~\cite[Sections~4.1--4.3]{BG}.
+
+For the model product, expand each even pair series over its odd squarefree divisors.
+A divisor pair $r\mid N$, $s\mid N+d$ for even $d$ specifies one class modulo
+$2\,\mathrm{lcm}(r,s)$ if $\gcd(r,s)\mid d$. Summing the class counts gives
+$|J|\mathfrak C(d)+O(\log^2(2X))$ on any interval $J$ in the common support.
+Partial summation inserts the weight $T_X(N)T_X(N+d)$, of size and total variation
+$O(X^2)$. Finally, Cauchy--Schwarz and~\eqref{eq:goldbach-cutoff-ms} replace both
+model factors by the actual counts. The details of the major-arc approximation,
+Ramanujan tail, and divisor sums are in the
+\href{https://github.com/jkfarland-bot/GeneralK/blob/v1.7/docs/gaps2/short-target-correlation.md}{short-target proof notes}.
+The constants obtained from Siegel--Walfisz are ineffective.
+\end{proof}
+
+The resulting first-order error is on the target-averaged scale.
+The normalized secondary expansion at a fixed target requires finer control.
+
+\subsection{Squared error and Goldbach exceptions}
+Let $R_\Lambda(N)$ and $R_{\mathrm p}(N)$ denote the complete ordered
+von Mangoldt and prime-only logarithmic counts, with both positive summands
+strictly below $N$. For $X\ge 1$, let $E_X$ be the set of even targets in
+$[X,2X]$ with no prime-pair representation. Put $M(N)=N\Sg(N)$ on even
+targets and $B(N)=2Q(N)(\log N)^2$, where $Q(N)$ counts proper prime powers below $N$.
+
+\begin{proposition}[von Mangoldt error transfer]\label{prop:goldbach-errors}
+Let $V_\Lambda(X)=\sum_{X\le N\le2X,\,2\mid N}(R_\Lambda(N)-M(N))^2$.
+Then
+\[
+\sum_{N\in E_X}\bigl(M(N)-B(N)\bigr)_+^2\le V_\Lambda(X).
+\]
+If $2C_2X>B(2X)$, it follows that
+$|E_X|\le V_\Lambda(X)/(2C_2X-B(2X))^2$.
+\end{proposition}
+
+\begin{proof}
+Each representation contributing to $R_\Lambda(N)-R_{\mathrm p}(N)$ has
+a proper prime power in at least one coordinate and weight at most $(\log N)^2$.
+Counting the two coordinate choices gives $0\le R_\Lambda(N)-R_{\mathrm p}(N)\le B(N)$.
+At an exception $R_{\mathrm p}(N)=0$, hence the absolute residual is at least
+$(M(N)-B(N))_+$. Summing squares gives the first inequality.
+The local factors give $M(N)\ge2C_2X$ on the even targets in the window, and
+$B(N)\le B(2X)$.
+\end{proof}
+
+The bound $Q(N)\le\lfloor\sqrt N\rfloor(\lfloor\log_2 N\rfloor+1)$
+gives $B(2X)=o(X)$. With cutoff $2X$ in~\eqref{eq:goldbach-cutoff-ms}, the
+geometric coefficient on $[X,2X]$ is $N-1$. Replacing $(N-1)\Sg(N)$ by
+$M(N)$ changes the model by a term of squared norm $O(X)$, by the model
+average at $d=0$.
+Thus Proposition~\ref{prop:goldbach-errors} recovers the classical estimate
+$|E_X|\ll_A X/(\log X)^A$ for every fixed $A>0$.
+
+The centered FFT comparison in Table~\ref{tab:goldbach-sse} uses the same even
+targets and main term for both weights. With $D(N)=R_\Lambda(N)-R_{\mathrm p}(N)$,
+the difference of the squared errors is $\sum_N D(N)^2+
+2\sum_N(R_{\mathrm p}(N)-M(N))D(N)$. In the four sampled windows the
+negative cross term outweighs the squared correction. These are numerical
+estimates from floating-point convolutions.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rcc}
+\toprule
+$X$ & Prime-only squared error divided by $X^3$ & $V_\Lambda(X)/X^3$ \\
+\midrule
+10\,000  & $5.8640\cdot 10^{-3}$ & $3.1996\cdot 10^{-3}$ \\
+40\,000  & $2.0029\cdot 10^{-3}$ & $1.3288\cdot 10^{-3}$ \\
+160\,000 & $6.6777\cdot 10^{-4}$ & $4.9702\cdot 10^{-4}$ \\
+640\,000 & $2.1099\cdot 10^{-4}$ & $1.7590\cdot 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\caption{Squared error about $M(N)$ on the even targets in $[X,2X]$.
+Run the \href{https://github.com/jkfarland-bot/GeneralK/blob/v1.7/docs/gaps2/check_prime_correlation.py}{FFT checker}
+with \texttt{--centered --cutoffs 10000 40000 160000 640000}.}\label{tab:goldbach-sse}
+\end{table}
 
 \section{Limits of the method and outlook}\label{sec:outlook}
 \paragraph{$k$ far beyond $H$.} In the transition range the phase after summing a variable $x$ with the others fixed is
@@ -1155,13 +1273,16 @@ The method is Kevin L.~Merdy's~\cite{Merdy}; the leading term for general fixed 
 range of validity excludes the two-gap case of Section~\ref{sec:gaps2}. The extensions, checks, computations and the Lean
 formalisation of versions~1.0--1.5 were carried out with the AI assistant Claude (Anthropic); the second reading of
 version~1.0 was done by a different Claude model. The additions on growing gaps, weights, and the associated Lean results
-were developed with Codex (OpenAI); they had one limited second reading by a Claude model. The author takes responsibility for the content. Earlier versions of these results appeared as the
+were developed with Codex (OpenAI); they had one limited second reading by a Claude model. The Goldbach additions
+in this revision were developed and checked with Codex. The author takes responsibility for the content. Earlier versions of these results appeared as the
 GeneralK notes v1.0--v1.4 (Zenodo).
 
 \clearpage
 \begin{thebibliography}{99}
 \bibitem{AdR} J.~Arias de Reyna, \emph{Explicit van der Corput's $d$-th derivative estimate}, arXiv:2407.02094 (2024).
 \bibitem{BC} S.~Bettin and V.~Chandee, \emph{Trilinear forms with Kloosterman fractions}, Adv. Math. (2018); arXiv:1502.00769.
+\bibitem{BG} G.~Bhowmik and L.~Grimmelt, \emph{The exceptional set of the Goldbach problem},
+Analysis Mathematica (2026). \href{https://arxiv.org/abs/2607.27282v2}{arXiv:2607.27282v2}.
 \bibitem{DM} C.~Dartyge and G.~Martin, \emph{Exponential sums with reducible polynomials}, Discrete Anal. 2019:15, 31~pp.; arXiv:1802.09090.
 \bibitem{DRZ} A.~Dong, N.~Robles and D.~Zeindler, \emph{Bilinear forms with Kloosterman fractions and applications}, preprint (2026), arXiv:2601.00292.
 \bibitem{Ga} P.~X.~Gallagher, \emph{On the distribution of primes in short intervals}, Mathematika 23 (1976), 4--9.
@@ -1174,7 +1295,8 @@ GeneralK notes v1.0--v1.4 (Zenodo).
 \bibitem{MO} Y.~Jiang, \emph{What is known about the variance of the number of twin primes (or prime $k$-tuples) in short intervals?}, MathOverflow 515950 (2026), answer by J.~Jackson.
 \bibitem{MS} H.~L.~Montgomery and K.~Soundararajan, \emph{Primes in short intervals}, Comm. Math. Phys. 252 (2004), 589--617.
 \bibitem{Pa} A.~Pascadi, \emph{Sums of Kloosterman fractions and applications}, preprint (2026), arXiv:2611.34917.
-\bibitem{Rios} Z.~Rios, \emph{Variance of prime $k$-tuples in short intervals: a singular-series identity, the rule $1-\delta^k/k!$, and three applications}, preprint, Zenodo, 22 November 2026, doi:10.5281/zenodo.24445291.
+\bibitem{Rios} Z.~Rios, \emph{Variance of prime $k$-tuples in short intervals: a singular-series identity, the rule $1-\delta^k/k!$, and three applications}, preprint, Zenodo, 22 November 2026.
+\href{https://doi.org/10.5281/zenodo.24445291}{\nolinkurl{10.5281/zenodo.24445291}}.
 \bibitem{RS} O.~Robert and P.~Sargos, \emph{A third derivative test for mean values of exponential sums with application to lattice point problems}, Acta Arith. 106 (2003), 27--39.
 \bibitem{Shiu} P.~Shiu, \emph{A Brun--Titchmarsh theorem for multiplicative functions}, J. Reine Angew. Math. 313 (1980), 161--170; doi:10.1515/crll.1980.313.161.
 \end{thebibliography}
