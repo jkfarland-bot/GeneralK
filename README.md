@@ -4,7 +4,9 @@
 
 Cite as: Joseph S. Farland, *GeneralK*, Zenodo, doi:10.5281/zenodo.24777454 (all versions); v1.0: doi:10.5281/zenodo.24777455.
 
-Preprint: Joseph S. Farland, *Second-order asymptotics for sums of singular series over translates of a prime pair*, Zenodo, doi:10.5281/zenodo.24810502 (v1.0; all versions doi:10.5281/zenodo.24810501). Source in `paper/`.
+Preprint: Joseph S. Farland, *Second-order asymptotics for sums of singular series over translates of a prime pair: every even gap, moving windows, and two different gaps*, Zenodo, all versions doi:10.5281/zenodo.24810501 (v1.2: doi:10.5281/zenodo.24886202; v1.0: doi:10.5281/zenodo.24810502). Source in `paper/`; it may be ahead of the latest Zenodo version.
+
+Palomar: the pair-sum and model-sum statements are registered as PALOMAR-2026-12-05-000001, version 2.
 
 **Status and credit.** The method is K. L. Merdy's (Zenodo 10.5281/zenodo.24741964), which this project extends to general gaps. The Lean files have no `sorry` (apart from the Palomar statement stubs in `Challenge.lean`) and use only the standard axioms, but they cover the exact algebra, local identities and model sums, not the global analytic estimates. Those are proved or sketched in the paper and in `docs/`, at the level of rigour of Merdy's preprint, which is itself not yet refereed. None of the proofs has been refereed, and no external human reviewer has checked the mathematics or the Lean statements. The extensions, computations, Lean code and manuscript were developed with the AI assistants Claude (Anthropic) and Codex (OpenAI) under the direction of Joseph S. Farland, who is responsible for the content. The second readings of the paper were done by AI models.
 
@@ -108,7 +110,18 @@ The quantitative moving model estimate `MS.movingModel_one_error_bound` is unifo
 in the collision position. `Model/WConstant.lean` derives the finite term of the
 two-pole model through the square-root estimate for the one-pole remainder and
 an improper Riemann-sum limit. `Model/FiniteCorrelation.lean` proves the finite
-Goldbach autocorrelation and window identities.
+Goldbach autocorrelation and window identities, and the Cauchy–Schwarz comparison
+(`MS.finiteAutocorrelation_error_le`) that passes squared-error control to a shifted correlation.
+
+`Model/GoldbachRepresentations.lean` defines the ordered prime-only and von Mangoldt
+Goldbach counts, proves that they agree with the inclusive convolutions over `Finset.range (N + 1)`,
+and bounds the prime-power correction: `0 ≤ R_Λ(N) − R_p(N) ≤ 2Q(N)(log N)²`, where `Q(N)` counts
+proper prime powers below `N` (`MS.goldbachMangoldtWeight_sub_primeWeight_le`), and in explicit form `≤ (4/log 2)√N (log N)³` for the inclusive convolutions (`MS.goldbachRange_primePowerCorrection`). `Model/GoldbachExceptions.lean`
+turns this into exception bounds. Every even target in `[X, 2X]` with no prime-pair representation
+contributes at least `(N𝔖(N) − 2Q(N)(log N)²)₊²` to the von Mangoldt squared error, so the number of
+exceptions is at most that squared error divided by `(2C₂X − 2Q(2X)(log 2X)²)²` when the margin is positive
+(`MS.binaryGoldbachExceptions_card_le_mangoldtSquareError`). The squared-error estimate itself is
+analytic and is not formalised.
 
 `Model/AveragedGapLocal.lean` checks the complete local means for independent
 gaps and a shared gap. `Model/FixedDifferenceLocal.lean` checks the local means
@@ -136,6 +149,7 @@ the full Euler correlation on each exceptional residue class.
 - [Larger fixed patterns](docs/gaps2/higher-patterns.md) evaluates the extracted coefficients and identifies several unconditional cases beyond prime pairs.
 - [General test weights](docs/gaps2/smooth-weights.md) extends the moving-gap and prescribed-difference formulas to translated tents and compactly supported weights whose weak derivative has bounded variation.
 - [Goldbach representation counts](docs/gaps2/prime-correlation.md) gives the finite correlation identities, a first-order averaged prime-counting theorem, and diagonal terms at secondary scale.
+- [Short intervals of targets](docs/gaps2/short-target-correlation.md) outlines the first-order Goldbach target correlation on intervals of length at least $X/(\log X)^B$, from the classical cutoff mean-square estimate.
 
 ## Lean: Merdy's small moduli and averaged model for general k (B3)
 
